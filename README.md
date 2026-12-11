@@ -1,26 +1,58 @@
-# Sitio web APPro (rediseño)
+# Nuevo sitio APPro
 
-Rediseño de autopartespro.com con el estilo de la landing del webinar de neumáticos (Montserrat, rojo #E02B20).
-Sitio estático: HTML + CSS, sin build. Se publica con GitHub Pages desde la rama `main`.
+Rediseño de autopartespro.com con el sistema visual de la landing [/webinar-neumaticos/](https://autopartespro.com/webinar-neumaticos/):
+Barlow Condensed (títulos en itálica, mayúsculas) + Manrope, azul `#002B49`, rojo `#E31B23`, hero con degradé gris y rueda, banda roja de cierre y pie azul.
 
-## Páginas
-| Archivo | Página actual |
+Sitio estático (HTML + CSS, sin build). Se publica con GitHub Pages desde `main`.
+Las imágenes, fotos del equipo y videos se cargan desde `autopartespro.com/wp-content/uploads/` (las del WordPress actual);
+las capturas de `img/` vienen de la carpeta de Drive de APPro, con los datos de clientes difuminados.
+
+## Páginas (41)
+| Archivo | Título |
 |---|---|
-| index.html | / |
-| appro.html | /appro/ |
-| bmp.html | /bravo-digital-solutions/ |
-| scanpro.html | /scanpro/ |
-| appro-erp.html | /appro-erp/ |
-| sophia.html | /ia-automotriz-sophia-bravo/ |
-| precios.html | /precios-america-latina/ y /precios-{argentina,mexico,espana,brasil}/ (pestañas) |
-| casos-de-exito.html | /casos-de-exito/ |
-| quienes-somos.html | /quienes-somos/ |
-| partner.html | /conviertete-en-partner-comercial/ |
-| blog.html | /blog/ |
-| solicitud-de-demo.html | /solicitud-de-demo/ |
+| actualizacion-appro-ia.html | Actualización a APPro IA 2.5 |
+| appro-erp.html | APPro ERP |
+| appro.html | APPro – CRM para centros de servicio |
+| aviso-legal.html | Aviso legal / Imprint |
+| blog-appro-erp-nueva-era.html | APPro ERP: la nueva era para la gestión automotriz inteligente |
+| blog-chat-integrado.html | ¡NUEVO! Revoluciona tu comunicación con el Chat Integrado de APPro |
+| blog-encuestas-de-satisfaccion.html | ¡NUEVO! Mide y mejora tu calidad de servicio con las Encuestas de Satisfacción en APPro |
+| blog-filtro-encuestas-bmp.html | Filtro Encuestas en BMP |
+| blog-marketing-con-ia.html | El Módulo de Marketing incorpora inteligencia artificial |
+| blog-nuevo-formato-de-cotizacion.html | Nuevo formato de cotización: más claro, más rápido, más ventas |
+| blog-priorizacion-comercial.html | Nueva funcionalidad: Priorización comercial en el maestro de artículos |
+| blog-recordatorios-por-producto.html | Recordatorios por producto |
+| blog-recordatorios-whatsapp.html | Recordatorios automáticos por WhatsApp |
+| blog-scanpro-nuevo-scanner.html | ScanPro: El nuevo Scanner de neumáticos está aquí |
+| blog-stock-por-sucursal.html | Nueva funcionalidad: Gestión de stock por sucursal |
+| blog.html | Blog |
+| bmp.html | BMP – Bravo Marketing Platform |
+| bravo-academy.html | BraVo Academy |
+| casos-de-exito.html | Casos de éxito |
+| checklist.html | Checklist digital |
+| cookies-br.html | Política de cookies (BR) |
+| cookies-ue.html | Política de cookies (UE) |
+| cookies-uk.html | Política de cookies (UK) |
+| descargo-de-responsabilidad.html | Descargo de responsabilidad |
+| gracias.html | Gracias por tu contacto |
+| index.html | APPro de BraVo · CRM automotriz |
+| lanzamiento-appro-2-6.html | APPro 2.6 — Lanzamiento para talleres |
+| login.html | Ingresar a APPro |
+| partner.html | Convertite en partner comercial |
+| precios.html | Precios |
+| privacidad-br.html | Declaración de privacidad (BR) |
+| privacidad-ue.html | Declaración de privacidad (UE) |
+| privacidad-uk.html | Declaración de privacidad (UK) |
+| quienes-somos.html | Quiénes somos |
+| scanner-de-neumaticos.html | Scanner de neumáticos |
+| scanpro.html | ScanPro – Escáner de neumáticos |
+| solicitud-de-demo.html | Solicitud de demo |
+| soluciones.html | Soluciones |
+| sophia.html | SophIA – IA automotriz |
+| testimonios.html | Testimonios |
+| videos-tutoriales.html | Videos tutoriales |
 
 ## Pendientes
-- Formularios de demo y partner: falta conectarlos a un destino (hoy no envían).
-- Logos de clientes, videos de SophIA y de casos de éxito: hay espacios reservados.
-- Links a perfiles de redes sociales y notas individuales del blog.
-- Las capturas en `img/` tienen difuminados los datos de clientes.
+- Formularios (demo, partner, scanner, lanzamiento): falta conectarlos a un destino; hoy no envían.
+- Página de gracias: no publica usuario y contraseña de la demo (en el WordPress están a la vista).
+- `/precio/` (precios viejos START / APPro IA) no se replicó: contradice `/precios-*`.
