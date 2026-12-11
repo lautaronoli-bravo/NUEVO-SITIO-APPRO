@@ -1,0 +1,6 @@
+body{margin:0;background:#FFFFFF}
+a{color:#E02B20}a:hover{color:#B8211A}
+h1,h2,h3{font-family:Montserrat,Helvetica,Arial,sans-serif}
+input,select,textarea,button{font-family:Montserrat,Helvetica,Arial,sans-serif}
+img{max-width:100%}
+html{scroll-behavior:smooth}
