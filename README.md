@@ -35,7 +35,7 @@ las capturas de `img/` vienen de la carpeta de Drive de APPro, con los datos de 
 | cookies-uk.html | Política de cookies (UK) |
 | descargo-de-responsabilidad.html | Descargo de responsabilidad |
 | gracias.html | Gracias por tu contacto |
-| index.html | APPro de BraVo · CRM automotriz |
+| index.html | APPro de BraVo · Gestión inteligente para centros de servicio automotriz |
 | lanzamiento-appro-2-6.html | APPro 2.6 — Lanzamiento para talleres |
 | login.html | Ingresar a APPro |
 | partner.html | Convertite en partner comercial |
