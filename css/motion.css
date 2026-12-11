@@ -121,7 +121,7 @@ html.m .cierre.in .display{clip-path:inset(-10% -5% -10% 0)}
 .paso h3{font-family:var(--display);font-weight:700;font-style:italic;text-transform:uppercase;font-size:2rem;line-height:1}
 .paso p{margin-top:8px;max-width:44ch}
 .telefono-wrap{position:relative}
-@media (min-width:960px){.telefono-wrap{position:sticky;top:110px}}
+@media (min-width:960px){.telefono-wrap{position:sticky;top:96px}.telefono{width:min(320px,100%,calc((100vh - 130px) / 2.06))}}
 .telefono{width:min(320px,100%);margin-inline:auto;aspect-ratio:9/18.5;border-radius:38px;background:#0C2236;padding:12px;box-shadow:0 30px 60px -24px rgba(0,43,73,.55),inset 0 0 0 2px #26384A;position:relative}
 .pantalla{position:absolute;inset:12px;border-radius:28px;background:#F4F6F9;overflow:hidden;font-family:var(--body)}
 .app-top{display:flex;align-items:center;gap:10px;padding:16px 16px 12px;background:#fff;border-bottom:1px solid var(--linea)}
