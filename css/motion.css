@@ -1,0 +1,160 @@
+/* APPro · motion "Precisión de taller, velocidad de pista". Para revertir: quitar motion.css y motion.js del <head>. */
+:root{--e:cubic-bezier(.23,1,.32,1);--e-in:cubic-bezier(.7,0,.84,0)}
+
+/* barra de progreso de lectura (tacómetro) */
+.tacometro{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--rojo);transform:scaleX(var(--prog,0));transform-origin:0 50%;z-index:70;pointer-events:none}
+.cab{transition:box-shadow .3s var(--e)}
+.cab.compacta{box-shadow:0 8px 24px -16px rgba(0,43,73,.45)}
+.cab .wrap{transition:min-height .3s var(--e)}
+.cab.compacta .wrap{min-height:58px}
+
+/* estados iniciales: solo cuando el JS está activo y no hay movimiento reducido */
+@media (prefers-reduced-motion:no-preference){
+html.m [data-r]{opacity:0;transform:translate3d(-28px,0,0) skewX(-6deg);transition:opacity .7s var(--e),transform .8s var(--e);transition-delay:calc(var(--i,0) * 70ms)}
+html.m [data-r="sube"]{transform:translate3d(0,34px,0)}
+html.m [data-r="escala"]{transform:scale(.94)}
+html.m [data-r].in,html.m-ready [data-r]{opacity:1;transform:none}
+
+/* títulos: barrido en itálica, como un auto que entra a boxes */
+html.m .display[data-r]{opacity:1;transform:none;clip-path:inset(-10% 100% -10% 0);transition:clip-path .9s var(--e);transition-delay:calc(var(--i,0) * 70ms)}
+html.m .display[data-r].in,html.m-ready .display[data-r]{clip-path:inset(-10% -5% -10% 0)}
+html.m .display[data-r] em,html.m .display[data-r] .rojo{display:inline-block;transform:translateX(-.6em);opacity:0;transition:transform .7s var(--e) .45s,opacity .4s var(--e) .45s}
+html.m .display[data-r].in em,html.m .display[data-r].in .rojo{transform:none;opacity:1}
+
+/* rótulo: la barra roja se dibuja antes que el texto */
+.rotulo{position:relative}
+html.m .rotulo[data-r]{opacity:1;transform:none;padding-left:0;transition:padding .5s var(--e)}
+html.m .rotulo[data-r]::before{content:"";position:absolute;left:0;top:50%;width:0;height:3px;margin-top:-1.5px;background:var(--rojo);transition:width .45s var(--e)}
+html.m .rotulo[data-r].in{padding-left:34px}
+html.m .rotulo[data-r].in::before{width:24px}
+
+/* líneas superiores y checks que se dibujan */
+html.m .linea-top[data-r]{border-top-color:transparent;position:relative}
+html.m .linea-top[data-r]::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:100%;background:var(--rojo);transform:scaleX(0);transform-origin:0 50%;transition:transform .8s var(--e);transition-delay:calc(var(--i,0) * 70ms + 150ms)}
+html.m .linea-top[data-r].in::before{transform:none}
+html.m .lista-check[data-r] li::before{transform:rotate(-45deg) scale(0);transition:transform .35s var(--e);transition-delay:calc(var(--j,0) * 90ms + 250ms)}
+html.m .lista-check[data-r].in li::before{transform:rotate(-45deg) scale(1)}
+html.m .lista-check[data-r]{opacity:1;transform:none}
+
+/* cifras: barra que acompaña al conteo */
+.stat{position:relative}
+html.m .stat[data-r]::after{content:"";display:block;height:4px;width:46px;margin-top:10px;background:var(--rojo);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--e) .9s}
+html.m .stat[data-r].in::after{transform:none}
+.stat b{font-variant-numeric:tabular-nums}
+
+/* HERO */
+html.m .hero .rueda{animation:rueda-entra 1.6s var(--e) both,rueda-gira 90s linear 1.6s infinite}
+html.m .cierre .rueda{animation:rueda-gira-inv 70s linear infinite}
+@keyframes rueda-entra{from{transform:rotate(-540deg) scale(.86);opacity:0}to{transform:rotate(0) scale(1)}}
+@keyframes rueda-gira{to{transform:rotate(360deg)}}
+@keyframes rueda-gira-inv{to{transform:rotate(-360deg)}}
+html.m .hero h1 .pre{animation:entra-izq .7s var(--e) .15s both}
+html.m .hero h1{animation:barrido 1s var(--e) .25s both}
+html.m .hero h1 em{display:inline-block;animation:frena .9s var(--e) .95s both}
+html.m .hero .rotulo,html.m .hero .bajada,html.m .hero .botones,html.m .hero .lista-check,html.m .hero .form{animation:sube .8s var(--e) both}
+html.m .hero .rotulo{animation-delay:.05s}
+html.m .hero .bajada{animation-delay:.75s}
+html.m .hero .botones{animation-delay:.9s}
+html.m .hero-media{animation:media-entra 1.1s var(--e) .45s both}
+@keyframes entra-izq{from{opacity:0;transform:translateX(-40px)}}
+@keyframes barrido{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% -5% -10% 0)}}
+@keyframes frena{0%{opacity:0;transform:translateX(-120px) skewX(-18deg)}70%{opacity:1;transform:translateX(8px) skewX(4deg)}100%{transform:none}}
+@keyframes sube{from{opacity:0;transform:translateY(22px)}}
+@keyframes media-entra{from{opacity:0;transform:translateX(70px) skewX(-8deg);clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+
+/* líneas de velocidad en el hero */
+.vel{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.vel i{position:absolute;left:-40%;height:2px;width:38%;background:linear-gradient(90deg,transparent,var(--rojo));transform:skewX(-20deg);opacity:0}
+html.m .vel i{animation:raya 1.1s var(--e) both}
+.vel i:nth-child(1){top:22%;animation-delay:.2s!important}
+.vel i:nth-child(2){top:48%;height:3px;width:52%;animation-delay:.32s!important;background:linear-gradient(90deg,transparent,#002B49)}
+.vel i:nth-child(3){top:71%;animation-delay:.44s!important}
+@keyframes raya{0%{opacity:0;transform:translateX(0) skewX(-20deg)}20%{opacity:.9}100%{opacity:0;transform:translateX(360%) skewX(-20deg)}}
+
+/* escaneo que cruza la imagen del hero una vez */
+.hero-media{isolation:isolate}
+html.m .hero-media::after{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--rojo);box-shadow:0 0 18px 4px rgba(227,27,35,.55);opacity:0;animation:escaneo 1.3s var(--e) 1.5s both;z-index:2}
+@keyframes escaneo{0%{opacity:0;left:0}10%{opacity:1}90%{opacity:1}100%{opacity:0;left:100%}}
+
+/* brillo que cruza el botón principal una sola vez */
+.btn-rojo{position:relative;overflow:hidden}
+html.m .hero .btn-rojo::after,html.m .cierre .btn-blanco::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:brillo 1s var(--e) 1.9s both}
+.cierre .btn-blanco{position:relative;overflow:hidden}
+html.m .cierre.in .btn-blanco::after{animation-delay:.6s}
+@keyframes brillo{to{left:140%}}
+
+/* botones: relleno de izquierda a derecha y flecha que avanza */
+.btn-linea,.btn-linea-blanca{position:relative;overflow:hidden;z-index:0}
+.btn-linea::before,.btn-linea-blanca::before{content:"";position:absolute;inset:0;background:var(--azul);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--e);z-index:-1}
+.btn-linea-blanca::before{background:#fff}
+@media (hover:hover){.btn-linea:hover{background:transparent}.btn-linea:hover::before,.btn-linea-blanca:hover::before{transform:none}.btn-linea-blanca:hover{color:var(--rojo)}
+.btn:hover{transform:translateY(-2px)}
+.card,.post-card,.plan{transition:transform .35s var(--e),box-shadow .35s var(--e)}
+.card:hover,.post-card:hover{transform:translateY(-4px);box-shadow:var(--sombra),inset 0 0 0 1px var(--linea)}
+.card .cimg{transition:object-position 1.6s var(--e),transform .6s var(--e)}
+.card:hover .cimg{object-position:50% 100%;transform:scale(1.03)}
+.plan:hover{transform:translateY(-6px)}}
+
+/* imágenes que entran con barrido */
+html.m img[data-r="barrido"]{opacity:1;transform:none;clip-path:inset(0 100% 0 0);transition:clip-path 1s var(--e);transition-delay:calc(var(--i,0) * 90ms)}
+html.m img[data-r="barrido"].in{clip-path:inset(0)}
+
+/* WhatsApp flotante: aparece después del hero */
+html.m .wa{transform:scale(0) rotate(-90deg);transition:transform .5s var(--e)}
+html.m .wa.on{transform:none}
+
+/* banda de cierre */
+html.m .cierre .display{clip-path:inset(-10% 100% -10% 0);transition:clip-path .9s var(--e)}
+html.m .cierre.in .display{clip-path:inset(-10% -5% -10% 0)}
+}
+
+/* ===== PROCESO (home): pista + celular que arma la orden ===== */
+.proceso .wrap{display:grid;gap:48px}
+@media (min-width:960px){.proceso .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}}
+.pista{position:relative;padding-left:66px;display:grid;gap:64px;margin-top:12px}
+.pista::before{content:"";position:absolute;left:23px;top:8px;bottom:8px;width:4px;border-radius:2px;background:repeating-linear-gradient(180deg,var(--linea) 0 14px,transparent 14px 22px)}
+.pista::after{content:"";position:absolute;left:23px;top:8px;width:4px;border-radius:2px;height:calc((100% - 16px) * var(--p,0));background:var(--rojo);box-shadow:0 0 12px rgba(227,27,35,.5)}
+.paso{position:relative;opacity:.38;transition:opacity .4s var(--e),transform .5s var(--e);transform:translateX(0)}
+.paso.on{opacity:1;transform:translateX(6px)}
+.paso b{position:absolute;left:-66px;top:-6px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 3px var(--linea);font-family:var(--display);font-style:italic;font-weight:800;font-size:1.6rem;color:var(--slate);transition:all .35s var(--e)}
+.paso.on b{background:var(--rojo);color:#fff;box-shadow:0 0 0 6px rgba(227,27,35,.18);transform:scale(1.08)}
+.paso h3{font-family:var(--display);font-weight:700;font-style:italic;text-transform:uppercase;font-size:2rem;line-height:1}
+.paso p{margin-top:8px;max-width:44ch}
+.telefono-wrap{position:relative}
+@media (min-width:960px){.telefono-wrap{position:sticky;top:110px}}
+.telefono{width:min(320px,100%);margin-inline:auto;aspect-ratio:9/18.5;border-radius:38px;background:#0C2236;padding:12px;box-shadow:0 30px 60px -24px rgba(0,43,73,.55),inset 0 0 0 2px #26384A;position:relative}
+.pantalla{position:absolute;inset:12px;border-radius:28px;background:#F4F6F9;overflow:hidden;font-family:var(--body)}
+.app-top{display:flex;align-items:center;gap:10px;padding:16px 16px 12px;background:#fff;border-bottom:1px solid var(--linea)}
+.app-top img{height:20px;width:auto}
+.app-top span{font-weight:800;font-size:.78rem;color:var(--azul);line-height:1.2}
+.app-top small{display:block;font-weight:600;color:var(--slate);font-size:.66rem}
+.vista{position:absolute;left:0;right:0;top:58px;bottom:0;padding:16px;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateX(40px);transition:opacity .45s var(--e),transform .55s var(--e);pointer-events:none}
+.telefono[data-step="0"] .v0,.telefono[data-step="1"] .v1,.telefono[data-step="2"] .v2,.telefono[data-step="3"] .v3{opacity:1;transform:none}
+.vista h4{margin:0;font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;color:var(--azul);font-size:1.35rem;line-height:1}
+.vista .sub{font-size:.7rem;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.08em}
+.barra-pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.barra-pasos i{height:4px;border-radius:2px;background:var(--linea)}
+.barra-pasos i.ok{background:var(--rojo)}
+.campo{background:#fff;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--linea);padding:10px 12px;font-weight:800;color:var(--ink);font-size:1rem;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.campo .tipeo{display:inline-block;overflow:hidden;white-space:nowrap;width:0;border-right:2px solid var(--rojo)}
+.on .campo .tipeo{animation:tipeo 1s steps(9) .3s forwards,cursor .7s step-end 1.3s 3}
+@keyframes tipeo{to{width:9.2ch}}
+@keyframes cursor{50%{border-color:transparent}}
+.ficha{background:#fff;border-radius:12px;padding:12px;box-shadow:0 6px 16px -10px rgba(0,43,73,.4);display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.72rem}
+.ficha b{display:block;color:var(--azul);font-size:.82rem}
+.item{background:#fff;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;font-weight:700;color:var(--ink);box-shadow:inset 0 0 0 1px var(--linea)}
+.est{font-size:.66rem;font-weight:800;padding:4px 8px;border-radius:999px;background:var(--gris-2);color:var(--slate);transition:all .3s var(--e)}
+.on .est.ok{background:#DDF3E8;color:#0F7B4F}
+.on .est.pv{background:#FFF3C9;color:#8A6400}
+.on .est.ca{background:#FDE2E3;color:var(--rojo-2)}
+.total{margin-top:auto;background:var(--azul);color:#fff;border-radius:12px;padding:12px;display:grid;gap:4px;font-size:.74rem}
+.total b{font-family:var(--display);font-style:italic;font-size:1.5rem;line-height:1}
+.chat{background:#E8F5E9;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:.76rem;color:#14532D;font-weight:600;max-width:88%}
+.chat.yo{align-self:flex-end;background:#fff;border-radius:14px 14px 4px 14px;color:var(--ink);box-shadow:inset 0 0 0 1px var(--linea)}
+.alerta{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:10px 12px;font-size:.74rem;font-weight:700;color:var(--azul);box-shadow:0 6px 16px -10px rgba(0,43,73,.4)}
+.alerta i{width:28px;height:28px;border-radius:50%;background:var(--rojo);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800}
+.vista>*:not(h4):not(.sub):not(.barra-pasos){opacity:0;transform:translateY(12px);transition:opacity .4s var(--e),transform .5s var(--e)}
+.vista.on>*:not(h4):not(.sub):not(.barra-pasos){opacity:1;transform:none}
+.vista.on>*:nth-child(4){transition-delay:.15s}.vista.on>*:nth-child(5){transition-delay:.35s}.vista.on>*:nth-child(6){transition-delay:.55s}.vista.on>*:nth-child(7){transition-delay:.75s}.vista.on>*:nth-child(8){transition-delay:.95s}
+@media (prefers-reduced-motion:reduce){.vista,.vista>*{transition:none!important}.on .campo .tipeo{animation:none;width:auto}}
+@media (max-width:959px){.pista{gap:40px}.telefono{width:min(280px,82%)}.telefono-wrap{order:-1}}
