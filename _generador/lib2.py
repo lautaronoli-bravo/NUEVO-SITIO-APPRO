@@ -80,6 +80,7 @@ if(oscuro)document.documentElement.setAttribute("data-theme","dark");else docume
 try{localStorage.setItem("appro-tema",oscuro?"dark":"light")}catch(e){}pinta()})})();</script>"""
 def page(fn, title, body, desc="APPro de BraVo · CRM automotriz para centros de servicio.", lang="es", script=""):
     ROBOTS_TAG = '<meta name="robots" content="noindex,follow">' if fn in _NOINDEX else ""
+    DEMO_FLOT = '' if fn in {'solicitud-de-demo.html','gracias.html','login.html'} else f'<a class="demo-flotante" href="{DEMO}">Solicitá una demo</a>'
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -108,6 +109,7 @@ def page(fn, title, body, desc="APPro de BraVo · CRM automotriz para centros de
 {body}
 </main>
 {footer()}
+{DEMO_FLOT}
 {TEMA_JS}
 {script}
 </body>
