@@ -141,7 +141,7 @@ P["scanpro.html"] = ("ScanPro – Escáner de neumáticos", [
 
 # ===================== ERP =====================
 P["appro-erp.html"] = ("APPro ERP", [
- hero("APPro ERP · con Odoo", '<span class="pre">Todo lo que necesitás para administrar, operar, vender y fidelizar,</span>en una <em>sola plataforma</em>',
+ hero(img("img/logo-appro-erp.png", "APPro ERP", style="height:72px;width:auto"), '<span class="pre">Todo lo que necesitás para administrar, operar, vender y fidelizar,</span>en una <em>sola plataforma</em>',
       "En la mayoría de los talleres, las herramientas de gestión no están realmente adaptadas al negocio. Por eso creamos APPro ERP, la solución integral desarrollada por BraVo Digital Solutions en conjunto con Odoo, y potenciada por la experiencia de más de 10 años de APPro en el rubro de la posventa automotriz.",
       btn("Solicitá una demo", DEMO) + btn("Ver precios", "precios.html", "linea"), mp4("2025/07/VID-20250730-WA0061.mp4"),
       extra='<p style="margin-top:14px">APPro ERP combina tecnología de clase mundial con un conocimiento profundo de cómo funciona un centro de servicio… desde la recepción hasta el seguimiento posventa.</p>'),

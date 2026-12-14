@@ -24,14 +24,12 @@ REG = [
  ("ar", "Argentina", plans("$ 127.000 + IVA", "$ 370.000 + IVA", "$ 556.000 + IVA", "por 12 meses", ["Implementación estándar: $89.000 + IVA", "Implementación plus: $300.000 + IVA"], ["Implementación estándar: $259.000 + IVA", "Implementación plus: $518.000 + IVA"], ["Implementación plus: $778.000 + IVA"], dig=DIG[:3] + ["Recordatorios por WhatsApp (Meta) *"] + DIG[4:]),
   ["*Facturación: emisión directa desde APPro sin sistemas externos, y stock con importación masiva mediante Excel.", "***Para activar recordatorios por WhatsApp y/o facturación y stock se requiere implementación plus. Consultar costos de mensaje excedente por Meta."]),
  ("mx", "México", plans("1485 MXN + IVA", "4019 MXN + IVA", "6329 MXN + IVA", "", ["Implementación: 1039 MXN + IVA"], ["Implementación: 5628 MXN + IVA"], ["Implementación: 8862 MXN + IVA"], OFF), []),
- ("es", "España", plans("49 € + IVA", "129 € + IVA", "165 € + IVA", "", ["Implementación estándar: 35 € + IVA", "Implementación plus: 140 € + IVA"], ["Implementación estándar: 129 € + IVA", "Implementación plus: 258 € + IVA"], ["Implementación plus: 330 € + IVA"], OFF), []),
  ("br", "Brasil", plans("441 R$ + IVA", "1150 R$ + IVA", "1790 R$ + IVA", "", ["Imp. padrão: R$ 159 + IVA", "Imp. plus: R$ 318 + IVA"], ["Imp. padrão: R$ 799 + IVA", "Imp. plus: R$ 1598 + IVA"], ["Imp. plus: R$ 2500 + IVA"], OFF,
   dig=["Módulo APPro: orçamentos, OS, checklist e relatório web", "Usuários ilimitados", "Até 10.000 veículos", "Alertas automáticos e-mail", "Lembretes por WhatsApp (Meta) *", "Portal de fornecedores", "Capacitação de vendas", "Suporte via ticket"],
   sma=["Módulo BMP por e-mail", "Campanhas e lembretes", "Lembretes WhatsApp (QR)", "Minha Garagem", "Relatórios gerenciais", "Plano de fidelidade", "App Scanner Checklist"],
   vis=["Integração oficial Meta", "Lembretes e marketing direto", "WhatsApp editáveis", "Suporte via WhatsApp", "Suporte de marketing", "Custo por mensagem variável", "Consultoria mensal 1 ano"],
   i_s="Inclui tudo do DIGITAL, mais:", i_v="Inclui tudo do SMART, mais:", erp=["Integração CRM + ERP: a chave para escalar o negócio.", "Operação 100% conectada, automatizada e sem erros manuais."]),
   ["API disponível para integração avançada com ERP externo. Pagamento único de USD 2000, inclui 35 hrs.", "A ativação dos lembretes por WhatsApp, do faturamento e/ou do controle de estoque requer a Implementação Plus."]),
- ("latam", "LATAM", plans("USD 85 + IVA", "USD 229 + IVA", "USD 350 + IVA", "", ["Implementación estándar: USD 59 + IVA"], ["Implementación estándar: USD 159 + IVA", "Implementación plus: USD 318 + IVA"], ["Implementación plus: USD 490 + IVA"]), []),
 ]
 
 
@@ -57,7 +55,7 @@ document.querySelectorAll('[data-tab]').forEach(function (b) {
 P["precios.html"] = ("Precios", [
  hero("Precios", '<span class="pre">El mejor sistema,</span>al <em>mejor precio</em>', "Diseñados para cada etapa de crecimiento de tu centro de servicios. Todos los precios publicados son sin impuestos (IVA no incluido).", solo=True, extra='<div style="margin-top:26px">' + tabs + '</div>'),
  sec(panels + '<p class="peque" style="margin-top:28px">Los precios varían por regiones debido a las diferentes integraciones con fuentes de datos locales y normativas de uso de datos.</p>', "gris"),
-], "Planes Digital, Smart, Vision y APPro ERP para Argentina, México, España, Brasil y LATAM.", TAB_JS)
+], "Planes Digital, Smart, Vision y APPro ERP para Argentina, México y Brasil.", TAB_JS)
 
 # ===================== CASOS =====================
 P["casos-de-exito.html"] = ("Casos de éxito", [

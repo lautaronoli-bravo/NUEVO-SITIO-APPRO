@@ -49,6 +49,11 @@ for f in sorted(glob.glob(SITE + "*.html")):
         nav.clear(); nav.append(a_es); nav.append(s_br)
     # precios: Brasil by default
     if fn == "precios.html":
+        # PT: solo Brasil, sin selector de región
+        for p_ in soup.find_all(attrs={"role": "tabpanel"}):
+            if p_.get("data-panel") != "br": p_.decompose()
+        tl = soup.find(attrs={"role": "tablist"})
+        if tl: tl.parent.decompose()
         for b in soup.find_all(attrs={"role": "tab"}):
             b["aria-selected"] = "true" if b.get("data-tab") == "br" else "false"
         for p in soup.find_all(attrs={"role": "tabpanel"}):
