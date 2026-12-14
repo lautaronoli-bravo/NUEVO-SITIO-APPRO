@@ -249,22 +249,12 @@ html[data-theme="dark"] .pre{color:#9FC9EA}
 /* Botón de demo flotante (solo escritorio) */
 .demo-flotante{display:none}
 
-/* Escritorio: vidrio líquido y botón de demo abajo a la derecha */
+/* Escritorio: vidrio líquido solo en el header y en el botón de demo flotante */
 @media (min-width:1181px){
 :root{--glass:rgba(255,255,255,.38);--glass-borde:rgba(255,255,255,.75)}
 html[data-theme="dark"]{--glass:rgba(18,37,54,.5);--glass-borde:rgba(255,255,255,.12)}
-body{background:radial-gradient(60% 50% at 15% 20%,#8EC5FF 0%,transparent 60%),radial-gradient(50% 45% at 85% 30%,#FFB3C7 0%,transparent 60%),radial-gradient(55% 50% at 60% 90%,#B6F2D9 0%,transparent 60%),#EEF3FA}
-html[data-theme="dark"] body{background:radial-gradient(60% 50% at 15% 20%,#12395C 0%,transparent 60%),radial-gradient(50% 45% at 85% 30%,#4A1E2A 0%,transparent 60%),radial-gradient(55% 50% at 60% 90%,#124A3A 0%,transparent 60%),#0B1620}
-.sec:not(.azul),.hero{background:transparent!important}
 .cab{background:var(--glass)!important;backdrop-filter:blur(20px) saturate(190%);-webkit-backdrop-filter:blur(20px) saturate(190%);border-bottom:1px solid var(--glass-borde)!important;box-shadow:0 8px 30px -12px rgba(0,43,73,.25)}
 html[data-theme="dark"] .cab{background:rgba(11,22,32,.55)!important}
-.card,.plan,.cita,.form,.chip,.post-card,.faq>div,.sub-panel,.idioma{background:var(--glass)!important;backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border:1px solid var(--glass-borde)!important;box-shadow:0 12px 34px -14px rgba(0,43,73,.28),inset 0 1px 0 rgba(255,255,255,.9)!important}
-.plan.pop,.card.oscura{background:rgba(0,43,73,.94)!important}
-html[data-theme="dark"] .plan.pop,html[data-theme="dark"] .card.oscura{background:rgba(10,58,94,.95)!important}
-.btn-rojo,.btn-demo{background:rgba(227,27,35,.82)!important;backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 26px -10px rgba(227,27,35,.7)!important}
-.cierre{background:rgba(227,27,35,.72)!important;backdrop-filter:blur(14px)}
-.pie{background:rgba(0,43,73,.82)!important;backdrop-filter:blur(14px)}
-html[data-theme="dark"] .pie{background:rgba(7,16,24,.85)!important}
 .cab .btn-demo{display:none}
 .demo-flotante{display:inline-flex;position:fixed;right:22px;bottom:22px;z-index:999;align-items:center;padding:14px 22px;border-radius:999px;background:rgba(227,27,35,.85);color:#fff;font-weight:800;font-size:15px;text-decoration:none;backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 34px -10px rgba(227,27,35,.75)}
 .demo-flotante:hover{background:rgba(195,20,27,.92)}
