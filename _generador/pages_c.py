@@ -78,6 +78,7 @@ P["soluciones.html"] = ("Soluciones", [
  hero("Soluciones", '<span class="pre">Digitalizá tu</span>centro de servicio <em>automotriz</em>', "Aumentá las ventas y la satisfacción de tus clientes, en cada etapa del recorrido.", btn("Solicitá una demo", DEMO) + btn("Ver precios", "precios.html", "linea"), solo=True),
  "".join(sec(dos(f'<p class="rotulo">Etapa {i + 1}</p><h2 class="display" style="margin:12px 0 22px">{t}</h2>' + checks(items), img(im, t), inv=i % 2 == 1), "gris" if i % 2 == 0 else "") for i, (t, im, items) in enumerate(ETAPAS)),
  sec(titulo("Beneficios adicionales", 'Beneficios <em>adicionales</em>') + grilla([linea(t, d) for t, d in BEN], "g3"), "azul"),
+ sec(titulo("Por tipo de negocio", 'Para tu <em>tipo de negocio</em>', "Elegí la página de tu rubro para ver cómo APPro se adapta a tu operación.") + botones(*[btn(t, h, "linea") for t, h in __import__("pages_d").LINKS]), "gris", id_="por-tipo"),
 ], "Soluciones de APPro para preventa, atención, posventa y reportes.")
 
 # ===================== ACTUALIZACIÓN APPRO IA 2.5 =====================

@@ -59,7 +59,19 @@ def footer():
 <a class="wa" href="{WA}" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>'''
 
 
+from seo import NOINDEX as _NOINDEX
+SCHEMA_JSON = (
+    '{"@context":"https://schema.org","@graph":['
+    '{"@type":"Organization","@id":"https://autopartespro.com/#org","name":"APPro",'
+    '"alternateName":"APPro de BraVo","url":"https://autopartespro.com/",'
+    '"parentOrganization":{"@type":"Organization","name":"BraVo Digital Solutions"}},'
+    '{"@type":"WebSite","@id":"https://autopartespro.com/#website","name":"APPro",'
+    '"url":"https://autopartespro.com/","inLanguage":"es","publisher":{"@id":"https://autopartespro.com/#org"}}]}'
+)
+
+
 def page(fn, title, body, desc="APPro de BraVo · CRM automotriz para centros de servicio.", lang="es", script=""):
+    ROBOTS_TAG = '<meta name="robots" content="noindex,follow">' if fn in _NOINDEX else ""
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -67,6 +79,12 @@ def page(fn, title, body, desc="APPro de BraVo · CRM automotriz para centros de
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} | APPro de BraVo</title>
 <meta name="description" content="{_h.escape(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="APPro">
+<meta property="og:title" content="{esc(title)} | APPro">
+<meta property="og:description" content="{_h.escape(desc)}">
+<meta name="twitter:card" content="summary">
+{ROBOTS_TAG}<script type="application/ld+json">{SCHEMA_JSON}</script>
 <link rel="icon" href="{LOGO}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

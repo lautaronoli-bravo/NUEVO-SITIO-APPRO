@@ -5,6 +5,8 @@ import lib2
 from pages_a import P as A
 from pages_b import P as B
 from pages_c import P as C
+from pages_d import P as D
+import seo
 
 OUT = os.path.dirname(GEN) + "/"
 for f in glob.glob(OUT + "*.html"):
@@ -15,10 +17,10 @@ shutil.copy(GEN + "/motion.css", OUT + "css/motion.css")
 os.makedirs(OUT + "js", exist_ok=True)
 shutil.copy(GEN + "/motion.js", OUT + "js/motion.js")
 
-ALL = {**A, **B, **C}
+ALL = {**A, **B, **C, **D}
 for fn, v in ALL.items():
     title, body = v[0], v[1]
-    desc = v[2] if len(v) > 2 and v[2] else "APPro de BraVo · CRM automotriz para centros de servicio."
+    desc = seo.DESC.get(fn) or (v[2] if len(v) > 2 and v[2] else "APPro de BraVo · CRM automotriz para centros de servicio.")
     script = v[3] if len(v) > 3 else ""
     lang = v[4] if len(v) > 4 else "es"
     with open(OUT + fn, "w") as f:
@@ -44,4 +46,33 @@ las capturas de `img/` vienen de la carpeta de Drive de APPro, con los datos de 
 - Página de gracias: no publica usuario y contraseña de la demo (en el WordPress están a la vista).
 - `/precio/` (precios viejos START / APPro IA) no se replicó: contradice `/precios-*`.
 """)
+LLMS = """# APPro
+
+> APPro es un software de gestión para centros de servicio automotriz: talleres mecánicos, lubricentros, gomerías, concesionarias y redes de servicio. Lo desarrolla BraVo Digital Solutions.
+
+## Qué resuelve
+- Recepción, orden de servicio y checklist digital de inspección.
+- Cotizaciones y seguimiento de oportunidades de venta.
+- Recordatorios por WhatsApp y email, y campañas con BMP.
+- Stock precargado y gestión de stock por sucursal.
+- Reportes gerenciales, API de integración y Power BI.
+- ScanPro: escaneo de neumáticos con el celular.
+- SophIA: asistente de inteligencia artificial para la posventa.
+- APPro ERP: administración integrada con Odoo.
+
+## Páginas principales
+- Inicio: https://autopartespro.com/
+- APPro: https://autopartespro.com/appro.html
+- APPro ERP: https://autopartespro.com/appro-erp.html
+- ScanPro: https://autopartespro.com/scanpro.html
+- SophIA: https://autopartespro.com/sophia.html
+- BMP: https://autopartespro.com/bmp.html
+- Precios por país: https://autopartespro.com/precios.html
+- Soluciones por tipo de negocio: https://autopartespro.com/soluciones.html
+- Casos de éxito: https://autopartespro.com/casos-de-exito.html
+- Demo gratis: https://autopartespro.com/solicitud-de-demo.html
+
+Actualizado: diciembre de 2026
+"""
+open(OUT + "llms.txt", "w", encoding="utf-8").write(LLMS)
 print(len(ALL), "páginas")

@@ -7,7 +7,7 @@ Sitio estático (HTML + CSS, sin build). Se publica con GitHub Pages desde `main
 Las imágenes, fotos del equipo y videos se cargan desde `autopartespro.com/wp-content/uploads/` (las del WordPress actual);
 las capturas de `img/` vienen de la carpeta de Drive de APPro, con los datos de clientes difuminados.
 
-## Páginas (41)
+## Páginas (46)
 | Archivo | Título |
 |---|---|
 | actualizacion-appro-ia.html | Actualización a APPro IA 2.5 |
@@ -46,6 +46,11 @@ las capturas de `img/` vienen de la carpeta de Drive de APPro, con los datos de 
 | quienes-somos.html | Quiénes somos |
 | scanner-de-neumaticos.html | Scanner de neumáticos |
 | scanpro.html | ScanPro – Escáner de neumáticos |
+| software-para-concesionarias.html | Software para concesionarias |
+| software-para-gomerias.html | Software para gomerías |
+| software-para-lubricentros.html | Software para lubricentros |
+| software-para-redes-de-servicio.html | Software para redes de centros de servicio |
+| software-para-talleres-mecanicos.html | Software para talleres mecánicos |
 | solicitud-de-demo.html | Solicitud de demo |
 | soluciones.html | Soluciones |
 | sophia.html | SophIA – IA automotriz |

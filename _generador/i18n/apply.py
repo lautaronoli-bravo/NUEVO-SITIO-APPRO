@@ -10,10 +10,13 @@ M = {todo[i]: v for i, v in T.items() if 0 <= i < len(todo)}
 ATTRS = ["alt", "placeholder", "aria-label", "title"]
 norm = lambda s: re.sub(r"\s+", " ", s).strip()
 UK = {"cookies-uk.html", "privacidad-uk.html"}
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from seo import NO_PT
 os.makedirs(PT, exist_ok=True)
 missing = set()
 for f in sorted(glob.glob(SITE + "*.html")):
     fn = os.path.basename(f)
+    if fn in NO_PT: continue  # páginas nuevas sin traducción PT aún
     soup = BeautifulSoup(open(f).read(), "html.parser")
     if True:
         soup.html["lang"] = "pt-BR"
@@ -33,6 +36,9 @@ for f in sorted(glob.glob(SITE + "*.html")):
         if m and norm(m["content"]) in M: m["content"] = M[norm(m["content"])]
         nav = soup.find("nav", class_="idioma")
         if nav: nav["aria-label"] = "Idioma"
+    if fn == "soluciones.html":
+        blk = soup.find(id="por-tipo")
+        if blk: blk.decompose()
     # asset paths
     for el in soup.find_all(True):
         for a in ("src", "href", "poster"):
