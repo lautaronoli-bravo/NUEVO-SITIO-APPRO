@@ -87,7 +87,7 @@ P["appro.html"] = ("APPro – CRM para centros de servicio", [
          img("2025/08/INTELIGENCIA-ARTIFICIAL-1.gif", "SophIA en APPro")), "gris"),
  sec('<div class="telefonos">' + "".join(img(f"img/{n}.jpg", a) for n, a in [("app-nueva-orden", "Nueva orden por patente"), ("app-checklist", "Checklist de inspección"), ("app-acciones", "Acciones de la orden"), ("app-firma", "Firma de conformidad")]) + '</div>'
      + '<div class="dos" style="margin-top:56px"><div>' + img("img/cotizacion-formas-pago.jpg", "Cotización con precios por forma de pago", style="border-radius:12px;box-shadow:var(--sombra)") + '</div><div>' + img("img/precios-por-pago.jpg", "Precios por forma de pago", style="border-radius:12px;box-shadow:var(--sombra)") + '</div></div>'),
- sec(dos(titulo("Retorno", 'APPro te permite medir <em>el retorno</em> sobre la inversión publicitaria', "Aumentá el ticket promedio y las cotizaciones con la herramienta de inspección más eficiente del mercado."),
+ sec(dos(titulo("Retorno", 'APPro te permite medir <em>el retorno</em> sobre la inversión publicitaria', "Con BMP medí tus campañas de Google, Meta y WhatsApp, y aumentá el ticket promedio y las cotizaciones con la herramienta de inspección más eficiente del mercado."),
          img("2025/09/APPro-SEP25-Original.pptx.png", "Reporte de retorno en APPro")), "azul"),
  sec(titulo("Etapas", 'Una herramienta para <em>cada momento</em> del cliente')
      + grilla([card_num("01", "Preventa y prospección", "Registrá la información de tus clientes en minutos y ofrecele un seguimiento comercial."),
