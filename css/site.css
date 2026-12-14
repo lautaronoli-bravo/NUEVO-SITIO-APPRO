@@ -249,13 +249,13 @@ html[data-theme="dark"] .pre{color:#9FC9EA}
 /* Botón de demo flotante (solo escritorio) */
 .demo-flotante{display:none}
 
-/* Escritorio: vidrio líquido solo en el header y en el botón de demo flotante */
+/* Escritorio: vidrio líquido solo en el header */
 @media (min-width:1181px){
 :root{--glass:rgba(255,255,255,.38);--glass-borde:rgba(255,255,255,.75)}
 html[data-theme="dark"]{--glass:rgba(18,37,54,.5);--glass-borde:rgba(255,255,255,.12)}
-.cab{background:var(--glass)!important;backdrop-filter:blur(20px) saturate(190%);-webkit-backdrop-filter:blur(20px) saturate(190%);border-bottom:1px solid var(--glass-borde)!important;box-shadow:0 8px 30px -12px rgba(0,43,73,.25)}
-html[data-theme="dark"] .cab{background:rgba(11,22,32,.55)!important}
+.cab{background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.42))!important;backdrop-filter:blur(24px) saturate(200%);-webkit-backdrop-filter:blur(24px) saturate(200%);border-bottom:1px solid rgba(255,255,255,.85)!important;box-shadow:0 10px 30px -12px rgba(0,43,73,.3),inset 0 -1px 0 rgba(255,255,255,.6)}
+html[data-theme="dark"] .cab{background:linear-gradient(180deg,rgba(18,37,54,.7),rgba(11,22,32,.45))!important;border-bottom:1px solid rgba(255,255,255,.12)!important}
 .cab .btn-demo{display:none}
-.demo-flotante{display:inline-flex;position:fixed;right:22px;bottom:22px;z-index:999;align-items:center;padding:14px 22px;border-radius:999px;background:rgba(227,27,35,.85);color:#fff;font-weight:800;font-size:15px;text-decoration:none;backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 34px -10px rgba(227,27,35,.75)}
-.demo-flotante:hover{background:rgba(195,20,27,.92)}
+.demo-flotante{display:inline-flex;position:fixed;right:22px;bottom:22px;z-index:999;align-items:center;padding:14px 22px;border-radius:999px;background:var(--rojo);color:#fff;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 14px 34px -10px rgba(227,27,35,.6)}
+.demo-flotante:hover{background:var(--rojo-2)}
 }
