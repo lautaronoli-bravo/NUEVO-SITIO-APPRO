@@ -1,0 +1,207 @@
+import html as _h
+WP = "https://autopartespro.com/wp-content/uploads/"
+LOGO = WP + "2026/11/image-2.webp"
+WA = "https://wa.link/67c1vc"
+PLAY = "https://play.google.com/store/apps/details?id=com.bravo.appro_app"
+DEMO = "solicitud-de-demo.html"
+CAL = "https://calendly.com/mariela-bravosm"
+SISTEMA = "https://approcrm.com/"
+FLAG_ES = '<svg viewBox="0 0 30 20" width="26" height="18" aria-hidden="true"><rect width="30" height="20" rx="3" fill="#C60B1E"/><rect y="5" width="30" height="10" fill="#FFC400"/></svg>'
+FLAG_BR = '<svg viewBox="0 0 30 20" width="26" height="18" aria-hidden="true"><rect width="30" height="20" rx="3" fill="#009B3A"/><path d="M15 2.6 27 10 15 17.4 3 10z" fill="#FEDF00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6 9.2c2.9-.5 6.1.1 8.8 1.6" stroke="#fff" stroke-width=".9" fill="none"/></svg>'
+RUEDA = '<svg class="rueda" viewBox="0 0 600 600" aria-hidden="true" fill="none" stroke="{c}"><circle cx="300" cy="300" r="270" stroke-width="54" stroke-dasharray="20 9"></circle><circle cx="300" cy="300" r="222" stroke-width="26" stroke-dasharray="46 7"></circle><circle cx="300" cy="300" r="196" stroke-width="10" stroke-dasharray="12 12"></circle><circle cx="300" cy="300" r="150" stroke-width="3"></circle><circle cx="300" cy="300" r="104" stroke-width="22" stroke-dasharray="54 28"></circle></svg>'
+
+SOL = [("appro.html", "APPro", "CRM para centros de servicio"), ("bmp.html", "BMP", "Marketing automatizado"), ("scanpro.html", "ScanPro", "Escáner de neumáticos"),
+       ("appro-erp.html", "APPro ERP", "ERP con Odoo"), ("sophia.html", "SophIA", "Asistente de IA")]
+NAV = [("precios.html", "Precios"), ("casos-de-exito.html", "Casos de éxito"), ("quienes-somos.html", "Quiénes somos"), ("partner.html", "Partner"), ("blog.html", "Blog")]
+
+
+def wp(p):
+    return p if p.startswith(("http", "img/")) else WP + p
+
+
+def esc(t):
+    return _h.escape(t, quote=False)
+
+
+def header(active):
+    sol_act = active in [s[0] for s in SOL]
+    sub = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}<small>{d}</small></a>' for h, t, d in SOL)
+    nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV)
+    return f'''<a class="salto" href="#contenido">Ir al contenido</a>
+<header class="cab"><div class="wrap">
+<a class="logo" href="index.html" aria-label="APPro, inicio"><img src="{LOGO}" alt="APPro" width="120" height="30"></a>
+<input type="checkbox" id="nav" class="nav-toggle" aria-label="Abrir menú">
+<label for="nav" class="burger" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#002B49" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+<nav class="menu" aria-label="Principal">
+<details class="sub"><summary{' class="activo"' if sol_act else ''}>Soluciones</summary><div class="sub-panel">{sub}</div></details>
+{nav}
+<a class="btn btn-sistema" href="{SISTEMA}" target="_blank" rel="noopener">Ingresar a APPro <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+<a class="btn btn-rojo btn-demo" href="{DEMO}">Solicitá una demo</a>
+</nav>
+<nav class="idioma" aria-label="Idioma"><span aria-current="true" aria-label="Español" title="Español">{FLAG_ES}</span><a href="pt/{active}" hreflang="pt-BR" lang="pt-BR" aria-label="Português" title="Português">{FLAG_BR}</a></nav>
+</div></header>'''
+
+
+def footer():
+    col = lambda t, ls: f'<div><h4>{t}</h4>' + "".join(f'<a href="{h}">{x}</a>' for h, x in ls) + '</div>'
+    return f'''<section class="cierre">{RUEDA.format(c="#fff")}<div class="wrap"><div><h2 class="display">Solicitá una demo</h2><p>Todo lo que necesita un centro de servicios, en un solo lugar. Con el respaldo de BraVo.</p></div>
+<div class="botones"><a class="btn btn-blanco" href="{DEMO}">Solicitá una demo</a><a class="btn btn-linea-blanca" href="{WA}">Consultá por WhatsApp</a></div></div></section>
+<footer class="pie"><div class="wrap">
+<div class="pie-cols">
+<div><img src="{LOGO}" alt="APPro" width="110" height="28" style="margin-bottom:14px"><p>Software de centros de servicio automotriz. Con el respaldo de BraVo Digital Solutions.</p><a href="mailto:contact@bravosm.com" style="margin-top:10px;font-weight:700">contact@bravosm.com</a></div>
+{col("Soluciones", [(h, t) for h, t, d in SOL] + [("soluciones.html", "Todas las soluciones"), ("scanner-de-neumaticos.html", "Scanner de llantas"), ("checklist.html", "Checklist digital")])}
+{col("Empresa", NAV + [("testimonios.html", "Testimonios"), ("bravo-academy.html", "BraVo Academy")])}
+{col("Clientes", [(SISTEMA, "Ingresar a APPro"), ("videos-tutoriales.html", "Videos tutoriales"), ("actualizacion-appro-ia.html", "Actualización APPro IA"), (DEMO, "Solicitud de demo"), (WA, "WhatsApp")])}
+{col("Legales", [("aviso-legal.html", "Aviso legal"), ("descargo-de-responsabilidad.html", "Descargo de responsabilidad"), ("privacidad-ue.html", "Privacidad (UE)"), ("privacidad-uk.html", "Privacidad (UK)"), ("privacidad-br.html", "Privacidad (BR)"), ("cookies-ue.html", "Cookies (UE)"), ("cookies-uk.html", "Cookies (UK)"), ("cookies-br.html", "Cookies (BR)")])}
+</div>
+<div class="pie-base"><span>Software de centros de servicio automotriz · © 2026 APPro Soluciones Digitales.</span><span><a href="https://www.facebook.com/autopartesproCRM" style="display:inline">Facebook</a> · <a href="https://www.instagram.com/autopartespro/" style="display:inline">Instagram</a></span></div>
+</div></footer>
+<a class="wa" href="{WA}" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>'''
+
+
+def page(fn, title, body, desc="APPro de BraVo · CRM automotriz para centros de servicio.", lang="es", script=""):
+    return f'''<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)} | APPro de BraVo</title>
+<meta name="description" content="{_h.escape(desc)}">
+<link rel="icon" href="{LOGO}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/motion.css">
+<script>document.documentElement.classList.add("m");setTimeout(function(){{if(!window.__motion)document.documentElement.classList.add("m-ready")}},2500)</script>
+<script src="js/motion.js" defer></script>
+</head>
+<body>
+{header(fn)}
+<main id="contenido">
+{body}
+</main>
+{footer()}
+{script}
+</body>
+</html>
+'''
+
+
+# ---------- componentes ----------
+def hero(rotulo, h1, bajada, botones="", media="", solo=False, extra=""):
+    cls = "hero solo" if (solo or not media) else "hero"
+    m = f'<div class="hero-media">{media}</div>' if media else ""
+    return f'<section class="{cls}">{RUEDA.format(c="#002B49")}<div class="wrap"><div>{f'<p class="rotulo">{rotulo}</p>' if rotulo else ''}<h1{' style="margin-top:14px"' if rotulo else ''}>{h1}</h1><p class="bajada">{bajada}</p>{extra}{f"<div class=botones>{botones}</div>" if botones else ""}</div>{m}</div></section>'
+
+
+def sec(inner, cls="", id_=None):
+    i = f' id="{id_}"' if id_ else ""
+    return f'<section class="sec {cls}"{i}><div class="wrap">{inner}</div></section>'
+
+
+def titulo(rot, h2, baj="", centro=False):
+    return f'<div class="titulo{" centro" if centro else ""}">' + (f'<p class="rotulo">{rot}</p>' if rot else "") + f'<h2 class="display">{h2}</h2>' + (f'<p class="bajada">{baj}</p>' if baj else "") + '</div>'
+
+
+def btn(t, href, k="rojo"):
+    return f'<a class="btn btn-{k}" href="{href}">{t}</a>'
+
+
+def botones(*b):
+    return '<div class="botones">' + "".join(b) + '</div>'
+
+
+def img(src, alt="", cls="", style=""):
+    c = f' class="{cls}"' if cls else ""
+    s = f' style="{style}"' if style else ""
+    return f'<img src="{wp(src)}" alt="{_h.escape(alt)}" loading="lazy"{c}{s}>'
+
+
+def grilla(items, cls=""):
+    return f'<div class="grilla {cls}">' + "".join(items) + '</div>'
+
+
+def card(title, text="", image=None, contain=False, extra="", cls=""):
+    im = img(image, title, "cimg contain" if contain else "cimg") if image else ""
+    return f'<div class="card {cls}">{im}<h3>{title}</h3>' + (f'<p>{text}</p>' if text else "") + extra + '</div>'
+
+
+def card_num(n, title, text, oscura=False):
+    return f'<div class="card num{" oscura" if oscura else ""}"><b>{n}</b><div><h3>{title}</h3><p>{text}</p></div></div>'
+
+
+def linea(title, text=""):
+    return f'<div class="linea-top"><h3>{title}</h3>' + (f'<p>{text}</p>' if text else "") + '</div>'
+
+
+def checks(items):
+    return '<ul class="lista-check">' + "".join(f"<li>{x}</li>" for x in items) + '</ul>'
+
+
+def stat(n, label):
+    return f'<div class="stat"><b>{n}</b><span>{label}</span></div>'
+
+
+def dos(a, b, inv=False):
+    return f'<div class="dos{" inv" if inv else ""}"><div>{a}</div><div>{b}</div></div>'
+
+
+def yt(vid, title="Video"):
+    return f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{_h.escape(title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
+
+
+def mp4(src, poster=None):
+    return f'<div class="video"><video src="{wp(src)}" controls preload="metadata" playsinline></video></div>'
+
+
+def filas(items):
+    ic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>'
+    return '<div class="filas">' + "".join(f'<div>{ic}<div><h3>{t}</h3><p>{d}</p></div></div>' for t, d in items) + '</div>'
+
+
+def faq(items):
+    return '<div class="faq">' + "".join(f'<div><h3>{q}</h3><p>{a}</p></div>' for q, a in items) + '</div>'
+
+
+def field(label, kind="text", req=True, ph="", options=None):
+    s = " *" if req else ""
+    r = " required" if req else ""
+    if kind == "select":
+        opts = options or ["Argentina", "México", "Brasil", "Chile", "Uruguay", "Paraguay", "Perú", "Colombia", "Ecuador", "Bolivia", "Costa Rica", "Panamá", "España", "Otro"]
+        c = f'<select{r}><option value="">Seleccioná una opción</option>' + "".join(f"<option>{o}</option>" for o in opts) + '</select>'
+    elif kind == "textarea":
+        c = f'<textarea{r}></textarea>'
+    else:
+        c = f'<input type="{kind}" placeholder="{ph}"{r}>'
+    return f'<label>{label}{s}{c}</label>'
+
+
+def form(title, sub, fields, boton, nota="Usamos tus datos para contactarte sobre APPro. Podés darte de baja cuando quieras. <a href=\"privacidad-ue.html\">Política de privacidad</a>."):
+    return f'<form class="form" onsubmit="return false"><h3 class="cond" style="font-style:italic;font-weight:800;font-size:2rem">{title}</h3>' + (f'<p class="peque">{sub}</p>' if sub else "") + "".join(fields) + f'<button class="btn btn-rojo" type="submit">{boton}</button><p class="nota">{nota}</p></form>'
+
+
+def markup(text):
+    """Convierte el marcado simple (# h2, ## h3, - lista, > cta) a HTML."""
+    out, ul = [], []
+    def flush():
+        if ul:
+            out.append("<ul>" + "".join(f"<li>{esc(x)}</li>" for x in ul) + "</ul>")
+            ul.clear()
+    for ln in text.split("\n"):
+        ln = ln.rstrip()
+        if not ln:
+            continue
+        if ln.startswith("- "):
+            ul.append(ln[2:]); continue
+        flush()
+        if ln.startswith("## "):
+            out.append(f"<h3>{esc(ln[3:])}</h3>")
+        elif ln.startswith("# "):
+            out.append(f"<h2>{esc(ln[2:])}</h2>")
+        elif ln.startswith("> "):
+            out.append(f'<p class="cta-linea">{esc(ln[2:])}</p>')
+        else:
+            out.append(f"<p>{esc(ln)}</p>")
+    flush()
+    return "\n".join(out)
