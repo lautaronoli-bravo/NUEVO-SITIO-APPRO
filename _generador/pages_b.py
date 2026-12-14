@@ -41,7 +41,7 @@ def plan_html(name, price, per, intro, items, promo, impl, pop):
 
 
 tabs = '<div class="tabs" role="tablist" aria-label="Región">' + "".join(f'<button type="button" role="tab" data-tab="{k}" aria-selected="{"true" if k == "ar" else "false"}">{lab}</button>' for k, lab, _, _ in REG) + '</div>'
-panels = "".join(f'<div role="tabpanel" data-panel="{k}"{"" if k == "ar" else " hidden"}><div class="grilla" style="margin-top:36px">' + "".join(plan_html(*pl) for pl in pls) + '</div>'
+panels = "".join(f'<div role="tabpanel" data-panel="{k}"{"" if k == "ar" else " hidden"}><div class="grilla" style="margin-top:0">' + "".join(plan_html(*pl) for pl in pls) + '</div>'
                  + "".join(f'<p class="peque" style="margin-top:14px">{n}</p>' for n in notes) + '</div>' for k, lab, pls, notes in REG)
 TAB_JS = '''<script>
 document.querySelectorAll('[data-tab]').forEach(function (b) {
@@ -54,7 +54,7 @@ document.querySelectorAll('[data-tab]').forEach(function (b) {
 </script>'''
 P["precios.html"] = ("Precios", [
  hero("Precios", '<span class="pre">El mejor sistema,</span>al <em>mejor precio</em>', "Diseñados para cada etapa de crecimiento de tu centro de servicios. Todos los precios publicados son sin impuestos (IVA no incluido).", solo=True, extra='<div style="margin-top:26px">' + tabs + '</div>'),
- sec(panels + '<p class="peque" style="margin-top:28px">Los precios varían por regiones debido a las diferentes integraciones con fuentes de datos locales y normativas de uso de datos.</p>', "gris"),
+ sec(panels + '<p class="peque" style="margin-top:28px">Los precios varían por regiones debido a las diferentes integraciones con fuentes de datos locales y normativas de uso de datos.</p>', "gris", id_="planes"),
 ], "Planes Digital, Smart, Vision y APPro ERP para Argentina, México y Brasil.", TAB_JS)
 
 # ===================== CASOS =====================
