@@ -82,7 +82,7 @@ P["appro.html"] = ("APPro – CRM para centros de servicio", [
  sec(grilla([linea("Clientes y vehículos", "Gestioná la información de tus clientes y sus vehículos en el mismo lugar."),
              linea("Checklist con SophIA", "Realizá un checklist digital de manera rápida y efectiva con ayuda de SophIA, nuestra asistente de inteligencia artificial."),
              linea("Recordatorios automáticos", "Automatizá procesos dentro de tu taller y enviá recordatorios automáticos a tus clientes para que sepan cuándo deben regresar.")]), "chica"),
- sec(dos(titulo("Del ingreso a la firma", 'Todo el proceso, <em>desde cualquier dispositivo</em>') +
+ sec(dos(titulo("Del ingreso a la firma", 'Poné la patente y <em>se completan solos los datos del cliente</em>') +
          checks(["Registrá la información de tu cliente y su vehículo con inteligencia artificial.", "Realizá un checklist digital completo con la medición de neumáticos desde cualquier dispositivo móvil.", "Cotizá de manera automática con todos tus métodos de pago.", "Firmá de manera digital las cotizaciones emitidas."]) + '<div class="botones" style="margin-top:24px">' + btn("Solicitá más información", DEMO) + '</div>',
          img("2025/08/INTELIGENCIA-ARTIFICIAL-1.gif", "SophIA en APPro")), "gris"),
  sec('<div class="telefonos">' + "".join(img(f"img/{n}.jpg", a) for n, a in [("app-nueva-orden", "Nueva orden por patente"), ("app-checklist", "Checklist de inspección"), ("app-acciones", "Acciones de la orden"), ("app-firma", "Firma de conformidad")]) + '</div>'
