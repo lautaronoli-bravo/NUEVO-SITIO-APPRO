@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>(function(){var t=null;try{t=localStorage.getItem("appro-tema")}catch(e){}if(!t){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}if(t==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
 <link href="../css/site.css" rel="stylesheet"/>
 <link href="../css/motion.css" rel="stylesheet"/>
 <script>document.documentElement.classList.add("m");setTimeout(function(){if(!window.__motion)document.documentElement.classList.add("m-ready")},2500)</script>
@@ -33,6 +34,7 @@
 <a class="btn btn-sistema" href="https://approcrm.com/" rel="noopener" target="_blank">Entrar no APPro <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="16"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
 <a class="btn btn-rojo btn-demo" href="solicitud-de-demo.html">Solicite uma demo</a>
 </nav>
+<button aria-label="Modo escuro" aria-pressed="false" class="tema" title="Modo escuro" type="button"><svg aria-hidden="true" class="luna" viewbox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><svg aria-hidden="true" class="sol" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
 <nav aria-label="Idioma" class="idioma"><a aria-label="Español" href="../lanzamiento-appro-2-6.html" hreflang="es" lang="es" title="Español"><svg aria-hidden="true" height="18" viewbox="0 0 30 20" width="26"><rect fill="#C60B1E" height="20" rx="3" width="30"></rect><rect fill="#FFC400" height="10" width="30" y="5"></rect></svg></a><span aria-current="true" aria-label="Português" title="Português"><svg aria-hidden="true" height="18" viewbox="0 0 30 20" width="26"><rect fill="#009B3A" height="20" rx="3" width="30"></rect><path d="M15 2.6 27 10 15 17.4 3 10z" fill="#FEDF00"></path><circle cx="15" cy="10" fill="#002776" r="4.6"></circle><path d="M10.6 9.2c2.9-.5 6.1.1 8.8 1.6" fill="none" stroke="#fff" stroke-width=".9"></path></svg></span></nav>
 </div></header>
 <main id="contenido">
@@ -57,5 +59,10 @@
 <div class="pie-base"><span>Software para centros de serviço automotivo · © 2026 APPro Soluciones Digitales.</span><span><a href="https://www.facebook.com/autopartesproCRM" style="display:inline">Facebook</a> · <a href="https://www.instagram.com/autopartespro/" style="display:inline">Instagram</a></span></div>
 </div></footer>
 <a aria-label="Fale com a gente pelo WhatsApp" class="wa" href="https://wa.link/67c1vc"><svg aria-hidden="true" fill="#fff" viewbox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"></path></svg></a>
+<script>(function(){var b=document.querySelector(".tema");if(!b)return;
+function pinta(){b.setAttribute("aria-pressed",document.documentElement.getAttribute("data-theme")==="dark"?"true":"false")}
+pinta();b.addEventListener("click",function(){var oscuro=document.documentElement.getAttribute("data-theme")!=="dark";
+if(oscuro)document.documentElement.setAttribute("data-theme","dark");else document.documentElement.removeAttribute("data-theme");
+try{localStorage.setItem("appro-tema",oscuro?"dark":"light")}catch(e){}pinta()})})();</script>
 </body>
 </html>

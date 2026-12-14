@@ -212,3 +212,33 @@ h3{font-family:var(--body);font-weight:800;font-size:1.14rem;line-height:1.3;col
 @media (min-width:1181px) and (max-width:1320px){.menu{gap:12px}.menu>a,.menu summary{font-size:.86rem}.menu>a.btn,.menu>a.btn-sistema{padding:10px 13px;font-size:.86rem}}
 .display,h1,h2,h3{overflow-wrap:break-word}
 html,body{overflow-x:clip}
+
+/* Botón de tema (claro/oscuro) */
+.tema{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:0;background:#fff;color:var(--azul);box-shadow:inset 0 0 0 1px var(--linea);cursor:pointer;flex:none;margin-left:12px;padding:0}
+.tema:focus-visible{outline:2px solid var(--rojo);outline-offset:2px}
+.tema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tema .sol{display:none}
+html[data-theme="dark"] .tema .sol{display:block}
+html[data-theme="dark"] .tema .luna{display:none}
+html[data-theme="dark"] .tema{background:#122536;color:#E8EEF4}
+@media (max-width:1180px){.cab .tema{order:1;margin:0 8px 0 auto}.cab .idioma{margin-left:0}}
+
+/* Modo oscuro */
+html[data-theme="dark"]{color-scheme:dark;--ink:#E8EEF4;--texto:#C3CED9;--slate:#9AAABB;--linea:#2A3F52;--gris-1:#0F1F2E;--gris-2:#15283A;--gris-3:#2A4157;--sombra:0 1px 2px rgba(0,0,0,.4),0 12px 32px -12px rgba(0,0,0,.6)}
+html[data-theme="dark"] body{background:#0B1620}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] .display,html[data-theme="dark"] h4{color:var(--ink)}
+html[data-theme="dark"] .cab{background:rgba(11,22,32,.96)}
+html[data-theme="dark"] .card,html[data-theme="dark"] .cita,html[data-theme="dark"] .plan,html[data-theme="dark"] .form,html[data-theme="dark"] .post-card,html[data-theme="dark"] .chip,html[data-theme="dark"] .menu,html[data-theme="dark"] .sub-panel,html[data-theme="dark"] .idioma{background:#122536}
+html[data-theme="dark"] .plan.pop{background:#0A3A5E}
+html[data-theme="dark"] .sec.azul,html[data-theme="dark"] .card.oscura{background:#0A2F4D}
+html[data-theme="dark"] .tabs button{background:#122536;color:var(--ink);box-shadow:inset 0 0 0 1.5px #2A4157}
+html[data-theme="dark"] .tabs button[aria-selected=true]{background:#E8EEF4;color:#0B1620}
+html[data-theme="dark"] .btn-linea{color:var(--ink);box-shadow:inset 0 0 0 2px #5FA9DD}
+html[data-theme="dark"] .btn-linea:hover{background:#5FA9DD;color:#0B1620}
+html[data-theme="dark"] .hero{background:linear-gradient(168deg,#1B3247 0%,#0F1F2E 46%,#0B1620 100%)}
+html[data-theme="dark"] .rueda{stroke:#1F4A70}
+html[data-theme="dark"] .menu>a:not(.btn),html[data-theme="dark"] .menu summary,html[data-theme="dark"] .sub-panel a{color:var(--ink)}
+html[data-theme="dark"] .menu>a.activo,html[data-theme="dark"] .menu>a[aria-current]{color:var(--rojo)}
+html[data-theme="dark"] .pie{background:#071018}
+html[data-theme="dark"] .pre{color:#9FC9EA}
+@media (min-width:1181px){html[data-theme="dark"] .menu{background:transparent}}
