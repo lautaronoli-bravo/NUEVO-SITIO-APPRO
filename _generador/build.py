@@ -6,6 +6,7 @@ from pages_a import P as A
 from pages_b import P as B
 from pages_c import P as C
 from pages_d import P as D
+from pages_e import P as E
 import seo
 
 OUT = os.path.dirname(GEN) + "/"
@@ -17,7 +18,7 @@ shutil.copy(GEN + "/motion.css", OUT + "css/motion.css")
 os.makedirs(OUT + "js", exist_ok=True)
 shutil.copy(GEN + "/motion.js", OUT + "js/motion.js")
 
-ALL = {**A, **B, **C, **D}
+ALL = {**A, **B, **C, **D, **E}
 for fn, v in ALL.items():
     title, body = v[0], v[1]
     desc = seo.DESC.get(fn) or (v[2] if len(v) > 2 and v[2] else "APPro de BraVo · CRM automotriz para centros de servicio.")
@@ -58,7 +59,8 @@ LLMS = """# APPro
 - Reportes gerenciales, API de integración y Power BI.
 - ScanPro: escaneo de neumáticos con el celular.
 - SophIA: asistente de inteligencia artificial para la posventa.
-- APPro ERP: administración integrada con Odoo.
+- APPro ERP: facturación, stock, cuentas corrientes, compras y posventa en un solo sistema.
+- BraVo Boxes: producto aparte que se conecta a tu sistema y convierte tus datos en decisiones.
 
 ## Páginas principales
 - Inicio: https://autopartespro.com/

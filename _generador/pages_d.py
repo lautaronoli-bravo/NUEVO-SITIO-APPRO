@@ -45,7 +45,7 @@ P["software-para-concesionarias.html"] = ("Software para concesionarias", _tipo(
     "Historial de vehículos, órdenes de servicio y campañas de fidelización para la posventa de tu concesionaria.",
     ["Historial de vehículos y órdenes de servicio", "Cotizaciones y seguimiento de la posventa",
      "Campañas de marketing con BMP", "Integración con APPro ERP para la administración"],
-    [("¿Se puede integrar con un ERP?", "Sí. APPro ERP está integrado con Odoo y conecta la operación del taller con la administración."),
+    [("¿Se puede integrar con un ERP?", "Sí. APPro ERP conecta la operación del taller con la administración, en un solo sistema."),
      ("¿Qué incluye la posventa?", "Órdenes de servicio, cotizaciones, recordatorios a clientes y reportes. Te mostramos el alcance en la demo.")],
     "Concesionarias"))
 

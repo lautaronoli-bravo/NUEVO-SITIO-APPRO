@@ -158,3 +158,32 @@ html.m .cierre.in .display{clip-path:inset(-10% -5% -10% 0)}
 .vista.on>*:nth-child(4){transition-delay:.15s}.vista.on>*:nth-child(5){transition-delay:.35s}.vista.on>*:nth-child(6){transition-delay:.55s}.vista.on>*:nth-child(7){transition-delay:.75s}.vista.on>*:nth-child(8){transition-delay:.95s}
 @media (prefers-reduced-motion:reduce){.vista,.vista>*{transition:none!important}.on .campo .tipeo{animation:none;width:auto}}
 @media (max-width:959px){.pista{gap:40px}.telefono{width:min(280px,82%)}.telefono-wrap{order:-1}}
+
+/* ===== BraVo Boxes · animaciones (solo con movimiento permitido) ===== */
+@media (prefers-reduced-motion:no-preference){
+html.m .bb-flujo .bb-nodo{animation:bb-entra .9s var(--e) both}
+html.m .bb-flujo .bb-nodo:first-child{animation-delay:.2s}
+html.m .bb-flujo .bb-nodo:last-child{animation-delay:.5s}
+html.m .bb-flujo .bb-puente{animation:bb-fade .8s var(--e) .45s both}
+html.m .bb-flujo .bb-puente::before{transform-origin:0 50%;animation:bb-linea 1.1s var(--e) .6s both}
+html.m .bb-pulso{animation:bb-viaja 2.6s linear 1.2s infinite}
+html.m .bb-pulso.p2{animation-delay:2.5s}
+html.m .bb-nodo-b{animation:bb-entra .9s var(--e) .5s both,bb-brillo 4s ease-in-out 1.6s infinite}
+html.m .bb-num{animation:bb-cuenta .8s var(--e) both}
+html.m .bb-chat .bb-burbuja{opacity:0;animation:bb-aparece .6s var(--e) both}
+html.m .bb-chat .bb-yo{animation-delay:.5s}
+html.m .bb-chat .bb-sophia{animation-delay:1.4s}
+html.m .bb-precio{animation:bb-cuenta .7s var(--e) both}
+}
+@keyframes bb-entra{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes bb-fade{from{opacity:0}to{opacity:1}}
+@keyframes bb-linea{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes bb-viaja{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:calc(100% - 12px);opacity:0}}
+@keyframes bb-brillo{0%,100%{box-shadow:0 26px 50px -26px rgba(0,43,73,.7)}50%{box-shadow:0 26px 60px -18px rgba(227,27,35,.45)}}
+@keyframes bb-cuenta{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes bb-aparece{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){
+html.m .bb-pulso{animation-name:bb-viaja-v}
+html.m .bb-pulso.p2{animation-name:bb-viaja-v}
+}
+@keyframes bb-viaja-v{0%{top:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:calc(100% - 12px);opacity:0}}

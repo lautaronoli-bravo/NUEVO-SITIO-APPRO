@@ -10,7 +10,8 @@
 - Reportes gerenciales, API de integración y Power BI.
 - ScanPro: escaneo de neumáticos con el celular.
 - SophIA: asistente de inteligencia artificial para la posventa.
-- APPro ERP: administración integrada con Odoo.
+- APPro ERP: facturación, stock, cuentas corrientes, compras y posventa en un solo sistema.
+- BraVo Boxes: producto aparte que se conecta a tu sistema y convierte tus datos en decisiones.
 
 ## Páginas principales
 - Inicio: https://autopartespro.com/

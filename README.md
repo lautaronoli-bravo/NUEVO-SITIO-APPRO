@@ -7,7 +7,7 @@ Sitio estático (HTML + CSS, sin build). Se publica con GitHub Pages desde `main
 Las imágenes, fotos del equipo y videos se cargan desde `autopartespro.com/wp-content/uploads/` (las del WordPress actual);
 las capturas de `img/` vienen de la carpeta de Drive de APPro, con los datos de clientes difuminados.
 
-## Páginas (46)
+## Páginas (47)
 | Archivo | Título |
 |---|---|
 | actualizacion-appro-ia.html | Actualización a APPro IA 2.5 |
@@ -28,6 +28,7 @@ las capturas de `img/` vienen de la carpeta de Drive de APPro, con los datos de 
 | blog.html | Blog |
 | bmp.html | BMP – Bravo Marketing Platform |
 | bravo-academy.html | BraVo Academy |
+| bravo-boxes.html | BraVo Boxes |
 | casos-de-exito.html | Casos de éxito |
 | checklist.html | Checklist digital |
 | cookies-br.html | Política de cookies (BR) |

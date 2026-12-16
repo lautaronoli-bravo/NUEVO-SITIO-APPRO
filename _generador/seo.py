@@ -3,7 +3,8 @@
 DESC = {
  "index.html": "APPro es el software para centros de servicio automotriz: órdenes, cotizaciones, checklist digital, WhatsApp y ERP en un solo sistema. Pedí tu demo.",
  "appro.html": "APPro digitaliza la recepción, el checklist, las cotizaciones y la posventa de tu taller. Conocé el sistema en una demo gratis.",
- "appro-erp.html": "APPro ERP: administración, operación, ventas y fidelización de tu centro de servicio automotriz, integrado con Odoo. Pedí una demo.",
+ "appro-erp.html": "APPro ERP: facturación, stock, cuentas corrientes, compras y posventa en un solo sistema para centros de servicio automotriz. Pedí una demo.",
+ "bravo-boxes.html": "BraVo Boxes: se conecta a tu sistema, lee tus datos y te muestra cómo está tu negocio, a qué precio vender y qué pasa en el mercado.",
  "scanpro.html": "ScanPro: escáner de neumáticos desde el celular para diagnosticar el desgaste y avisar al cliente. Conocé cómo funciona en una demo.",
  "sophia.html": "SophIA, la inteligencia artificial de APPro para la posventa automotriz: consultas, seguimiento y atención a tus clientes en un solo lugar.",
  "bmp.html": "BMP, la plataforma de marketing de BraVo para centros de servicio: campañas, recordatorios y fidelización de clientes desde APPro.",

@@ -8,10 +8,10 @@ Ahora podés definir una forma de pago predeterminada, y todos los ítems que ag
 Una mejora pensada para vender mejor, más simple y más rápido.
 > Mirá cómo funciona"""),
  dict(slug="appro-erp-nueva-era", title="APPro ERP: la nueva era para la gestión automotriz inteligente", date="Julio 2025",
-      img="2025/07/Diseno-sin-titulo-4.png", yt="", body="""Durante la última edición de Expo Latin Tyre en Panamá, uno de los encuentros más relevantes del sector automotriz en América Latina, BraVo Digital Solutions presentó oficialmente APPro ERP, su nueva solución integral para centros de servicio automotriz. Desarrollada junto a Odoo y basada en la inteligencia artificial de APPro IA 2.5, esta plataforma marca un punto de inflexión en la digitalización de centros de servicios, llanteras y redes de posventa.
+      img="2025/07/Diseno-sin-titulo-4.png", yt="", body="""Durante la última edición de Expo Latin Tyre en Panamá, uno de los encuentros más relevantes del sector automotriz en América Latina, BraVo Digital Solutions presentó oficialmente APPro ERP, su nueva solución integral para centros de servicio automotriz. Basada en la inteligencia artificial de APPro IA 2.5, esta plataforma marca un punto de inflexión en la digitalización de centros de servicios, llanteras y redes de posventa.
 El lanzamiento fue liderado por Matías Borges, CEO y cofundador de BraVo, quien compartió la visión de llevar a cada punto de servicio una gestión más inteligente, rentable y conectada.
 # APPro ERP – El nuevo estándar para la gestión del taller
-APPro ERP fue el gran protagonista del evento. No se trata simplemente de un software más, sino de una solución diseñada desde cero para el funcionamiento real de un centro de servicio. Combina la potencia y escalabilidad de Odoo, la automatización inteligente de APPro IA 2.5, y el respaldo operativo y comercial de BraVo en el sector automotriz.
+APPro ERP fue el gran protagonista del evento. No se trata simplemente de un software más, sino de una solución diseñada desde cero para el funcionamiento real de un centro de servicio. Combina la escalabilidad de una plataforma empresarial, la automatización inteligente de APPro IA 2.5, y el respaldo operativo y comercial de BraVo en el sector automotriz.
 “Con APPro ERP reemplazamos planillas, sistemas aislados y procesos manuales por una plataforma conectada, eficiente y lista para escalar”, afirmó Borges durante la presentación.
 Gracias a la base tecnológica de APPro IA 2.5, la nueva plataforma ERP permite:
 - Reconocer repuestos y vehículos desde imágenes.

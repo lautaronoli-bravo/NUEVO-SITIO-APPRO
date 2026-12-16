@@ -6,10 +6,10 @@ P = {}
 feat = [
  ("Inspecciones digitales", "Realizá inspecciones detalladas y emití informes rápidamente.", "2025/06/pantalla-004.png"),
  ("Reportes", "Revisá informes en tiempo real del funcionamiento total de tu centro de servicios.", "2025/06/pantalla-005.png"),
- ("Gestión administrativa", "Emití facturas y controlá tu stock disponible con nuestra solución avalada por Odoo.", "2025/06/pantalla-006.png"),
+ ("Gestión administrativa", "Emití facturas y controlá tu stock disponible con APPro ERP.", "2025/06/pantalla-006.png"),
  ("Escáner de neumáticos", "Escaneá y diagnosticá el estado de los neumáticos con informes rápidos con ScanPro.", "2026/03/grafica-google-app-1024-x-500-px-3.png"),
  ("Oportunidad de venta", "Hacé el seguimiento comercial de manera automática con nuestro módulo de marketing, BMP.", "2025/06/pantalla-008.png"),
- ("Contabilidad, administración, RRHH y mucho más", "Con la tecnología de Odoo accedé a funciones ilimitadas para las necesidades administrativas de tu empresa.", "2025/09/Captura-de-pantalla-2025-09-10-163442.png"),
+ ("Contabilidad, administración, RRHH y mucho más", "Accedé a funciones completas para las necesidades administrativas de tu empresa, con APPro ERP.", "2025/09/Captura-de-pantalla-2025-09-10-163442.png"),
  ("Gestión de agenda", "Gestioná fácilmente los tiempos de tu agenda y optimizá el tiempo de tu equipo.", "2025/06/pantalla-001.png"),
  ("Cotización a un clic", "Realizá presupuestos en minutos, de manera automática, con todos los métodos de pago.", "2025/06/pantalla-002.png"),
  ("Orden de servicio", "Creá órdenes de trabajo y añadí notas y servicios con un solo clic.", "2025/06/pantalla-003-1.png"),
@@ -43,7 +43,7 @@ home = [
       "APPro es una plataforma integral para centros de servicio que permite a propietarios, gerentes y técnicos gestionar todas sus operaciones desde un solo lugar, optimizando procesos, mejorando la productividad y facilitando la administración comercial con herramientas avanzadas y fáciles de usar.",
       btn("Solicitá una demo", DEMO) + btn("Consultá por WhatsApp", WA, "linea"),
       img("2025/07/conPlay-scaled.png", "APPro en computadora y celular")),
- '<div class="franja"><div class="wrap"><p class="rotulo">Integrado con</p>' + "".join(img("2025/06/" + f, a, style="height:36px;width:auto") for f, a in [("Odoo_Official_Logo.png", "Odoo"), ("image-1-1-300x183.png", "Integración"), ("Anyline.png", "Anyline"), ("chatgpt.png", "ChatGPT"), ("Microsoft.png", "Microsoft")]) + '</div></div>',
+ '<div class="franja"><div class="wrap"><p class="rotulo">Integrado con</p>' + "".join(img("2025/06/" + f, a, style="height:36px;width:auto") for f, a in [("image-1-1-300x183.png", "Integración"), ("Anyline.png", "Anyline"), ("chatgpt.png", "ChatGPT"), ("Microsoft.png", "Microsoft")]) + '</div></div>',
  sec(grilla([stat("+10", "Años de experiencia"), stat("+800", "Centros de servicio operando actualmente"), stat("30%", "Incremento de facturación mensual"), stat("40%", "De los clientes que compraron vuelven"), stat("100%", "Duplicamos la cantidad de cotizaciones")]), "chica"),
  sec(dos(titulo("SophIA BraVo", 'Tu asistente IA <em>experta en posventa</em> automotriz', "Con solo una imagen, SophIA completa datos en APPro como patente, marca, modelo o VIN. También interpreta recomendaciones de mantenimiento, detecta el estado de autopartes usadas para el checklist, segmenta clientes y crea contenido para campañas de marketing directo. Y lo mejor: esto recién empieza.") + botones(btn("Ver más", "sophia.html", "linea")),
          img("2026/11/image-8.webp", "SophIA, la asistente de inteligencia artificial de APPro")), "gris"),
@@ -54,7 +54,7 @@ home = [
  sec(titulo("Desde el comienzo", 'Prepará tu centro de servicios <em>para el éxito</em>')
      + grilla([linea("Atención en el centro de servicios", "Visualizá y organizá las tareas del centro de servicio con el mejor CRM automotriz."),
                linea("Reportes", "Reportes automáticos sobre tu negocio. Visualizá la información en tiempo real para tomar mejores decisiones."),
-               linea("Facturación, contabilidad, administración y RRHH", "Todo en un mismo lugar en nuestro ERP avalado por Odoo."),
+               linea("Facturación, contabilidad, administración y RRHH", "Todo en un mismo lugar, en APPro ERP."),
                linea("Preventa y prospección", "Registrá la información de tus clientes en minutos y ofrecele un seguimiento comercial."),
                linea("Posventa", "Los clientes particulares o flotas podrán acceder al historial de mantenimiento de sus vehículos.")])),
  PROCESO,
@@ -140,28 +140,93 @@ P["scanpro.html"] = ("ScanPro – Escáner de neumáticos", [
 ], "ScanPro: escaneá patente y neumáticos con el celular, diagnosticá el desgaste y avisale al cliente.")
 
 # ===================== ERP =====================
+def _erp_card(nombre, claim, soft, soft_l, sop, sop_l, tot, tot_l, impl, feat, rec=False):
+    def fila(t, v, l):
+        return (f'<div><dt>{t}</dt><dd>{v}' + (f'<small>lista {l}</small>' if l else '') + '</dd></div>')
+    return ('<div class="' + ('card erp-plan erp-rec' if rec else 'card erp-plan') + '">'
+            + ('<span class="erp-tag">★ Recomendado</span>' if rec else '')
+            + f'<p class="rotulo">{nombre}</p><h3>{claim}</h3>'
+            + '<dl class="erp-precios">' + fila("Software", soft, soft_l) + fila("Soporte ERP", sop, sop_l)
+            + '<div class="erp-total"><dt>Total por mes</dt><dd>' + tot + (f'<small>lista {tot_l}</small>' if tot_l else '') + '</dd></div></dl>'
+            + f'<p class="erp-impl">Implementación: <b>{impl}</b></p>'
+            + '<p class="erp-feat">' + feat + '</p></div>')
+
 P["appro-erp.html"] = ("APPro ERP", [
- hero(img("img/logo-appro-erp.png", "APPro ERP", style="height:72px;width:auto"), '<span class="pre">Todo lo que necesitás para administrar, operar, vender y fidelizar,</span>en una <em>sola plataforma</em>',
-      "En la mayoría de los talleres, las herramientas de gestión no están realmente adaptadas al negocio. Por eso creamos APPro ERP, la solución integral desarrollada por BraVo Digital Solutions en conjunto con Odoo, y potenciada por la experiencia de más de 10 años de APPro en el rubro de la posventa automotriz.",
-      btn("Solicitá una demo", DEMO) + btn("Ver precios", "precios.html", "linea"), mp4("2025/07/VID-20250730-WA0061.mp4"),
-      extra='<p style="margin-top:14px">APPro ERP combina tecnología de clase mundial con un conocimiento profundo de cómo funciona un centro de servicio… desde la recepción hasta el seguimiento posventa.</p>'),
- sec(dos(titulo("¿Qué es APPro ERP?", 'Un ERP especializado, pensado <em>desde el primer día</em> para tu operación', "APPro ERP no es un sistema genérico adaptado al taller. Es una plataforma que integra todas las áreas críticas de tu negocio con enfoque 100% automotriz:")
-         + checks(["Gestión administrativa y contable", "Inventarios", "Recepción, órdenes de trabajo y control técnico", "Historial de vehículos, cotizaciones y turnos", "Scanner de neumáticos, checklist digital", "Campañas automatizadas por WhatsApp y email", "CRM y seguimiento de clientes", "IA aplicada a la información del sistema y experta en posventa automotriz"])
-         + '<p style="margin-top:18px">Todo esto, integrado en un solo sistema, con interfaces intuitivas y adaptables a tu forma de trabajar.</p>',
-         img("2025/07/1-e1753878713236-480x270.png", "APPro ERP"))),
- sec(titulo("Beneficios reales", 'Todo lo que necesita tu centro de servicios <em>en un mismo lugar</em>')
-     + checks(["Aumentá la eficiencia de tu equipo técnico y administrativo", "Digitalizá procesos y reducí el uso de papel", "Fidelizá clientes con comunicaciones automáticas y personalizadas", "Tené control total sobre ingresos, servicios y resultados", "Escalá tu negocio sin complicaciones"])
-     + grilla([card("Ahorrá tiempo", "Ahorrá tiempo en la carga manual de entradas y la emisión de presupuestos.", "2025/06/01-980x980.png", True),
-               card("Aumentá la eficiencia", "Agilizá las tareas de cada uno de los procesos de tu centro de servicios.", "2025/06/02-980x980.png", True),
-               card("Integrá toda tu información", "Toda la información de tus clientes en un mismo sistema: desde la emisión de presupuestos hasta la emisión de facturas.", "2025/06/03-980x980.png", True)], "g3").replace('<div class="grilla g3">', '<div class="grilla g3" style="margin-top:40px">'), "gris"),
- sec(dos(titulo("Toda la tecnología en un mismo sistema", 'Código abierto, <em>sin restricciones</em>, hecho para la industria automotriz', "Un software empresarial de código abierto y sin restricciones, ahora personalizado para la industria automotriz.") + botones(btn("Solicitá una demo", DEMO)),
-         img("2025/06/Grupo-527-1.png", "APPro ERP integrado con Odoo"))),
- sec(titulo("Integra con", 'Integra <em>con</em>')
-     + grilla(['<div class="card">' + linea("Gestión empresarial", "") + checks(["Facturación", "Contabilidad", "Gastos", "Gestión de stock", "Y mucho más…"]) + '</div>',
-               '<div class="card">' + linea("Posventa automotriz", "") + checks(["Registro de clientes y vehículos", "Checklist vehicular", "Recordatorios automáticos", "Seguimiento comercial y oportunidades de venta", "Y mucho más…"]) + '</div>'], "g2")
-     + '<div class="grilla g3" style="margin-top:40px">' + "".join(img(f"2025/06/{f}", "Integración APPro ERP") for f in ["Grupo-533.png", "Grupo-530.png", "Grupo-532.png"]) + '</div>'
-     + '<div class="chips" style="margin-top:40px;justify-content:center">' + "".join(f'<span class="chip">{t}</span>' for t in ["Integral", "Simple", "Automático", "Escalable", "Garantía BraVo"]) + '</div>', "gris"),
-], "APPro ERP: la solución integral de BraVo y Odoo para centros de servicio automotriz.")
+ hero(img("img/logo-appro-erp.png", "APPro ERP", style="height:72px;width:auto"), '<span class="pre">Administrá, operá, vendé y fidelizá</span>desde <em>una sola plataforma</em>',
+      "APPro ERP es la solución integral de BraVo Digital Solutions para el posventa automotriz: cuentas corrientes, stock, compras, tesorería e informes, conectados con la recepción del taller y con tus clientes. Más de 10 años de experiencia en el rubro.",
+      btn("Solicitá una demo", DEMO) + btn("Ver precios", "precios.html", "linea"), mp4("2025/07/VID-20250730-WA0061.mp4")),
+ sec(grilla([stat("+12", "Años de experiencia vertical"), stat("+800", "Centros de servicio operando"), stat("9", "Países de América Latina y España"),
+             stat("+30%", "Incremento de ticket promedio"), stat("+2M", "Órdenes de servicio generadas"), stat("+1,3M", "Clientes creados")]), "chica"),
+ sec(dos(titulo("¿Qué es APPro ERP?", 'Un ERP pensado <em>desde el mostrador hasta el balance</em>', "Una misma plataforma conoce a tu cliente y a su vehículo, y cubre todas las necesidades del negocio de posventa. Lo que pasa en el taller alimenta a la administración, y lo que se factura alimenta el CRM.")
+         + checks(["Checklist vehicular con IA", "Scanner de neumáticos", "Historial por vehículo y patente", "Recordatorios de retorno y fidelización", "Cotización con stock en el mostrador", "Cuentas corrientes, cobranzas y tesorería", "Compras con lectura de facturas por IA", "Inventario valorizado e informes impositivos"]),
+         img("2025/07/1-e1753878713236-480x270.png", "APPro ERP")), "gris"),
+ sec(titulo("Toda la operación en una plataforma", 'Cuatro frentes del negocio, <em>un solo ecosistema</em>', centro=True)
+     + grilla([card("01 · Taller y patio", "Ingreso, cotización, órdenes de servicio, checklist con IA, scanner de neumáticos y agenda."),
+               card("02 · CRM y fidelización", "WhatsApp oficial de Meta, campañas, encuestas NPS, Mi Garage y programa de recompensas."),
+               card("03 · Ventas y cobranzas", "Cuenta corriente, recibos, cheques, remitos, pedidos y precios por lista."),
+               card("04 · Compras y finanzas", "Carga de facturas con IA, órdenes de compra, pagos, inventario valorizado y tesorería.")])
+     + '<p class="bb-centro" style="margin-top:32px">SophIA, la inteligencia artificial de APPro, atraviesa los cuatro frentes.</p>'),
+ sec(titulo("Un taller conectado de punta a punta", 'Cada área de tu taller, <em>conectada en un solo flujo</em>', centro=True)
+     + grilla([card("Administración", "Todo el proceso y flujo administrativo del taller, ordenado en un solo lugar."),
+               card("Patio de trabajo", "Usá la app en una tablet, sin complicaciones. Documentá la visita con checklist y fotos, y programá las próximas."),
+               card("Área comercial", "Armá presupuestos y órdenes de servicio. Potenciá la venta con marketing y WhatsApp.")])
+     + '<p class="bb-centro" style="margin-top:32px">Un solo sistema, un solo flujo: lo que se hace en cada área alimenta a las demás.</p>', "gris"),
+ sec(dos(titulo("Desde la app", 'Usá APPro desde la app: <em>mucho más simple</em> para los técnicos', "Una app para tu celular o tablet con los pasos que el técnico necesita, sin cargas dobles.")
+         + checks(["Ingresás la patente y APPro completa los datos del vehículo", "Checklist simple, con fotos, videos y audios", "El cliente firma y el técnico también"])
+         + botones(btn("Solicitá una demo", DEMO)),
+         img("2025/06/Grupo-527-1.png", "APPro ERP desde la app"))),
+ sec(dos(titulo("Novedad · cotización", 'Del presupuesto a la venta: <em>sabé qué se vende y por qué no</em>', "Presupuestos rápidos, claros y profesionales. Tu cliente los recibe por WhatsApp con la opción, sus servicios y todas las formas de pago.")
+         + checks(["Productos y servicios en un solo presupuesto", "Del presupuesto a la orden de servicio en un clic", "Presupuestado vs. vendido: medimos la conversión", "Sabé qué se vende para potenciarlo y enfocá el esfuerzo en lo que no se vende"]),
+         '<div class="conv-demo"><span>Presupuestado</span><i>→</i><span>Vendido</span><i>→</i><span>% de venta</span></div>'), "gris"),
+ sec(titulo("Para redes y mayoristas", 'Todo conectado, <em>cada cliente con su precio</em>', centro=True)
+     + grilla([card("Redes de talleres", "De un taller a una red: casa central con la visión de toda la red, sucursales que operan sobre la misma plataforma y depósitos con mercadería en movimiento. Stock, facturación y rentabilidad en una sola pantalla."),
+               card("Revendedores mayoristas", "Cada cliente con su lista de precios, descuentos y condiciones. Consulta el stock en tiempo real antes de pedir, y el pedido entra solo y descuenta de tu stock.")], "g2")),
+ sec(titulo("Módulos comerciales y financieros", 'Ventas, compras y tesorería <em>en el mismo sistema</em>', centro=True)
+     + grilla([linea("Cuenta corriente", "Extracto con saldo, cuotas y vencimientos, compensación y antigüedad de deuda."),
+               linea("Cobranzas y recibos", "Efectivo, transferencias y cheques, retenciones, imputación parcial y agenda de cobranza."),
+               linea("Pedidos y remitos", "Reserva de stock antes de facturar, entregas parciales y control de facturado contra entregado."),
+               linea("Precios", "Listas con vigencia, por cliente y por volumen, con consulta explicada."),
+               linea("Compras con IA", "Lectura de facturas por foto o PDF, órdenes de compra, aprobación y recepción."),
+               linea("Inventario y tesorería", "Stock valorizado, kardex y toma. Cajas, bancos y conciliación.")], "g3")),
+ sec(titulo("Gestión y control", 'Informes, auditoría e integración <em>para dirigir el negocio</em>', centro=True)
+     + grilla([card("Informes y permisos", "Ventas, deudores, antigüedad, retenciones y Libro IVA. Tabla dinámica con 21 dimensiones y 9 medidas. Permisos por módulo: 15 módulos y 3 niveles de acceso."),
+               card("Auditable", "Nada se borra: las correcciones son anulaciones con su motivo. Los saldos son la suma de los movimientos. 19 parámetros configurables sin programar."),
+               card("Integración y flexibilidad", "API abierta con más de 20 sistemas ERP ya conectados. Una sola versión: todas las instancias reciben las mejoras. Desarrollo a medida con alcance y plazo cotizados.")], "g3"), "gris"),
+ sec(titulo("Fidelización", 'Marketing, WhatsApp oficial y <em>clientes que vuelven</em>', centro=True)
+     + grilla([card("WhatsApp API oficial de Meta", "Chat integrado y envíos masivos con plantillas aprobadas."),
+               card("Marketing platform BMP", "Campañas segmentadas por servicio, vehículo y fecha de compra."),
+               card("Encuestas NPS y recompensas", "Medí la experiencia de tus clientes y activá premios para el retorno.")], "g3")),
+ sec(titulo("Portales y reportes", 'Transparencia para el cliente, el proveedor y <em>la gerencia</em>', centro=True)
+     + grilla([card("Mi Garage", "Portal del cliente y de flotas: historial del vehículo y estado de cada orden, desde un QR."),
+               card("Portal de proveedores", "Stock de varios proveedores, cotización de lo que no tenés y trazabilidad de cada pedido."),
+               card("Reportes gerenciales", "Indicadores online de retorno, recurrencia y checklist, por sucursal y empresa.")], "g3")
+     + '<div class="grilla g3" style="margin-top:40px">' + stat("42%", "De la facturación: clientes con más de una compra") + stat("48%", "De las visitas son recurrentes") + stat("+77%", "En ventas post-check") + '</div>', "gris"),
+ sec(dos(titulo("Inteligencia artificial", 'SophIA, <em>el cerebro del taller</em>', "Atraviesa los cuatro frentes del negocio: analiza las fotos del checklist, redacta mensajes para WhatsApp y lee facturas de proveedores.")
+         + checks(["Análisis visual de daños y desgastes, con evidencia", "Redacción de mensajes y plantillas para WhatsApp", "Lectura de facturas para revisar y aprobar", "La persona siempre confirma: SophIA propone, el equipo decide"])
+         + botones(btn("Conocé SophIA", "sophia.html", "linea")),
+         img("2026/11/image-8.webp", "SophIA, la inteligencia artificial de APPro"))),
+ sec(titulo("Tecnología y datos", 'Tu información, <em>en infraestructura de primer nivel</em>', centro=True)
+     + grilla([card("Alojada en AWS", "Los datos de tu negocio viven en la nube de Amazon Web Services."),
+               card("Componentes de primer nivel", "APPro se apoya en proveedores reconocidos para cada función."),
+               card("Hosting incluido en el abono", "Bases de datos, certificados de seguridad y monitoreo de caídas, sin costo adicional.")], "g3"), "gris"),
+ sec(titulo("Planes · Argentina", 'Cada plan, <em>en dos partes</em>: software y soporte ERP', "Usuarios ilimitados en todos los planes. Valores mensuales, en pesos argentinos y sin IVA. Precios con promoción del 20% sobre el precio de lista, sujetos a condiciones y vigencia comerciales.", centro=True)
+     + '<div class="grilla erp-grilla">'
+     + _erp_card("ERP Digital+", "Digitalizá y facturá", "$127.200", "$159.000", "$72.000", "$90.000", "$199.200", "$249.000", "$387.000", "Soporte por WhatsApp, capacitación funcional y mantenimiento operativo.")
+     + _erp_card("ERP Smart", "Administrá todo tu negocio", "$299.000", "$373.750", "$200.000", "$250.000", "$499.000", "$623.750", "$1.470.000", "Ejecutivo asignado, consultoría e indicadores, optimización de procesos y mejora continua.")
+     + _erp_card("ERP Vision", "Crecé y optimizá", "$399.000", "$498.750", "$300.000", "$375.000", "$699.000", "$873.750", "$2.876.000", "Todo Smart, más soporte prioritario y capacitación personalizada.", rec=True)
+     + _erp_card("ERP Corporativo", "Automatizá y transformá", "A cotizar", "", "A cotizar", "", "A cotizar", "", "a cotizar según alcance", "Todo Vision, más automatizaciones a la medida de tu empresa.")
+     + '</div>'
+     + '<p class="erp-nota">Implementación en pesos argentinos, sin IVA. Sujeta a confirmación comercial y promociones vigentes.</p>', "gris", id_="planes"),
+ sec(titulo("Acompañamiento", 'Un equipo experto <em>te acompaña</em> para que el sistema rinda al 100%', centro=True)
+     + grilla([linea("Configuración experta", "Empresas, maestros, listas de precios, usuarios y checklist."),
+               linea("Carga inicial", "Migramos clientes, artículos y proveedores, más saldos iniciales."),
+               linea("Capacitación", "Cortas, prácticas y grabadas por rol, con soporte directo por WhatsApp."),
+               linea("Mejora continua", "Indicadores y plan de acción con las mejores prácticas del mercado llevadas a tus procesos.")], "g2")
+     + '<div class="grilla g2" style="margin-top:40px">' + card("Piloto y lanzamiento", "Empezamos por una sucursal y evaluás resultados antes de mover las demás. Lanzamos el día más tranquilo del mes.") + card("Plan escalonado", "Sumamos los módulos del ERP de forma gradual, a tu ritmo. Los equipos que completan la implementación reciben la certificación Bravo en estrategias digitales para el posventa automotriz.") + '</div>'),
+ sec(titulo("Próximo paso", 'Llevemos tu centro de servicios <em>al siguiente nivel</em>', "Agendemos una demostración de APPro ERP con tus propios procesos.", centro=True)
+     + botones(btn("Solicitá una demo", DEMO), btn("Consultá por WhatsApp", WA, "linea")), "gris"),
+], "APPro ERP: facturación, stock, cuentas corrientes, compras y posventa en un solo sistema para centros de servicio automotriz. Pedí una demo.")
+
 
 # ===================== SOPHIA =====================
 sop = [("Datos del cliente", "Detecta y carga datos del cliente con una sola imagen."), ("Datos del vehículo", "Detecta y carga datos del vehículo con una sola imagen."), ("Consultas del rubro", "Responde consultas específicas del rubro automotriz."),

@@ -4,8 +4,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 SITE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + "/"; PT = SITE + "pt/"
 todo = json.load(open(os.path.join(os.path.dirname(__file__), "todo.json")))
 T = {}
-for i in range(7):
-    T.update(__import__(f"tr{i}").T)
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "tr*.py"))):
+    T.update(__import__(os.path.basename(_f)[:-3]).T)
 M = {todo[i]: v for i, v in T.items() if 0 <= i < len(todo)}
 ATTRS = ["alt", "placeholder", "aria-label", "title"]
 norm = lambda s: re.sub(r"\s+", " ", s).strip()
