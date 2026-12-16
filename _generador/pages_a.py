@@ -152,7 +152,7 @@ def _erp_card(nombre, claim, soft, soft_l, sop, sop_l, tot, tot_l, impl, feat, r
             + '<p class="erp-feat">' + feat + '</p></div>')
 
 P["appro-erp.html"] = ("APPro ERP", [
- hero(img("img/logo-appro-erp.png", "APPro ERP", style="height:72px;width:auto"), '<span class="pre">Administrá, operá, vendé y fidelizá</span>desde <em>una sola plataforma</em>',
+ hero("APPro ERP", '<span class="pre">Administrá, operá, vendé y fidelizá</span>desde <em>una sola plataforma</em>',
       "APPro ERP es la solución integral de BraVo Digital Solutions para el posventa automotriz: cuentas corrientes, stock, compras, tesorería e informes, conectados con la recepción del taller y con tus clientes. Más de 10 años de experiencia en el rubro.",
       btn("Solicitá una demo", DEMO) + btn("Ver precios", "precios.html", "linea"), mp4("2025/07/VID-20250730-WA0061.mp4")),
  sec(grilla([stat("+12", "Años de experiencia vertical"), stat("+800", "Centros de servicio operando"), stat("9", "Países de América Latina y España"),
@@ -161,10 +161,10 @@ P["appro-erp.html"] = ("APPro ERP", [
          + checks(["Checklist vehicular con IA", "Scanner de neumáticos", "Historial por vehículo y patente", "Recordatorios de retorno y fidelización", "Cotización con stock en el mostrador", "Cuentas corrientes, cobranzas y tesorería", "Compras con lectura de facturas por IA", "Inventario valorizado e informes impositivos"]),
          img("2025/07/1-e1753878713236-480x270.png", "APPro ERP")), "gris"),
  sec(titulo("Toda la operación en una plataforma", 'Cuatro frentes del negocio, <em>un solo ecosistema</em>', centro=True)
-     + grilla([card("01 · Taller y patio", "Ingreso, cotización, órdenes de servicio, checklist con IA, scanner de neumáticos y agenda."),
+     + '<div class="erp-frentes" data-r="sube">' + grilla([card("01 · Taller y patio", "Ingreso, cotización, órdenes de servicio, checklist con IA, scanner de neumáticos y agenda."),
                card("02 · CRM y fidelización", "WhatsApp oficial de Meta, campañas, encuestas NPS, Mi Garage y programa de recompensas."),
                card("03 · Ventas y cobranzas", "Cuenta corriente, recibos, cheques, remitos, pedidos y precios por lista."),
-               card("04 · Compras y finanzas", "Carga de facturas con IA, órdenes de compra, pagos, inventario valorizado y tesorería.")])
+               card("04 · Compras y finanzas", "Carga de facturas con IA, órdenes de compra, pagos, inventario valorizado y tesorería.")]) + '</div>'
      + '<p class="bb-centro" style="margin-top:32px">SophIA, la inteligencia artificial de APPro, atraviesa los cuatro frentes.</p>'),
  sec(titulo("Un taller conectado de punta a punta", 'Cada área de tu taller, <em>conectada en un solo flujo</em>', centro=True)
      + grilla([card("Administración", "Todo el proceso y flujo administrativo del taller, ordenado en un solo lugar."),
@@ -177,7 +177,7 @@ P["appro-erp.html"] = ("APPro ERP", [
          img("2025/06/Grupo-527-1.png", "APPro ERP desde la app"))),
  sec(dos(titulo("Novedad · cotización", 'Del presupuesto a la venta: <em>sabé qué se vende y por qué no</em>', "Presupuestos rápidos, claros y profesionales. Tu cliente los recibe por WhatsApp con la opción, sus servicios y todas las formas de pago.")
          + checks(["Productos y servicios en un solo presupuesto", "Del presupuesto a la orden de servicio en un clic", "Presupuestado vs. vendido: medimos la conversión", "Sabé qué se vende para potenciarlo y enfocá el esfuerzo en lo que no se vende"]),
-         '<div class="conv-demo"><span>Presupuestado</span><i>→</i><span>Vendido</span><i>→</i><span>% de venta</span></div>'), "gris"),
+         '<div class="conv-demo" data-r="escala"><span style="--k:0">Presupuestado</span><i style="--k:1">→</i><span style="--k:2">Vendido</span><i style="--k:3">→</i><span style="--k:4">% de venta</span></div>'), "gris"),
  sec(titulo("Para redes y mayoristas", 'Todo conectado, <em>cada cliente con su precio</em>', centro=True)
      + grilla([card("Redes de talleres", "De un taller a una red: casa central con la visión de toda la red, sucursales que operan sobre la misma plataforma y depósitos con mercadería en movimiento. Stock, facturación y rentabilidad en una sola pantalla."),
                card("Revendedores mayoristas", "Cada cliente con su lista de precios, descuentos y condiciones. Consulta el stock en tiempo real antes de pedir, y el pedido entra solo y descuenta de tu stock.")], "g2")),

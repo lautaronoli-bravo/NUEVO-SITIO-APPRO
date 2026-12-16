@@ -29,7 +29,8 @@ CHAT = ('<div class="bb-chat" aria-hidden="true">'
 P["bravo-boxes.html"] = ("BraVo Boxes", [
  hero("Producto aparte de APPro", '<span class="pre">BraVo Boxes:</span>tus datos, <em>convertidos en decisiones</em>',
       "Se conecta a tu sistema de gestión y lee tus datos para mostrarte cómo está tu negocio, a qué precio vender y qué pasa en el mercado. Sin doble carga.",
-      btn("Solicitá una demo", DEMO) + btn("Ver planes", "#planes", "linea"), FLUJO),
+      btn("Solicitá una demo", DEMO) + btn("Ver planes", "#planes", "linea")),
+ sec(FLUJO, "chica bb-sec-flujo"),
  sec(titulo("Los tres módulos", 'Tres miradas sobre <em>tu negocio</em>', "Cada módulo trabaja con tus datos y te deja la decisión en la mano.", centro=True)
      + grilla([_bb_mod("01", "Gestión", "Cómo está tu negocio", "Ventas, ticket, cotizaciones y checklist, por sucursal.", "Tu propio tablero"),
                _bb_mod("02", "PricePro", "A qué precio vender", "Tu precio contra la competencia, producto por producto.", "Recomendación explicada"),

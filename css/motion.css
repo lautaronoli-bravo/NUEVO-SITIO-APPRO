@@ -187,3 +187,29 @@ html.m .bb-pulso{animation-name:bb-viaja-v}
 html.m .bb-pulso.p2{animation-name:bb-viaja-v}
 }
 @keyframes bb-viaja-v{0%{top:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:calc(100% - 12px);opacity:0}}
+
+/* ===== APPro ERP · animaciones ===== */
+@media (prefers-reduced-motion:no-preference){
+/* frentes: línea que conecta las cuatro tarjetas (solo escritorio) */
+.erp-frentes{position:relative}
+@media (min-width:1000px){
+  html.m .erp-frentes::before{content:"";position:absolute;left:12%;right:12%;top:34px;height:3px;background:linear-gradient(90deg,var(--rojo),var(--azul));transform:scaleX(0);transform-origin:0 50%;transition:transform 1.4s var(--e) .3s;z-index:0}
+  html.m .erp-frentes.in::before{transform:scaleX(1)}
+}
+html.m .erp-frentes .card{position:relative;z-index:1;transition:transform .35s var(--e),box-shadow .35s var(--e)}
+html.m .erp-frentes .card:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 2px var(--rojo)}
+/* chips de conversión en secuencia */
+html.m .conv-demo span,html.m .conv-demo i{opacity:0;transform:translateY(12px);transition:opacity .5s var(--e),transform .6s var(--e);transition-delay:calc(var(--k,0) * 170ms + 250ms)}
+html.m .conv-demo.in span,html.m .conv-demo.in i{opacity:1;transform:none}
+html.m .conv-demo.in span:last-of-type{animation:erp-pulso 2.4s ease-in-out 1.6s infinite}
+/* plan destacado con brillo y etiqueta que cae */
+html.m .erp-plan.erp-rec{animation:erp-brillo 3.2s ease-in-out 1s infinite}
+html.m .erp-plan .erp-tag{animation:erp-cae .7s var(--e) .4s both}
+html.m .erp-plan .erp-precios>div{opacity:0;transform:translateX(-10px);transition:opacity .5s var(--e),transform .5s var(--e);transition-delay:calc(var(--j,0) * 90ms + 300ms)}
+html.m .erp-plan.in .erp-precios>div{opacity:1;transform:none}
+/* cifras de la presentación: sin barra extra, con la misma pulsación que el resto */
+html.m .erp-grilla .erp-plan{transition:transform .35s var(--e),box-shadow .35s var(--e)}
+}
+@keyframes erp-brillo{0%,100%{box-shadow:inset 0 0 0 2px var(--rojo),0 0 0 0 rgba(227,27,35,0)}50%{box-shadow:inset 0 0 0 2px var(--rojo),0 18px 40px -16px rgba(227,27,35,.45)}}
+@keyframes erp-pulso{0%,100%{box-shadow:0 0 0 0 rgba(227,27,35,0)}50%{box-shadow:0 0 0 8px rgba(227,27,35,.12)}}
+@keyframes erp-cae{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
