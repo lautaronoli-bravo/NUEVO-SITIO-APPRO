@@ -360,3 +360,36 @@ html[data-theme="dark"] .erp-precios>div{border-bottom-color:var(--linea)}
   .bb-sec-flujo .bb-puente::before{top:0;bottom:0;left:50%;right:auto;width:3px;height:auto;margin:0}
   .bb-sec-flujo .bb-pulso{left:50%;top:0;margin-left:-6px;margin-top:0}
 }
+
+/* ===== APPro ERP · diagrama de frentes (reemplaza la imagen del logo) ===== */
+.erp-orbita{position:relative;width:100%;max-width:440px;aspect-ratio:1;margin:0 auto}
+.erp-anillo{position:absolute;inset:11%;border-radius:50%;border:2px dashed var(--rojo);opacity:.35}
+.erp-centro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40%;aspect-ratio:1;border-radius:50%;background:var(--rojo);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 22px 44px -18px rgba(227,27,35,.6);z-index:1}
+.erp-centro b{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(1.4rem,3vw,2.1rem);line-height:1}
+.erp-centro span{font-size:.8rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.9}
+.erp-sat{position:absolute;z-index:2;background:#fff;color:var(--ink);border-radius:999px;padding:10px 14px;font-size:.8rem;font-weight:700;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--linea),0 10px 24px -14px rgba(0,43,73,.4)}
+.erp-sat.s1{top:0;left:50%;transform:translateX(-50%)}
+.erp-sat.s2{right:0;top:50%;transform:translateY(-50%)}
+.erp-sat.s3{bottom:0;left:50%;transform:translateX(-50%)}
+.erp-sat.s4{left:0;top:50%;transform:translateY(-50%)}
+@media (max-width:520px){.erp-sat{font-size:.72rem;padding:8px 11px}}
+@media (prefers-reduced-motion:no-preference){
+html.m .erp-anillo{animation:erp-gira 40s linear infinite}
+html.m .erp-centro{animation:erp-latido 3s ease-in-out infinite}
+html.m .erp-sat{opacity:0;transition:opacity .6s var(--e) var(--d,0s)}
+html.m .erp-orbita.in .erp-sat{opacity:1}
+html.m .erp-sat.s1{--d:.3s}html.m .erp-sat.s2{--d:.5s}html.m .erp-sat.s3{--d:.7s}html.m .erp-sat.s4{--d:.9s}
+}
+@keyframes erp-gira{to{transform:rotate(360deg)}}
+@keyframes erp-latido{0%,100%{box-shadow:0 22px 44px -18px rgba(227,27,35,.6)}50%{box-shadow:0 22px 60px -10px rgba(227,27,35,.85),0 0 0 14px rgba(227,27,35,.12)}}
+html[data-theme="dark"] .erp-sat{background:var(--gris-2);color:var(--ink)}
+@media (max-width:520px){
+  .erp-orbita{aspect-ratio:auto;max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .erp-anillo{display:none}
+  .erp-centro{position:static;transform:none;width:auto;aspect-ratio:auto;grid-column:1/-1;border-radius:20px;padding:18px;flex-direction:row;gap:12px;justify-content:center}
+  .erp-centro b{font-size:1.6rem}
+  .erp-sat{position:static;transform:none;white-space:normal;text-align:center;border-radius:14px;font-size:.78rem;line-height:1.25;padding:12px 10px}
+}
+@media (max-width:520px){
+  .erp-sat.s1,.erp-sat.s2,.erp-sat.s3,.erp-sat.s4{position:static;top:auto;right:auto;bottom:auto;left:auto;transform:none}
+}

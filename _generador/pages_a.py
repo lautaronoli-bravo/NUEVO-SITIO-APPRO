@@ -159,7 +159,10 @@ P["appro-erp.html"] = ("APPro ERP", [
              stat("+30%", "Incremento de ticket promedio"), stat("+2M", "Órdenes de servicio generadas"), stat("+1,3M", "Clientes creados")]), "chica"),
  sec(dos(titulo("¿Qué es APPro ERP?", 'Un ERP pensado <em>desde el mostrador hasta el balance</em>', "Una misma plataforma conoce a tu cliente y a su vehículo, y cubre todas las necesidades del negocio de posventa. Lo que pasa en el taller alimenta a la administración, y lo que se factura alimenta el CRM.")
          + checks(["Checklist vehicular con IA", "Scanner de neumáticos", "Historial por vehículo y patente", "Recordatorios de retorno y fidelización", "Cotización con stock en el mostrador", "Cuentas corrientes, cobranzas y tesorería", "Compras con lectura de facturas por IA", "Inventario valorizado e informes impositivos"]),
-         img("2025/07/1-e1753878713236-480x270.png", "APPro ERP")), "gris"),
+         '<div class="erp-orbita" data-r="escala" aria-hidden="true"><div class="erp-anillo"></div>'
+         '<div class="erp-centro"><b>APPro</b><span>ERP</span></div>'
+         '<span class="erp-sat s1">01 · Taller y patio</span><span class="erp-sat s2">02 · CRM y fidelización</span>'
+         '<span class="erp-sat s3">03 · Ventas y cobranzas</span><span class="erp-sat s4">04 · Compras y finanzas</span></div>'), "gris"),
  sec(titulo("Toda la operación en una plataforma", 'Cuatro frentes del negocio, <em>un solo ecosistema</em>', centro=True)
      + '<div class="erp-frentes" data-r="sube">' + grilla([card("01 · Taller y patio", "Ingreso, cotización, órdenes de servicio, checklist con IA, scanner de neumáticos y agenda."),
                card("02 · CRM y fidelización", "WhatsApp oficial de Meta, campañas, encuestas NPS, Mi Garage y programa de recompensas."),
