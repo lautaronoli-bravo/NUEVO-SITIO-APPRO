@@ -22,7 +22,7 @@ def plans(d, s, v, per, di, si, vi, promo="", dig=DIG, sma=SMA, vis=VIS, i_s="To
 
 REG = [
  ("ar", "Argentina", plans("$ 127.000 + IVA", "$ 370.000 + IVA", "$ 556.000 + IVA", "por 12 meses", ["Implementación estándar: $89.000 + IVA", "Implementación plus: $300.000 + IVA"], ["Implementación estándar: $259.000 + IVA", "Implementación plus: $518.000 + IVA"], ["Implementación plus: $778.000 + IVA"], dig=DIG[:3] + ["Recordatorios por WhatsApp (Meta) *"] + DIG[4:],
-    erp_card=("Desde $ 199.200", "por mes, sin IVA", "", "", ["Digital+, Smart, Vision y Corporativo", "Usuarios ilimitados", "Soporte ERP incluido en el total mensual", "Precio de lista con 20% de promoción"], "", ["Implementación desde $ 387.000, sin IVA"], False)),
+    erp_card=("APPro ERP", "Desde $ 199.200", "por mes, sin IVA", "", ["Digital+, Smart, Vision y Corporativo", "Usuarios ilimitados", "Soporte ERP incluido en el total mensual", "Precio de lista con 20% de promoción"], "", ["Implementación desde $ 387.000, sin IVA"], False)),
   ["*Facturación: emisión directa desde APPro sin sistemas externos, y stock con importación masiva mediante Excel.", "***Para activar recordatorios por WhatsApp y/o facturación y stock se requiere implementación plus. Consultar costos de mensaje excedente por Meta."]),
  ("mx", "México", plans("1485 MXN + IVA", "4019 MXN + IVA", "6329 MXN + IVA", "", ["Implementación: 1039 MXN + IVA"], ["Implementación: 5628 MXN + IVA"], ["Implementación: 8862 MXN + IVA"], OFF), []),
  ("br", "Brasil", plans("441 R$ + IVA", "1150 R$ + IVA", "1790 R$ + IVA", "", ["Imp. padrão: R$ 159 + IVA", "Imp. plus: R$ 318 + IVA"], ["Imp. padrão: R$ 799 + IVA", "Imp. plus: R$ 1598 + IVA"], ["Imp. plus: R$ 2500 + IVA"], OFF,
@@ -48,6 +48,7 @@ TAB_JS = '''<script>
 document.querySelectorAll('[data-tab]').forEach(function (b) {
   b.addEventListener('click', function () {
     var k = b.getAttribute('data-tab');
+    if (k === 'br') { window.location.href = 'pt/precios.html'; return; }
     document.querySelectorAll('[data-tab]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
     document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== k; });
   });

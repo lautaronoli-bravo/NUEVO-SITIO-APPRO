@@ -10,8 +10,8 @@ FLAG_ES = '<svg viewBox="0 0 30 20" width="26" height="18" aria-hidden="true"><r
 FLAG_BR = '<svg viewBox="0 0 30 20" width="26" height="18" aria-hidden="true"><rect width="30" height="20" rx="3" fill="#009B3A"/><path d="M15 2.6 27 10 15 17.4 3 10z" fill="#FEDF00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6 9.2c2.9-.5 6.1.1 8.8 1.6" stroke="#fff" stroke-width=".9" fill="none"/></svg>'
 RUEDA = '<svg class="rueda" viewBox="0 0 600 600" aria-hidden="true" fill="none" stroke="{c}"><circle cx="300" cy="300" r="270" stroke-width="54" stroke-dasharray="20 9"></circle><circle cx="300" cy="300" r="222" stroke-width="26" stroke-dasharray="46 7"></circle><circle cx="300" cy="300" r="196" stroke-width="10" stroke-dasharray="12 12"></circle><circle cx="300" cy="300" r="150" stroke-width="3"></circle><circle cx="300" cy="300" r="104" stroke-width="22" stroke-dasharray="54 28"></circle></svg>'
 
-SOL = [("appro.html", "APPro", "CRM para centros de servicio"), ("bmp.html", "BMP", "Marketing automatizado"), ("scanpro.html", "ScanPro", "Escáner de neumáticos"),
-       ("appro-erp.html", "APPro ERP", "ERP para centros de servicio"), ("bravo-boxes.html", "BraVo Boxes", "Datos convertidos en decisiones"), ("sophia.html", "SophIA", "Asistente de IA")]
+SOL = [("appro.html", "APPro", "CRM para centros de servicio"), ("bmp.html", "BMP", "Marketing automatizado"),
+       ("appro-erp.html", "APPro ERP", "ERP para centros de servicio"), ("https://bravodigitalsolutions.net/bravo-boxes.html", "BraVo Boxes", "Datos convertidos en decisiones")]
 NAV = [("precios.html", "Precios"), ("casos-de-exito.html", "Casos de éxito"), ("quienes-somos.html", "Quiénes somos"), ("partner.html", "Partner"), ("blog.html", "Blog")]
 
 
