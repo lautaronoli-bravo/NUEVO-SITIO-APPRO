@@ -20,13 +20,13 @@ Gracias a la base tecnológica de APPro IA 2.5, la nueva plataforma ERP permite:
 - Automatizar campañas por WhatsApp, email o SMS.
 Todo esto, integrado directamente en el flujo de trabajo del taller.
 # Funcionalidades clave de APPro ERP
-- Administración, inventarios y contabilidad integrada
+- Administración, inventarios, cuentas corrientes y tesorería integrados
 - Gestión de órdenes de trabajo, turnos y repuestos
 - CRM y fidelización con IA
 - Checklist digital y scanner de neumáticos
 - Marketing automatizado
 - Paneles de control y KPIs en tiempo real
-Además, APPro ERP cuenta con las localizaciones fiscales resueltas para todos los países donde opera, gracias al trabajo conjunto con profesionales tributarios locales. Esto garantiza el cumplimiento normativo y la integración fluida con los sistemas contables y fiscales de cada región.
+Además, APPro ERP cuenta con las localizaciones fiscales resueltas para todos los países donde opera, gracias al trabajo conjunto con profesionales tributarios locales. Esto garantiza el cumplimiento normativo y la integración fluida con los sistemas fiscales de cada región.
 # Caso México – Solución probada y adaptada al mercado local
 En México, BraVo es miembro de ANDELLAC desde hace varios años, colaborando activamente con sus asociados para mejorar la eficiencia y rentabilidad de las llanteras.
 Gracias a esta experiencia directa, APPro ERP incluye funcionalidades especialmente desarrolladas para el mercado mexicano, tales como:

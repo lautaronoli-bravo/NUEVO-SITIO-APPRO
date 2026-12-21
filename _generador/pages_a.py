@@ -3,13 +3,14 @@ from lib2 import *
 P = {}
 
 # ===================== HOME =====================
+PROV = '<ul class="proveedores">' + "".join(f"<li>{x}</li>" for x in ["AWS", "Microsoft", "Odoo", "MailChimp", "Meta", "Anyline", "Claude"]) + '</ul>'
 feat = [
  ("Inspecciones digitales", "Realizá inspecciones detalladas y emití informes rápidamente.", "2025/06/pantalla-004.png"),
  ("Reportes", "Revisá informes en tiempo real del funcionamiento total de tu centro de servicios.", "2025/06/pantalla-005.png"),
  ("Gestión administrativa", "Emití facturas y controlá tu stock disponible con APPro ERP.", "2025/06/pantalla-006.png"),
  ("Escáner de neumáticos", "Escaneá y diagnosticá el estado de los neumáticos con informes rápidos con ScanPro.", "2026/03/grafica-google-app-1024-x-500-px-3.png"),
  ("Oportunidad de venta", "Hacé el seguimiento comercial de manera automática con nuestro módulo de marketing, BMP.", "2025/06/pantalla-008.png"),
- ("Contabilidad, administración, RRHH y mucho más", "Accedé a funciones completas para las necesidades administrativas de tu empresa, con APPro ERP.", "2025/09/Captura-de-pantalla-2025-09-10-163442.png"),
+ ("Cuentas corrientes, compras y tesorería", "Cobranzas, compras con facturas leídas por IA, inventario valorizado, cajas y bancos, con APPro ERP.", "2025/09/Captura-de-pantalla-2025-09-10-163442.png"),
  ("Gestión de agenda", "Gestioná fácilmente los tiempos de tu agenda y optimizá el tiempo de tu equipo.", "2025/06/pantalla-001.png"),
  ("Cotización a un clic", "Realizá presupuestos en minutos, de manera automática, con todos los métodos de pago.", "2025/06/pantalla-002.png"),
  ("Orden de servicio", "Creá órdenes de trabajo y añadí notas y servicios con un solo clic.", "2025/06/pantalla-003-1.png"),
@@ -43,8 +44,9 @@ home = [
       "APPro es una plataforma integral para centros de servicio que permite a propietarios, gerentes y técnicos gestionar todas sus operaciones desde un solo lugar, optimizando procesos, mejorando la productividad y facilitando la administración comercial con herramientas avanzadas y fáciles de usar.",
       btn("Solicitá una demo", DEMO) + btn("Consultá por WhatsApp", WA, "linea"),
       img("2025/07/conPlay-scaled.png", "APPro en computadora y celular")),
- '<div class="franja"><div class="wrap"><p class="rotulo">Integrado con</p>' + "".join(img("2025/06/" + f, a, style="height:36px;width:auto") for f, a in [("image-1-1-300x183.png", "Integración"), ("Anyline.png", "Anyline"), ("chatgpt.png", "ChatGPT"), ("Microsoft.png", "Microsoft")]) + '</div></div>',
- sec(grilla([stat("+10", "Años de experiencia"), stat("+800", "Centros de servicio operando actualmente"), stat("30%", "Incremento de facturación mensual"), stat("40%", "De los clientes que compraron vuelven"), stat("100%", "Duplicamos la cantidad de cotizaciones")]), "chica"),
+ '<div class="franja"><div class="wrap"><p class="rotulo">Trabajamos con</p>' + PROV + '</div></div>',
+ sec(grilla([stat("+12", "Años de experiencia vertical"), stat("+800", "Centros de servicio operando"), stat("9", "Países de América Latina y España"),
+             stat("+30%", "Incremento de ticket promedio"), stat("+2M", "Órdenes de servicio generadas"), stat("+1,3M", "Clientes creados")], "g3"), "chica"),
  sec(dos(titulo("SophIA BraVo", 'Tu asistente IA <em>experta en posventa</em> automotriz', "Con solo una imagen, SophIA completa datos en APPro como patente, marca, modelo o VIN. También interpreta recomendaciones de mantenimiento, detecta el estado de autopartes usadas para el checklist, segmenta clientes y crea contenido para campañas de marketing directo. Y lo mejor: esto recién empieza.") + botones(btn("Ver más", "sophia.html", "linea")),
          img("2026/11/image-8.webp", "SophIA, la asistente de inteligencia artificial de APPro")), "gris"),
  sec(dos(titulo("ScanPro", 'El escáner de neumáticos <em>más tecnológico</em> de la industria', "Escaneá los neumáticos con un dispositivo móvil en minutos, emití informes detallados del estado de los neumáticos y enviá el resultado a tus clientes por WhatsApp.") + botones(btn("Ver más", "scanpro.html", "linea")),
@@ -54,7 +56,7 @@ home = [
  sec(titulo("Desde el comienzo", 'Prepará tu centro de servicios <em>para el éxito</em>')
      + grilla([linea("Atención en el centro de servicios", "Visualizá y organizá las tareas del centro de servicio con el mejor CRM automotriz."),
                linea("Reportes", "Reportes automáticos sobre tu negocio. Visualizá la información en tiempo real para tomar mejores decisiones."),
-               linea("Facturación, contabilidad, administración y RRHH", "Todo en un mismo lugar, en APPro ERP."),
+               linea("Facturación, cobranzas, compras y tesorería", "Todo en un mismo lugar, en APPro ERP."),
                linea("Preventa y prospección", "Registrá la información de tus clientes en minutos y ofrecele un seguimiento comercial."),
                linea("Posventa", "Los clientes particulares o flotas podrán acceder al historial de mantenimiento de sus vehículos.")])),
  PROCESO,
@@ -151,12 +153,54 @@ def _erp_card(nombre, claim, soft, soft_l, sop, sop_l, tot, tot_l, impl, feat, r
             + f'<p class="erp-impl">Implementación: <b>{impl}</b></p>'
             + '<p class="erp-feat">' + feat + '</p></div>')
 
+
+# ---- Planes APPro ERP · Argentina (fuente: presentación comercial APPro ERP Argentina, dic. 2026) ----
+SI, NO = '<span class="si" aria-label="Incluido">✓</span>', '<span class="no" aria-label="No incluido">✕</span>'
+ERP_COMP = [  # (función, Digital+, Smart, Vision, Corporativo)
+ ("Cotizaciones y órdenes de servicio", SI, SI, SI, SI),
+ ("Facturación electrónica", SI, SI, SI, SI),
+ ("Usuarios ilimitados", SI, SI, SI, SI),
+ ("App Taller", SI, SI, SI, SI),
+ ("Recordatorios por email y WhatsApp", *[SI + "<small>QR o API oficial de Meta</small>"] * 4),
+ ("Inventarios por sucursal y depósito", SI, SI, SI, SI),
+ ("Listas de precios", SI, SI, SI, SI),
+ ("Soporte técnico por WhatsApp", SI, SI, SI + "<small>Premium + reunión trimestral</small>", SI + "<small>+ consultoría trimestral</small>"),
+ ("Mi Garage: historial del vehículo para el cliente", NO, SI, SI, SI),
+ ("Cuentas corrientes, cobranzas, cajas y bancos", NO, SI, SI, SI),
+ ("Compras y facturas de proveedores leídas con IA", NO, SI, SI, SI),
+ ("Reportes gerenciales y exportación a Excel", NO, SI, SI, SI),
+ ("Marketing, encuestas y chat con clientes", NO, SI, SI, SI + "<small>+ portal de fidelidad</small>"),
+ ("API de integración con otros ERP e IA", NO, SI, SI, SI),
+ ("BraVo Boxes Plus", NO, NO, SI, SI),
+ ("Automatizaciones y personalizaciones a medida", NO, NO, NO, SI),
+]
+ERP_NOMBRES = ["ERP Digital+", "ERP Smart", "ERP Vision", "ERP Corporativo"]
+ERP_TABLA = ('<div class="tabla-scroll" role="region" aria-label="Qué incluye cada plan" tabindex="0"><table class="erp-tabla"><thead><tr><th scope="col">Qué incluye</th>'
+             + "".join(f'<th scope="col"{" class=\"rec\"" if n == "ERP Vision" else ""}>{n}</th>' for n in ERP_NOMBRES) + '</tr></thead><tbody>'
+             + "".join(f'<tr><th scope="row">{f}</th>' + "".join(f'<td{" class=\"rec\"" if k == 2 else ""}>{v}</td>' for k, v in enumerate(vs)) + '</tr>' for f, *vs in ERP_COMP)
+             + '</tbody></table></div>')
+ERP_PLANES = (
+    '<div class="sellos"><span class="chip">Usuarios ilimitados</span><span class="chip">Abono mensual</span><span class="chip">Más de 1 sucursal: ahorro en Soporte ERP</span></div>'
+    + grilla([card("Software", "La tecnología de APPro ERP, siempre actualizada.", extra=checks(["Licencia de APPro ERP", "Infraestructura y hosting", "Desarrollo y actualizaciones", "Mantenimiento técnico", "Seguridad", "Evolución del producto"])),
+              card("Soporte ERP", "Soporte y mantenimiento: BraVo como socio tecnológico.", extra=checks(["Soporte y capacitación", "Mantenimiento operativo", "Ejecutivo de cuentas", "Consultoría e indicadores", "Optimización de procesos", "Mejora continua"]), cls="oscura")], "g2 erp-partes")
+    + '<div class="grilla erp-grilla">'
+    + _erp_card("ERP Digital+", "Digitalizá y facturá", "$127.200", "$159.000", "$72.000", "$90.000", "$199.200", "$249.000", "$387.000", "Soporte por WhatsApp, capacitación funcional y mantenimiento operativo.")
+    + _erp_card("ERP Smart", "Administrá todo tu negocio", "$299.000", "$373.750", "$200.000", "$250.000", "$499.000", "$623.750", "$1.470.000", "Ejecutivo asignado, consultoría e indicadores, optimización de procesos y mejora continua.")
+    + _erp_card("ERP Vision", "Crecé y optimizá", "$399.000", "$498.750", "$300.000", "$375.000", "$699.000", "$873.750", "$2.876.000", "Todo Smart, más soporte prioritario y capacitación personalizada.", rec=True)
+    + _erp_card("ERP Corporativo", "Automatizá y transformá", "A cotizar", "", "A cotizar", "", "A cotizar", "", "a cotizar según el alcance", "Todo Vision, más automatizaciones a la medida de tu empresa.")
+    + '</div>'
+    + '<p class="erp-nota">Usuarios ilimitados en todos los planes. Todos los valores son mensuales, en pesos argentinos y sin IVA. Precios con promoción del 20% sobre el precio de lista, sujetos a condiciones y vigencia comerciales. Implementación en pesos argentinos, sin IVA, sujeta a confirmación comercial y promociones vigentes.</p>'
+    + '<h3 class="erp-tabla-t">Qué incluye cada plan: <em>alcance comparado</em></h3>' + ERP_TABLA
+    + '<p class="erp-nota">Cada plan incluye todo lo del anterior. ERP Corporativo suma automatizaciones y personalizaciones a la medida de cada empresa, con alcance definido por contrato.</p>'
+)
+
 P["appro-erp.html"] = ("APPro ERP", [
  hero("APPro ERP", '<span class="pre">Administrá, operá, vendé y fidelizá</span>desde <em>una sola plataforma</em>',
-      "APPro ERP es la solución integral de BraVo Digital Solutions para el posventa automotriz: cuentas corrientes, stock, compras, tesorería e informes, conectados con la recepción del taller y con tus clientes. Más de 10 años de experiencia en el rubro.",
+      "APPro ERP es la solución integral de BraVo Digital Solutions para el posventa automotriz: cuentas corrientes, stock, compras, tesorería e informes, conectados con la recepción del taller y con tus clientes. Más de 12 años de experiencia en el rubro.",
       btn("Solicitá una demo", DEMO) + btn("Ver precios", "precios.html", "linea"), mp4("2025/07/VID-20250730-WA0061.mp4")),
  sec(grilla([stat("+12", "Años de experiencia vertical"), stat("+800", "Centros de servicio operando"), stat("9", "Países de América Latina y España"),
-             stat("+30%", "Incremento de ticket promedio"), stat("+2M", "Órdenes de servicio generadas"), stat("+1,3M", "Clientes creados")]), "chica"),
+             stat("+30%", "Incremento de ticket promedio"), stat("+2M", "Órdenes de servicio generadas"), stat("+1,3M", "Clientes creados")], "g3"), "chica"),
+ sec('<p class="recomendado">Recomendado y desarrollado especialmente para <b>gomerías, lubricentros, talleres mecánicos y redes multisucursal</b>.</p>', "chica"),
  sec(dos(titulo("¿Qué es APPro ERP?", 'Un ERP pensado <em>desde el mostrador hasta el balance</em>', "Una misma plataforma conoce a tu cliente y a su vehículo, y cubre todas las necesidades del negocio de posventa. Lo que pasa en el taller alimenta a la administración, y lo que se factura alimenta el CRM.")
          + checks(["Checklist vehicular con IA", "Scanner de neumáticos", "Historial por vehículo y patente", "Recordatorios de retorno y fidelización", "Cotización con stock en el mostrador", "Cuentas corrientes, cobranzas y tesorería", "Compras con lectura de facturas por IA", "Inventario valorizado e informes impositivos"]),
          '<div class="erp-orbita" data-r="escala" aria-hidden="true"><div class="erp-anillo"></div>'
@@ -211,15 +255,10 @@ P["appro-erp.html"] = ("APPro ERP", [
  sec(titulo("Tecnología y datos", 'Tu información, <em>en infraestructura de primer nivel</em>', centro=True)
      + grilla([card("Alojada en AWS", "Los datos de tu negocio viven en la nube de Amazon Web Services."),
                card("Componentes de primer nivel", "APPro se apoya en proveedores reconocidos para cada función."),
-               card("Hosting incluido en el abono", "Bases de datos, certificados de seguridad y monitoreo de caídas, sin costo adicional.")], "g3"), "gris"),
- sec(titulo("Planes · Argentina", 'Cada plan, <em>en dos partes</em>: software y soporte ERP', "Usuarios ilimitados en todos los planes. Valores mensuales, en pesos argentinos y sin IVA. Precios con promoción del 20% sobre el precio de lista, sujetos a condiciones y vigencia comerciales.", centro=True)
-     + '<div class="grilla erp-grilla">'
-     + _erp_card("ERP Digital+", "Digitalizá y facturá", "$127.200", "$159.000", "$72.000", "$90.000", "$199.200", "$249.000", "$387.000", "Soporte por WhatsApp, capacitación funcional y mantenimiento operativo.")
-     + _erp_card("ERP Smart", "Administrá todo tu negocio", "$299.000", "$373.750", "$200.000", "$250.000", "$499.000", "$623.750", "$1.470.000", "Ejecutivo asignado, consultoría e indicadores, optimización de procesos y mejora continua.")
-     + _erp_card("ERP Vision", "Crecé y optimizá", "$399.000", "$498.750", "$300.000", "$375.000", "$699.000", "$873.750", "$2.876.000", "Todo Smart, más soporte prioritario y capacitación personalizada.", rec=True)
-     + _erp_card("ERP Corporativo", "Automatizá y transformá", "A cotizar", "", "A cotizar", "", "A cotizar", "", "a cotizar según alcance", "Todo Vision, más automatizaciones a la medida de tu empresa.")
-     + '</div>'
-     + '<p class="erp-nota">Implementación en pesos argentinos, sin IVA. Sujeta a confirmación comercial y promociones vigentes.</p>', "gris", id_="planes"),
+               card("Hosting incluido en el abono", "Bases de datos, certificados de seguridad y monitoreo de caídas, sin costo adicional.")], "g3")
+     + '<p class="rotulo" style="margin:40px 0 14px;text-align:center">Proveedores con los que trabajamos</p>' + PROV, "gris"),
+ sec(titulo("Planes · Argentina", 'Cada plan, <em>en dos partes</em>: software y soporte ERP', centro=True)
+     + ERP_PLANES, "gris", id_="planes"),
  sec(titulo("Acompañamiento", 'Un equipo experto <em>te acompaña</em> para que el sistema rinda al 100%', centro=True)
      + grilla([linea("Configuración experta", "Empresas, maestros, listas de precios, usuarios y checklist."),
                linea("Carga inicial", "Migramos clientes, artículos y proveedores, más saldos iniciales."),

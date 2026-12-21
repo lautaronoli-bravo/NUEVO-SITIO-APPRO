@@ -7,7 +7,7 @@ DESC = {
  "scanpro.html": "ScanPro: escáner de neumáticos desde el celular para diagnosticar el desgaste y avisar al cliente. Conocé cómo funciona en una demo.",
  "sophia.html": "SophIA, la inteligencia artificial de APPro para la posventa automotriz: consultas, seguimiento y atención a tus clientes en un solo lugar.",
  "bmp.html": "BMP, la plataforma de marketing de BraVo para centros de servicio: campañas, recordatorios y fidelización de clientes desde APPro.",
- "precios.html": "Planes de APPro por país: Digital, Smart, Vision y APPro ERP para talleres y centros de servicio en Argentina, México y Brasil.",
+ "precios.html": "Planes de APPro por país: APPro ERP Digital+, Smart, Vision y Corporativo en Argentina, y planes Digital, Smart y Vision en México y Brasil.",
  "casos-de-exito.html": "Casos de éxito de talleres y centros de servicio que digitalizaron su gestión con APPro. Historias reales de sus dueños.",
  "quienes-somos.html": "BraVo Digital Solutions desarrolla APPro, el CRM para centros de servicio automotriz. Conocé al equipo detrás del sistema.",
  "soluciones.html": "Soluciones de APPro para preventa, atención, posventa y reportes en centros de servicio automotriz. Elegí tu tipo de negocio.",

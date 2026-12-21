@@ -109,7 +109,7 @@ P["lanzamiento-appro-2-6.html"] = ("APPro 2.6 — Lanzamiento para talleres", [
      + grilla([card("Digital", "Cotizaciones y órdenes digitales para empezar a ordenar la operación desde el primer día.", extra=checks(["Cotizador profesional", "Órdenes de servicio digitales", "Historial por vehículo"])),
                card("Smart", "Más control, métricas y comunicación con el cliente para talleres en crecimiento.", extra=checks(["Todo lo de Digital", "Reportes y métricas clave", "Chat y recordatorios automáticos"])),
                card("Vision · destacado", "Evidencia visual, IA y trazabilidad completa para talleres que ya operan a escala.", extra=checks(["Todo lo de Smart", "IA visual y evidencia fotográfica", "Fidelización y seguimiento avanzado"])),
-               card("ERP", "Integración operativa con inventario, compras y contabilidad para centros de servicio.", extra=checks(["Todo lo de Vision", "Inventario y compras", "Integración contable"]))])
+               card("ERP", "Integración operativa con inventario, compras, cuentas corrientes y tesorería para centros de servicio.", extra=checks(["Todo lo de Vision", "Inventario y compras", "Cuentas corrientes y tesorería"]))])
      + '<div class="card oscura" style="margin-top:28px"><h3>Ganá 1 licencia Pro hasta fin de 2026.</h3><p>Participan asistentes presenciales y virtuales. Si quien gana ya tiene una licencia, se bonifica una. Si tiene varias, el beneficio alcanza a una sola licencia.</p></div>' + '<div class="botones" style="margin-top:24px">' + btn("Ver precios", "precios.html", "linea") + '</div>'),
 ], "Webinar regional de lanzamiento de APPro 2.6.")
 

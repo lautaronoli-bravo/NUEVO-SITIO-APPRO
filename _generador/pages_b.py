@@ -1,6 +1,7 @@
 import sys, os, json
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "content"))
 from lib2 import *
+from pages_a import ERP_PLANES
 from posts1 import POSTS1
 from posts2 import POSTS2
 from posts3 import POSTS3
@@ -21,9 +22,7 @@ def plans(d, s, v, per, di, si, vi, promo="", dig=DIG, sma=SMA, vis=VIS, i_s="To
 
 
 REG = [
- ("ar", "Argentina", plans("$ 127.000 + IVA", "$ 370.000 + IVA", "$ 556.000 + IVA", "por 12 meses", ["Implementación estándar: $89.000 + IVA", "Implementación plus: $300.000 + IVA"], ["Implementación estándar: $259.000 + IVA", "Implementación plus: $518.000 + IVA"], ["Implementación plus: $778.000 + IVA"], dig=DIG[:3] + ["Recordatorios por WhatsApp (Meta) *"] + DIG[4:],
-    erp_card=("APPro ERP", "Desde $ 199.200", "por mes, sin IVA", "", ["Digital+, Smart, Vision y Corporativo", "Usuarios ilimitados", "Soporte ERP incluido en el total mensual", "Precio de lista con 20% de promoción"], "", ["Implementación desde $ 387.000, sin IVA"], False)),
-  ["*Facturación: emisión directa desde APPro sin sistemas externos, y stock con importación masiva mediante Excel.", "***Para activar recordatorios por WhatsApp y/o facturación y stock se requiere implementación plus. Consultar costos de mensaje excedente por Meta."]),
+ ("ar", "Argentina", ERP_PLANES, []),  # Argentina: planes APPro ERP de la presentación comercial (dic. 2026)
  ("mx", "México", plans("1485 MXN + IVA", "4019 MXN + IVA", "6329 MXN + IVA", "", ["Implementación: 1039 MXN + IVA"], ["Implementación: 5628 MXN + IVA"], ["Implementación: 8862 MXN + IVA"], OFF), []),
  ("br", "Brasil", plans("441 R$ + IVA", "1150 R$ + IVA", "1790 R$ + IVA", "", ["Imp. padrão: R$ 159 + IVA", "Imp. plus: R$ 318 + IVA"], ["Imp. padrão: R$ 799 + IVA", "Imp. plus: R$ 1598 + IVA"], ["Imp. plus: R$ 2500 + IVA"], OFF,
   dig=["Módulo APPro: orçamentos, OS, checklist e relatório web", "Usuários ilimitados", "Até 10.000 veículos", "Alertas automáticos e-mail", "Lembretes por WhatsApp (Meta) *", "Portal de fornecedores", "Capacitação de vendas", "Suporte via ticket"],
@@ -42,7 +41,7 @@ def plan_html(name, price, per, intro, items, promo, impl, pop):
 
 
 tabs = '<div class="tabs" role="tablist" aria-label="Región">' + "".join(f'<button type="button" role="tab" data-tab="{k}" aria-selected="{"true" if k == "ar" else "false"}">{lab}</button>' for k, lab, _, _ in REG) + '</div>'
-panels = "".join(f'<div role="tabpanel" data-panel="{k}"{"" if k == "ar" else " hidden"}><div class="grilla" style="margin-top:0">' + "".join(plan_html(*pl) for pl in pls) + '</div>'
+panels = "".join(f'<div role="tabpanel" data-panel="{k}"{"" if k == "ar" else " hidden"}>' + (pls if isinstance(pls, str) else '<div class="grilla" style="margin-top:0">' + "".join(plan_html(*pl) for pl in pls) + '</div>')
                  + "".join(f'<p class="peque" style="margin-top:14px">{n}</p>' for n in notes) + '</div>' for k, lab, pls, notes in REG)
 TAB_JS = '''<script>
 document.querySelectorAll('[data-tab]').forEach(function (b) {
@@ -57,7 +56,7 @@ document.querySelectorAll('[data-tab]').forEach(function (b) {
 P["precios.html"] = ("Precios", [
  hero("Precios", '<span class="pre">El mejor sistema,</span>al <em>mejor precio</em>', "Diseñados para cada etapa de crecimiento de tu centro de servicios. Todos los precios publicados son sin impuestos (IVA no incluido).", solo=True, extra='<div style="margin-top:26px">' + tabs + '</div>'),
  sec(panels + '<p class="peque" style="margin-top:28px">Los precios varían por regiones debido a las diferentes integraciones con fuentes de datos locales y normativas de uso de datos.</p>', "gris", id_="planes"),
-], "Planes Digital, Smart, Vision y APPro ERP para Argentina, México y Brasil.", TAB_JS)
+], "Planes APPro ERP para Argentina (Digital+, Smart, Vision y Corporativo) y planes Digital, Smart y Vision para México y Brasil.", TAB_JS)
 
 # ===================== CASOS =====================
 P["casos-de-exito.html"] = ("Casos de éxito", [

@@ -393,3 +393,39 @@ html[data-theme="dark"] .erp-sat{background:var(--gris-2);color:var(--ink)}
 @media (max-width:520px){
   .erp-sat.s1,.erp-sat.s2,.erp-sat.s3,.erp-sat.s4{position:static;top:auto;right:auto;bottom:auto;left:auto;transform:none}
 }
+
+/* ===== Planes APPro ERP (presentación comercial): sellos, software + soporte, tabla comparada ===== */
+.sellos{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 28px}
+.sellos .chip:last-child{box-shadow:inset 0 0 0 1.5px var(--rojo);color:var(--rojo)}
+.erp-partes{margin-bottom:8px}
+.erp-partes .card h3{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:1.7rem}
+.erp-partes .card.oscura{background:var(--azul);color:#DCE3EB}
+.erp-partes .card.oscura h3,.erp-partes .card.oscura .lista-check li{color:#fff}
+.erp-partes .lista-check{columns:2;column-gap:20px}
+.erp-partes .lista-check li{break-inside:avoid}
+.erp-tabla-t{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.05;text-align:center;margin:64px 0 24px;color:var(--ink)}
+.erp-tabla-t em{color:var(--rojo);font-style:inherit}
+.tabla-scroll{overflow-x:auto;border-radius:var(--r-m);background:#fff;box-shadow:inset 0 0 0 1px var(--linea)}
+.tabla-scroll:focus-visible{outline:2px solid var(--rojo);outline-offset:2px}
+.erp-tabla{width:100%;min-width:720px;border-collapse:collapse;font-size:.93rem}
+.erp-tabla th,.erp-tabla td{padding:12px 14px;border-bottom:1px solid var(--linea);text-align:center;vertical-align:middle}
+.erp-tabla thead th{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:1.15rem;color:var(--azul);background:var(--gris-1)}
+.erp-tabla thead th:first-child{font-family:var(--body);font-style:normal;text-transform:none;font-size:.85rem;color:var(--slate);text-align:left}
+.erp-tabla tbody th{text-align:left;font-weight:700;color:var(--ink)}
+.erp-tabla tbody tr:last-child>*{border-bottom:0}
+.erp-tabla .rec{background:rgba(227,27,35,.06)}
+.erp-tabla thead th.rec{background:var(--rojo);color:#fff}
+.erp-tabla .si{color:var(--azul);font-weight:800;font-size:1.1rem}
+.erp-tabla .no{color:var(--rojo);font-weight:800;font-size:1.05rem}
+.erp-tabla small{display:block;font-size:.74rem;color:var(--slate);line-height:1.25;margin-top:2px}
+@media (max-width:760px){.erp-tabla th:first-child{position:sticky;left:0;z-index:1;background:#fff;min-width:150px;box-shadow:1px 0 0 var(--linea)}.erp-tabla thead th:first-child{background:var(--gris-1)}.erp-partes .lista-check{columns:1}}
+.recomendado{text-align:center;max-width:760px;margin:0 auto;padding:18px 24px;border-radius:var(--r-m);background:var(--azul);color:#fff;font-weight:600;border-left:5px solid var(--rojo)}
+.recomendado b{color:#FF8A8F}
+.proveedores{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.proveedores li{padding:9px 16px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--linea);font-weight:800;color:var(--azul);font-size:.95rem}
+html[data-theme="dark"] .tabla-scroll,html[data-theme="dark"] .proveedores li,html[data-theme="dark"] .sellos .chip{background:#122536}
+html[data-theme="dark"] .erp-tabla thead th,html[data-theme="dark"] .erp-tabla th:first-child{background:#0F1F2E}
+html[data-theme="dark"] .erp-tabla thead th{color:var(--ink)}
+html[data-theme="dark"] .erp-tabla thead th.rec{background:var(--rojo);color:#fff}
+html[data-theme="dark"] .erp-tabla .si,html[data-theme="dark"] .proveedores li{color:#9FC9EA}
+html[data-theme="dark"] .erp-partes .card.oscura{background:#0A2F4D}

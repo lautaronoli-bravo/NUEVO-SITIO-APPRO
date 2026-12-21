@@ -18,7 +18,7 @@ P["software-para-talleres-mecanicos.html"] = ("Software para talleres mecánicos
     "APPro reúne recepción, checklist, cotizaciones, turnos y seguimiento de clientes en un solo sistema, pensado para el día a día del taller.",
     ["Recepción y orden de servicio con los datos del vehículo", "Checklist digital de inspección con firma de conformidad",
      "Cotizaciones y seguimiento de oportunidades de venta", "Recordatorios por WhatsApp y email para volver a traer al cliente"],
-    [("¿Sirve para un taller chico?", "Sí. Los planes Digital, Smart y Vision están pensados para distintas etapas de crecimiento. Los precios por país están en la página de precios."),
+    [("¿Sirve para un taller chico?", "Sí. Hay planes para cada etapa de crecimiento: en Argentina, APPro ERP Digital+, Smart, Vision y Corporativo; en México y Brasil, Digital, Smart y Vision. Los precios por país están en la página de precios."),
      ("¿Qué pasa después de la demo?", "Un asesor te acompaña en la implementación y en el uso del sistema, con soporte para tu equipo.")],
     "Talleres mecánicos"))
 
