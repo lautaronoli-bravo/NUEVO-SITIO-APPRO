@@ -1,0 +1,99 @@
+/* APPro · interacción mobile: menú, "Leer más", barra de acción fija y carruseles.
+   Todo funciona sin este archivo (el menú usa un checkbox y los carruseles son scroll-snap en CSS);
+   acá solo se suman mejoras. */
+(function () {
+  var html = document.documentElement;
+  var pt = /^pt/i.test(html.lang);
+  var movil = window.matchMedia('(max-width: 760px)');
+  var tablet = window.matchMedia('(max-width: 1180px)');
+  function escuchar(mq, fn) { mq.addEventListener ? mq.addEventListener('change', fn) : mq.addListener(fn); }
+
+  /* ---------- menú a pantalla completa ---------- */
+  var toggle = document.getElementById('nav'), sub = document.querySelector('.menu .sub');
+  if (toggle) {
+    toggle.addEventListener('change', function () {
+      if (toggle.checked && tablet.matches && sub) sub.open = true;
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && toggle.checked) { toggle.checked = false; toggle.focus(); }
+    });
+    escuchar(tablet, function (e) { if (!e.matches) { toggle.checked = false; if (sub) sub.open = false; } });
+  }
+
+  /* ---------- "Leer más" en la bajada del hero ---------- */
+  document.querySelectorAll('.leer-mas').forEach(function (b) {
+    var p = document.getElementById(b.getAttribute('aria-controls'));
+    if (!p) return;
+    function revisar() {
+      /* si el texto entra en 3 líneas, no hace falta el botón */
+      if (b.getAttribute('aria-expanded') === 'true') return;
+      b.hidden = movil.matches && p.scrollHeight <= p.clientHeight + 2;
+    }
+    b.addEventListener('click', function () {
+      var abrir = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      p.classList.toggle('abierta', abrir);
+    });
+    revisar(); escuchar(movil, revisar);
+  });
+
+  /* ---------- barra de acción: se esconde al bajar y vuelve al subir ---------- */
+  var barra = document.querySelector('.barra-accion');
+  if (barra) {
+    var cierre = document.querySelector('.cierre'), y0 = window.scrollY, bajando = false, enCierre = false, pend = false;
+    function actualizar() {
+      pend = false;
+      var y = window.scrollY, dy = y - y0;
+      if (Math.abs(dy) > 8) { bajando = dy > 0; y0 = y; }
+      barra.classList.toggle('oculta', (bajando && y > 240) || enCierre || (toggle && toggle.checked));
+    }
+    window.addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(actualizar); } }, { passive: true });
+    if (toggle) toggle.addEventListener('change', actualizar);
+    /* la banda roja de cierre ya tiene los mismos botones */
+    if (cierre && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { enCierre = es[0].isIntersecting; actualizar(); }, { threshold: 0.25 }).observe(cierre);
+    }
+  }
+
+  /* ---------- carruseles (solo mobile): puntos, contador y teclado ---------- */
+  document.querySelectorAll('.carrusel').forEach(function (c) {
+    var items = Array.prototype.slice.call(c.children);
+    if (items.length < 2) return;
+    var pie = document.createElement('div');
+    pie.className = 'carrusel-pie'; pie.setAttribute('aria-hidden', 'true');
+    var puntos = [];
+    if (!c.hasAttribute('data-sin-puntos')) {
+      items.forEach(function () { var i = document.createElement('i'); pie.appendChild(i); puntos.push(i); });
+    }
+    var cont = null;
+    if (c.hasAttribute('data-contador')) { cont = document.createElement('span'); cont.className = 'carrusel-cont'; pie.appendChild(cont); }
+    if (!puntos.length && !cont) pie = null; else c.parentNode.insertBefore(pie, c.nextSibling);
+
+    var titulo = c.closest('section') && c.closest('section').querySelector('h2');
+    var actual = -1;
+    function marcar(n) {
+      if (n === actual) return; actual = n;
+      puntos.forEach(function (p, i) { p.classList.toggle('on', i === n); });
+      if (cont) cont.textContent = (pt ? 'Plano ' : 'Plan ') + (n + 1) + ' de ' + items.length;
+    }
+    function calcular() {
+      if (!movil.matches || !c.clientWidth) return;
+      /* el orden visual puede diferir del DOM (plan Popular primero) */
+      var orden = items.slice().sort(function (a, b) { return a.offsetLeft - b.offsetLeft; });
+      var pad = parseFloat(getComputedStyle(c).paddingLeft) || 0, x = c.scrollLeft + pad, n = 0, mejor = Infinity;
+      if (c.scrollLeft >= c.scrollWidth - c.clientWidth - 2) n = orden.length - 1;
+      else orden.forEach(function (it, i) { var d = Math.abs(it.offsetLeft - x); if (d < mejor) { mejor = d; n = i; } });
+      marcar(n);
+    }
+    function modo() {
+      if (movil.matches) {
+        c.setAttribute('tabindex', '0'); c.setAttribute('role', 'region');
+        if (titulo) c.setAttribute('aria-label', titulo.textContent.trim());
+      } else { c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); }
+      calcular();
+    }
+    var pend = false;
+    c.addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(function () { pend = false; calcular(); }); } }, { passive: true });
+    marcar(0); modo(); escuchar(movil, modo);
+  });
+})();

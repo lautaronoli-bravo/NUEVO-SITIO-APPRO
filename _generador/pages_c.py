@@ -21,9 +21,9 @@ RAU_L = ["Mejoramos los tiempos de respuesta por WhatsApp.", "Maximizamos las op
 cita = lambda q, n, e: f'<div class="cita"><blockquote>{q}</blockquote><div><h3>{n}</h3><p class="peque">{e}</p></div></div>'
 P["testimonios.html"] = ("Testimonios", [
  hero("Testimonios", '<span class="pre">Lo que dicen</span>nuestros <em>clientes</em>', "Centros de servicio de Argentina, México y Bolivia cuentan cómo trabajan con APPro.", btn("Ver casos de éxito", "casos-de-exito.html") + btn("Solicitá una demo", DEMO, "linea"), solo=True),
- sec(grilla([cita(*t) for t in T[:6]], "g3"), "gris"),
+ sec(grilla([cita(*t) for t in T[:6]], "g3 carrusel"), "gris"),
  sec(dos('<div class="cita"><blockquote>' + RAU + '</blockquote><div><h3>Noelia Rau</h3><p class="peque">Rau Motors · Bolivia</p></div></div>', titulo("Rau Motors", 'Siete resultados <em>en dos talleres</em>') + checks(RAU_L))),
- sec(grilla([cita(*t) for t in T[6:]], "g3"), "gris"),
+ sec(grilla([cita(*t) for t in T[6:]], "g3 carrusel"), "gris"),
 ], "Testimonios de centros de servicio que usan APPro.")
 
 # ===================== TUTORIALES =====================

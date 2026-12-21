@@ -1,4 +1,6 @@
 import html as _h
+import os, re, struct
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WP = "https://autopartespro.com/wp-content/uploads/"
 LOGO = WP + "2026/11/image-2.webp"
 WA = "https://wa.link/67c1vc"
@@ -23,6 +25,10 @@ def esc(t):
     return _h.escape(t, quote=False)
 
 
+SIN_BARRA = {"solicitud-de-demo.html", "gracias.html", "login.html"}
+WA_ICO = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>'
+
+
 def header(active):
     sol_act = active in [s[0] for s in SOL]
     sub = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}<small>{d}</small></a>' for h, t, d in SOL)
@@ -30,8 +36,9 @@ def header(active):
     return f'''<a class="salto" href="#contenido">Ir al contenido</a>
 <header class="cab"><div class="wrap">
 <a class="logo" href="index.html" aria-label="APPro, inicio"><img src="{LOGO}" alt="APPro" width="120" height="30"></a>
+{'' if active in SIN_BARRA else f'<a class="btn btn-rojo cab-demo" href="{DEMO}">Demo</a>'}
 <input type="checkbox" id="nav" class="nav-toggle" aria-label="Abrir menú">
-<label for="nav" class="burger" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#002B49" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+<label for="nav" class="burger" aria-hidden="true"><svg class="ico-abrir" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico-cerrar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></label>
 <nav class="menu" aria-label="Principal">
 <details class="sub"><summary{' class="activo"' if sol_act else ''}>Soluciones</summary><div class="sub-panel">{sub}</div></details>
 {nav}
@@ -57,7 +64,7 @@ def footer():
 </div>
 <div class="pie-base"><span>Software de centros de servicio automotriz · © 2026 APPro Soluciones Digitales.</span><span><a href="https://www.facebook.com/autopartesproCRM" style="display:inline">Facebook</a> · <a href="https://www.instagram.com/autopartespro/" style="display:inline">Instagram</a></span></div>
 </div></footer>
-<a class="wa" href="{WA}" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>'''
+<a class="wa" href="{WA}" aria-label="Escribinos por WhatsApp">{WA_ICO}</a>'''
 
 
 from seo import NOINDEX as _NOINDEX
@@ -71,7 +78,7 @@ SCHEMA_JSON = (
 )
 
 
-TEMA_INIT = """<script>(function(){var t=null;try{t=localStorage.getItem("appro-tema")}catch(e){}if(!t){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}if(t==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
+TEMA_INIT = """<script>document.documentElement.classList.add("js");(function(){var t=null;try{t=localStorage.getItem("appro-tema")}catch(e){}if(!t){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}if(t==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
 """
 TEMA_JS = """<script>(function(){var b=document.querySelector(".tema");if(!b)return;
 function pinta(){b.setAttribute("aria-pressed",document.documentElement.getAttribute("data-theme")==="dark"?"true":"false")}
@@ -80,7 +87,9 @@ if(oscuro)document.documentElement.setAttribute("data-theme","dark");else docume
 try{localStorage.setItem("appro-tema",oscuro?"dark":"light")}catch(e){}pinta()})})();</script>"""
 def page(fn, title, body, desc="APPro de BraVo · CRM automotriz para centros de servicio.", lang="es", script=""):
     ROBOTS_TAG = '<meta name="robots" content="noindex,follow">' if fn in _NOINDEX else ""
-    DEMO_FLOT = '' if fn in {'solicitud-de-demo.html','gracias.html','login.html'} else f'<a class="demo-flotante" href="{DEMO}">Solicitá una demo</a>'
+    DEMO_FLOT = '' if fn in SIN_BARRA else (f'<a class="demo-flotante" href="{DEMO}">Solicitá una demo</a>'
+                 f'<div class="barra-accion" role="region" aria-label="Acciones rápidas"><a class="btn btn-rojo" href="{DEMO}">Solicitá una demo</a>'
+                 f'<a class="btn btn-wa" href="{WA}" aria-label="Escribinos por WhatsApp">{WA_ICO}<span>WhatsApp</span></a></div>')
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -102,6 +111,7 @@ def page(fn, title, body, desc="APPro de BraVo · CRM automotriz para centros de
 <link rel="stylesheet" href="css/motion.css">
 <script>document.documentElement.classList.add("m");setTimeout(function(){{if(!window.__motion)document.documentElement.classList.add("m-ready")}},2500)</script>
 <script src="js/motion.js" defer></script>
+<script src="js/ui.js" defer></script>
 </head>
 <body>
 {header(fn)}
@@ -118,10 +128,16 @@ def page(fn, title, body, desc="APPro de BraVo · CRM automotriz para centros de
 
 
 # ---------- componentes ----------
+LARGA = 170  # caracteres: a partir de acá, en mobile la bajada del hero se corta a 3 líneas con "Leer más"
+
 def hero(rotulo, h1, bajada, botones="", media="", solo=False, extra=""):
     cls = "hero solo" if (solo or not media) else "hero"
+    media = media.replace('loading="lazy"', 'loading="eager" fetchpriority="high"', 1)
     m = f'<div class="hero-media">{media}</div>' if media else ""
-    return f'<section class="{cls}">{RUEDA.format(c="#002B49")}<div class="wrap"><div>{f'<p class="rotulo">{rotulo}</p>' if rotulo else ''}<h1{' style="margin-top:14px"' if rotulo else ''}>{h1}</h1><p class="bajada">{bajada}</p>{extra}{f"<div class=botones>{botones}</div>" if botones else ""}</div>{m}</div></section>'
+    larga = len(_h.unescape(re.sub(r"<[^>]+>", "", bajada))) > LARGA
+    baj = (f'<p class="bajada larga" id="hero-bajada">{bajada}</p><button type="button" class="leer-mas" aria-expanded="false" aria-controls="hero-bajada"><span class="lm-mas">Leer más</span><span class="lm-menos">Leer menos</span></button>'
+           if larga else f'<p class="bajada">{bajada}</p>')
+    return f'<section class="{cls}">{RUEDA.format(c="#002B49")}<div class="wrap"><div>{f'<p class="rotulo">{rotulo}</p>' if rotulo else ''}<h1{' style="margin-top:14px"' if rotulo else ''}>{h1}</h1>{baj}{extra}{f"<div class=botones>{botones}</div>" if botones else ""}</div>{m}</div></section>'
 
 
 def sec(inner, cls="", id_=None):
@@ -141,10 +157,33 @@ def botones(*b):
     return '<div class="botones">' + "".join(b) + '</div>'
 
 
+def _medidas(path):
+    """Ancho y alto de un JPG o PNG local, sin dependencias externas."""
+    try:
+        with open(path, "rb") as f:
+            d = f.read()
+    except OSError:
+        return None
+    if d[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", d[16:24])
+    if d[:2] == b"\xff\xd8":
+        i = 2
+        while i < len(d) - 9:
+            if d[i] != 0xFF:
+                i += 1; continue
+            mk = d[i + 1]
+            if mk in (0xC0, 0xC1, 0xC2):
+                h, w = struct.unpack(">HH", d[i + 5:i + 9]); return w, h
+            i += 2 + struct.unpack(">H", d[i + 2:i + 4])[0]
+    return None
+
+
 def img(src, alt="", cls="", style=""):
     c = f' class="{cls}"' if cls else ""
     s = f' style="{style}"' if style else ""
-    return f'<img src="{wp(src)}" alt="{_h.escape(alt)}" loading="lazy"{c}{s}>'
+    wh = _medidas(os.path.join(RAIZ, src)) if src.startswith("img/") else None
+    d = f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
+    return f'<img src="{wp(src)}" alt="{_h.escape(alt)}"{d} loading="lazy"{c}{s}>'
 
 
 def grilla(items, cls=""):

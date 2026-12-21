@@ -21,6 +21,7 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 - `content/` — textos legales y las 11 notas del blog.
 - `site.css` — sistema de diseño (tokens tomados de la landing webinar-neumaticos): `--azul #002B49`, `--azul-2 #0A3A5E`, `--rojo #E31B23`, `--rojo-2 #C3141B`, `--ink #0C2236`, `--texto #33475B`, `--slate #64748B`, `--linea #DCE3EB`, `--gris-1/2/3`. Títulos Barlow Condensed 800 itálica mayúscula; cuerpo Manrope. Menú hamburguesa por debajo de 1180px.
 - `motion.css` / `motion.js` — motion "motorsport": barra tacómetro, revelados `[data-r]`, rueda del hero, contadores, sección "Cómo funciona" con scroll (desktop) y autoplay (mobile). Respeta `prefers-reduced-motion`.
+- `ui.js` — interacción mobile (todo funciona sin JS; esto suma mejoras): menú a pantalla completa (Esc lo cierra, Soluciones desplegado), "Leer más" de la bajada del hero, barra de acción fija que se esconde al bajar, y puntos/contador/teclado de los carruseles.
 - `i18n/` — traducción PT-BR: `todo.json` (cadenas ES por índice) y `tr0.py`…`tr6.py` (`T = {índice: "texto PT"}`). `apply.py` reemplaza textos y atributos, ajusta rutas `../css`, invierte el selector de idioma y deja Precios en la pestaña Brasil. **Todo texto nuevo en ES necesita su traducción**: agregalo a un `tr*.py` (si es una cadena nueva, corré `i18n/extract.py` para regenerar `strings.json` y sumala a `todo.json`; o añadí un `trN.py` con el mapeo).
 
 ## Imágenes
@@ -32,24 +33,16 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 - Sin claves ni tokens en el repo.
 - Antes de un cambio grande: resumir el diseño y esperar confirmación.
 
+## Mobile (≤760px) y modo oscuro: hechos
+- **Header ≤1180px**: logo + botón "Demo" + hamburguesa. El menú abre a pantalla completa; tema e idioma van en la franja de abajo del menú.
+- **Barra de acción fija** (Demo + WhatsApp) en lugar del botón flotante de WhatsApp. No aparece en demo, gracias y login (`SIN_BARRA` en `lib2.py`).
+- **Hero**: bajadas de más de `LARGA` caracteres se cortan a 3 líneas con "Leer más". La imagen del hero carga sin `lazy`.
+- **Carruseles**: agregar la clase `carrusel` a una `grilla(...)` (o a `.telefonos`/`.marcas`) la vuelve carrusel con `scroll-snap` solo en mobile. Modificadores: `angosto` (tarjetas al 62%), `data-sin-puntos`, `data-contador` ("Plan 1 de 4").
+- **Precios**: pestañas de región en `.tabs-fijas` (sticky, en la sección `#planes`); en mobile el plan Popular va primero.
+- `img()` pone `width/height` a las imágenes locales de `img/`. Las de `autopartespro.com` no tienen medidas en el código.
+- Modo oscuro: `html[data-theme="dark"]` en `site.css`, botón `.tema`, preferencia en `localStorage`.
+
 ## Pendiente
-1. **Mobile**: mejorar usabilidad y diseño (ver propuesta abajo; confirmar alcance con Lautaro antes de codear).
-2. **Modo claro/oscuro**: botón para alternar (ver propuesta abajo).
-3. Definir a dónde envían los formularios (demo, partner, scanner). Hoy `onsubmit="return false"`.
-4. Revisión de la traducción PT por un nativo (sobre todo precios y legales).
-
-### Propuesta mobile (a validar)
-- Barra de acción fija abajo (Demo + WhatsApp) en lugar del botón flotante de WhatsApp.
-- Menú hamburguesa a pantalla completa: Soluciones desplegadas, "Ingresar a APPro" destacado, selector de idioma y de tema adentro.
-- Hero: título más chico, CTAs a ancho completo, imagen/video con menos alto.
-- Grillas largas (15 funcionalidades, logos, testimonios, planes) como carruseles horizontales con `scroll-snap` para acortar el scroll.
-- Precios: pestañas de país desplazables y fijas al hacer scroll; plan "Popular" primero.
-- Áreas táctiles ≥ 44px, texto base 16px, `loading="lazy"` y `width/height` en imágenes (evitar saltos de layout).
-- Motion más liviano en mobile (sin líneas de velocidad; rueda más simple).
-- Verificar con capturas a 360, 390 y 430px de ancho.
-
-### Propuesta modo oscuro (a validar)
-- Tema por variables CSS: `html[data-theme="dark"]` redefine los tokens (fondo `--ink`/`--azul`, texto claro, líneas y grises oscuros); hero y rueda con su versión oscura.
-- Botón sol/luna en el header, al lado de las banderas (también dentro del menú mobile), con `aria-pressed` y etiqueta traducida ("Modo oscuro" / "Modo escuro").
-- Arranca según `prefers-color-scheme` y recuerda la elección en `localStorage` (envuelto en try/catch); script inline en `<head>` para evitar el parpadeo.
-- Revisar logo, mockups con fondo blanco y la banda roja de cierre en oscuro.
+1. Definir a dónde envían los formularios (demo, partner, scanner). Hoy `onsubmit="return false"`.
+2. Revisión de la traducción PT por un nativo (sobre todo precios y legales). En `pt/precios` los precios dicen "441 R$ + IVA": en Brasil se escribe "R$ 441" y no se usa "IVA".
+3. Medidas (`width/height`) de las imágenes que vienen de `autopartespro.com`, para evitar saltos de layout.

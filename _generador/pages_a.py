@@ -56,20 +56,20 @@ home = [
                linea("Reportes", "Reportes automáticos sobre tu negocio. Visualizá la información en tiempo real para tomar mejores decisiones."),
                linea("Facturación, contabilidad, administración y RRHH", "Todo en un mismo lugar, en APPro ERP."),
                linea("Preventa y prospección", "Registrá la información de tus clientes en minutos y ofrecele un seguimiento comercial."),
-               linea("Posventa", "Los clientes particulares o flotas podrán acceder al historial de mantenimiento de sus vehículos.")])),
+               linea("Posventa", "Los clientes particulares o flotas podrán acceder al historial de mantenimiento de sus vehículos.")], "carrusel")),
  PROCESO,
  sec(dos(titulo("App APPro", 'Ahora disponible <em>en Play Store</em>', "Órdenes, checklist, escaneo de neumáticos, firma y multimedia desde el celular del técnico.") + botones(btn("Descargá ahora", PLAY)),
          img("2026/12/appro-webinar-app-celulares.webp", "App de APPro en el celular"))
-     + '<div class="telefonos" style="margin-top:40px">' + "".join(img(f"2026/03/{n}-1.png", "Pantalla de la app APPro") for n in [4, 5, 6, 1, 2, 3]) + '</div>', "gris"),
+     + '<div class="telefonos carrusel angosto" style="margin-top:40px">' + "".join(img(f"2026/03/{n}-1.png", "Pantalla de la app APPro") for n in [4, 5, 6, 1, 2, 3]) + '</div>', "gris"),
  sec(titulo("Funcionalidades", 'Optimizá todos los aspectos de tu centro <em>con una solución poderosa</em>')
-     + grilla([card(t, d, i) for t, d, i in feat], "g3")),
+     + grilla([card(t, d, i) for t, d, i in feat], "g3 carrusel")),
  sec(titulo("Para quién", 'Una solución diseñada para <em>todo tipo de talleres</em>')
      + grilla([card("Lubricentros", "Hacé inspecciones en minutos, creá órdenes de servicio y avisale a tus clientes cuándo tienen que regresar.", "2025/06/Diseno-sin-titulo-2.png"),
                card("Talleres mecánicos", "Creá historiales de vehículo y chequeos digitales integrales, y enviá recordatorios automáticos a tus clientes.", "2025/06/Diseno-sin-titulo-3.png"),
                card("Concesionarias", "Registrá a tus clientes, ofrecé descuentos exclusivos a tu base de datos y hacé seguimiento comercial de manera automática.", "2025/06/Diseno-sin-titulo-4.png"),
-               card("Tiendas de llantas y neumáticos", "Escaneá los neumáticos de tus clientes para revisar el estado, emití informes detallados y alertas cuando tengan que hacer el cambio.", "2025/06/Diseno-sin-titulo-1.png")]), "gris"),
+               card("Tiendas de llantas y neumáticos", "Escaneá los neumáticos de tus clientes para revisar el estado, emití informes detallados y alertas cuando tengan que hacer el cambio.", "2025/06/Diseno-sin-titulo-1.png")], "carrusel"), "gris"),
  sec(titulo("Confían en nosotros", 'Centros de servicio <em>en toda la región</em>', centro=True)
-     + '<div class="marcas">' + "".join(img(l, "Logo de cliente") for l in LOGOS) + '</div>'
+     + '<div class="marcas carrusel" data-sin-puntos>' + "".join(img(l, "Logo de cliente") for l in LOGOS) + '</div>'
      + img("2026/03/LOGOS-EMPRESAS-WEB-1.png", "Empresas que usan APPro", style="margin:40px auto 0")),
 ]
 P["index.html"] = ("APPro de BraVo · Gestión inteligente para centros de servicio automotriz", home, "APPro es una plataforma integral para centros de servicio automotriz: órdenes, cotizaciones, checklist, marketing y ERP en un solo lugar.")
@@ -85,7 +85,7 @@ P["appro.html"] = ("APPro – CRM para centros de servicio", [
  sec(dos(titulo("Del ingreso a la firma", 'Poné la patente y <em>se completan solos los datos del cliente</em>') +
          checks(["Registrá la información de tu cliente y su vehículo con inteligencia artificial.", "Realizá un checklist digital completo con la medición de neumáticos desde cualquier dispositivo móvil.", "Cotizá de manera automática con todos tus métodos de pago.", "Firmá de manera digital las cotizaciones emitidas."]) + '<div class="botones" style="margin-top:24px">' + btn("Solicitá más información", DEMO) + '</div>',
          img("2025/08/INTELIGENCIA-ARTIFICIAL-1.gif", "SophIA en APPro")), "gris"),
- sec('<div class="telefonos">' + "".join(img(f"img/{n}.jpg", a) for n, a in [("app-nueva-orden", "Nueva orden por patente"), ("app-checklist", "Checklist de inspección"), ("app-acciones", "Acciones de la orden"), ("app-firma", "Firma de conformidad")]) + '</div>'
+ sec('<div class="telefonos carrusel angosto">' + "".join(img(f"img/{n}.jpg", a) for n, a in [("app-nueva-orden", "Nueva orden por patente"), ("app-checklist", "Checklist de inspección"), ("app-acciones", "Acciones de la orden"), ("app-firma", "Firma de conformidad")]) + '</div>'
      + '<div class="dos" style="margin-top:56px"><div>' + img("img/cotizacion-formas-pago.jpg", "Cotización con precios por forma de pago", style="border-radius:12px;box-shadow:var(--sombra)") + '</div><div>' + img("img/precios-por-pago.jpg", "Precios por forma de pago", style="border-radius:12px;box-shadow:var(--sombra)") + '</div></div>'),
  sec(dos(titulo("Retorno", 'APPro te permite medir <em>el retorno</em> sobre la inversión publicitaria', "Con BMP medí tus campañas de Google, Meta y WhatsApp, y aumentá el ticket promedio y las cotizaciones con la herramienta de inspección más eficiente del mercado."),
          img("2025/09/APPro-SEP25-Original.pptx.png", "Reporte de retorno en APPro")), "azul"),
@@ -93,7 +93,7 @@ P["appro.html"] = ("APPro – CRM para centros de servicio", [
      + grilla([card_num("01", "Preventa y prospección", "Registrá la información de tus clientes en minutos y ofrecele un seguimiento comercial."),
                card_num("02", "Atención en el centro de servicios", "Visualizá y organizá las tareas del centro de servicio con el mejor CRM automotriz."),
                card_num("03", "Posventa", "Los clientes particulares o flotas podrán acceder al historial de mantenimiento de sus vehículos."),
-               card_num("04", "Reportes", "Reportes automáticos sobre tu negocio, en tiempo real, para tomar mejores decisiones.", True)])),
+               card_num("04", "Reportes", "Reportes automáticos sobre tu negocio, en tiempo real, para tomar mejores decisiones.", True)], "carrusel")),
  sec(titulo("Módulos", 'Más allá <em>del taller</em>')
      + grilla([linea("Integraciones", "Integrable con ERP, Mercado Libre, Mercado Pago, Mailchimp, Survey Monkey y otras plataformas que permiten automatizar los procesos."),
                linea("Marketing digital", "Aumentá las solicitudes de presupuesto y medí el retorno de inversión en marketing."),
