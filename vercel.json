@@ -7,15 +7,407 @@
   "headers": [
     {
       "source": "/(css|js)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, must-revalidate" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, must-revalidate"
+        }
+      ]
     },
     {
       "source": "/img/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
     },
     {
       "source": "/(.*)\\.html",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/en-construccion{/}?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/pruebas{/}?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/prueba-integracion{/}?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/prueba-mkt{/}?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/new-home{/}?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/onepage{/}?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/soluciones{/}?",
+      "destination": "/soluciones.html",
+      "permanent": true
+    },
+    {
+      "source": "/casos-de-exito{/}?",
+      "destination": "/casos-de-exito.html",
+      "permanent": true
+    },
+    {
+      "source": "/quienes-somos{/}?",
+      "destination": "/quienes-somos.html",
+      "permanent": true
+    },
+    {
+      "source": "/bravo-digital-solutions{/}?",
+      "destination": "/quienes-somos.html",
+      "permanent": true
+    },
+    {
+      "source": "/testimonios{/}?",
+      "destination": "/testimonios.html",
+      "permanent": true
+    },
+    {
+      "source": "/checklist{/}?",
+      "destination": "/checklist.html",
+      "permanent": true
+    },
+    {
+      "source": "/bravo-academy{/}?",
+      "destination": "/bravo-academy.html",
+      "permanent": true
+    },
+    {
+      "source": "/videos-tutoriales{/}?",
+      "destination": "/videos-tutoriales.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog{/}?",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/appro{/}?",
+      "destination": "/appro.html",
+      "permanent": true
+    },
+    {
+      "source": "/appro-erp{/}?",
+      "destination": "/appro-erp.html",
+      "permanent": true
+    },
+    {
+      "source": "/scanpro{/}?",
+      "destination": "/scanpro.html",
+      "permanent": true
+    },
+    {
+      "source": "/scanpro-new{/}?",
+      "destination": "/scanpro.html",
+      "permanent": true
+    },
+    {
+      "source": "/scanner-de-neumaticos{/}?",
+      "destination": "/scanner-de-neumaticos.html",
+      "permanent": true
+    },
+    {
+      "source": "/ia-automotriz-sophia-bravo{/}?",
+      "destination": "/sophia.html",
+      "permanent": true
+    },
+    {
+      "source": "/login-appro{/}?",
+      "destination": "/login.html",
+      "permanent": true
+    },
+    {
+      "source": "/conviertete-en-partner-comercial{/}?",
+      "destination": "/partner.html",
+      "permanent": true
+    },
+    {
+      "source": "/solicitud-actualizacion-a-appro-ia-2-5{/}?",
+      "destination": "/actualizacion-appro-ia.html",
+      "permanent": true
+    },
+    {
+      "source": "/lanzamiento-appro-2-6{/}?",
+      "destination": "/lanzamiento-appro-2-6.html",
+      "permanent": true
+    },
+    {
+      "source": "/solicitud-de-demo{/}?",
+      "destination": "/solicitud-de-demo.html",
+      "permanent": true
+    },
+    {
+      "source": "/solicitud-de-demo-registro{/}?",
+      "destination": "/solicitud-de-demo.html",
+      "permanent": true
+    },
+    {
+      "source": "/appro-registro{/}?",
+      "destination": "/solicitud-de-demo.html",
+      "permanent": true
+    },
+    {
+      "source": "/bravo-digital-solutions-registro{/}?",
+      "destination": "/solicitud-de-demo.html",
+      "permanent": true
+    },
+    {
+      "source": "/scanpro-registro{/}?",
+      "destination": "/scanpro.html",
+      "permanent": true
+    },
+    {
+      "source": "/datosformulario{/}?",
+      "destination": "/solicitud-de-demo.html",
+      "permanent": true
+    },
+    {
+      "source": "/bravo-formulario{/}?",
+      "destination": "/solicitud-de-demo.html",
+      "permanent": true
+    },
+    {
+      "source": "/landing-form{/}?",
+      "destination": "/solicitud-de-demo.html",
+      "permanent": true
+    },
+    {
+      "source": "/precio{/}?",
+      "destination": "/precios.html",
+      "permanent": true
+    },
+    {
+      "source": "/precios-argentina{/}?",
+      "destination": "/precios.html",
+      "permanent": true
+    },
+    {
+      "source": "/precios-mexico{/}?",
+      "destination": "/precios.html",
+      "permanent": true
+    },
+    {
+      "source": "/precios-espana{/}?",
+      "destination": "/precios.html",
+      "permanent": true
+    },
+    {
+      "source": "/precios-america-latina{/}?",
+      "destination": "/precios.html",
+      "permanent": true
+    },
+    {
+      "source": "/precios-brasil{/}?",
+      "destination": "/pt/precios.html",
+      "permanent": true
+    },
+    {
+      "source": "/cyber-monday{/}?",
+      "destination": "/precios.html",
+      "permanent": true
+    },
+    {
+      "source": "/politica-de-cookies-ue{/}?",
+      "destination": "/cookies-ue.html",
+      "permanent": true
+    },
+    {
+      "source": "/politica-de-cookies-uk{/}?",
+      "destination": "/cookies-uk.html",
+      "permanent": true
+    },
+    {
+      "source": "/politica-de-cookies-br{/}?",
+      "destination": "/cookies-br.html",
+      "permanent": true
+    },
+    {
+      "source": "/declaracion-de-privacidad-ue{/}?",
+      "destination": "/privacidad-ue.html",
+      "permanent": true
+    },
+    {
+      "source": "/declaracion-de-privacidad-uk{/}?",
+      "destination": "/privacidad-uk.html",
+      "permanent": true
+    },
+    {
+      "source": "/declaracion-de-privacidad-br{/}?",
+      "destination": "/privacidad-br.html",
+      "permanent": true
+    },
+    {
+      "source": "/aviso-legal-imprint{/}?",
+      "destination": "/aviso-legal.html",
+      "permanent": true
+    },
+    {
+      "source": "/descargo-de-responsabilidad{/}?",
+      "destination": "/descargo-de-responsabilidad.html",
+      "permanent": true
+    },
+    {
+      "source": "/codo-a-codo{/}?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/codo-a-codo-arg{/}?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/beneficios-crm-estacion-de-servicio-webinar{/}?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hacelogirar{/}?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/expo-congreso-andellac{/}?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/appro-evento-2026{/}?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/expo-latin-tyre{/}?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/latintyre-2026{/}?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/prueba-latin-tyre{/}?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/webinar-neumaticos{/}?",
+      "destination": "/scanner-de-neumaticos.html",
+      "permanent": true
+    },
+    {
+      "source": "/webinar-pneus{/}?",
+      "destination": "/pt/scanner-de-neumaticos.html",
+      "permanent": true
+    },
+    {
+      "source": "/2024/10/07/filtro-encuestas-en-bmp{/}?",
+      "destination": "/blog-filtro-encuestas-bmp.html",
+      "permanent": true
+    },
+    {
+      "source": "/2024/10/09/recordatorios-por-producto{/}?",
+      "destination": "/blog-recordatorios-por-producto.html",
+      "permanent": true
+    },
+    {
+      "source": "/2024/10/09/recordatorios-automaticos-por-whatsapp{/}?",
+      "destination": "/blog-recordatorios-whatsapp.html",
+      "permanent": true
+    },
+    {
+      "source": "/2025/02/25/scanpro-el-nuevo-scanner-de-neumaticos-esta-aqui{/}?",
+      "destination": "/blog-scanpro-nuevo-scanner.html",
+      "permanent": true
+    },
+    {
+      "source": "/2025/05/29/el-modulo-de-marketing-incorpora-inteligencia-artificial{/}?",
+      "destination": "/blog-marketing-con-ia.html",
+      "permanent": true
+    },
+    {
+      "source": "/2025/07/29/appro-erp-la-nueva-era-para-la-gestion-automotriz-inteligente{/}?",
+      "destination": "/blog-appro-erp-nueva-era.html",
+      "permanent": true
+    },
+    {
+      "source": "/2026/02/19/nuevo-formato-de-cotizacion-mas-claro-mas-rapido-mas-ventas{/}?",
+      "destination": "/blog-nuevo-formato-de-cotizacion.html",
+      "permanent": true
+    },
+    {
+      "source": "/2026/02/19/nueva-funcionalidad-gestion-de-stock-por-sucursal{/}?",
+      "destination": "/blog-stock-por-sucursal.html",
+      "permanent": true
+    },
+    {
+      "source": "/2026/02/19/nueva-funcionalidad-priorizacion-comercial-en-el-maestro-de-articulos{/}?",
+      "destination": "/blog-priorizacion-comercial.html",
+      "permanent": true
+    },
+    {
+      "source": "/2026/04/10/nuevo-revoluciona-tu-comunicacion-con-el-chat-integrado-de-appro{/}?",
+      "destination": "/blog-chat-integrado.html",
+      "permanent": true
+    },
+    {
+      "source": "/2026/04/10/nuevo-mide-y-mejora-tu-calidad-de-servicio-con-las-encuestas-de-satisfaccion-en-appro{/}?",
+      "destination": "/blog-encuestas-de-satisfaccion.html",
+      "permanent": true
+    },
+    {
+      "source": "/category/:slug*",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/tag/:slug*",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/feed{/}?",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/uploads/:path*",
+      "destination": "/img/wp/uploads/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/plugins/Final-Espana/assets/:path*",
+      "destination": "/img/wp/plugins/Final-Espana/assets/:path*",
+      "permanent": true
     }
   ]
 }

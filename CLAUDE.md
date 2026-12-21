@@ -40,10 +40,12 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 - **Hero**: bajadas de más de `LARGA` caracteres se cortan a 3 líneas con "Leer más". La imagen del hero carga sin `lazy`.
 - **Carruseles**: agregar la clase `carrusel` a una `grilla(...)` (o a `.telefonos`/`.marcas`) la vuelve carrusel con `scroll-snap` solo en mobile. Modificadores: `angosto` (tarjetas al 62%), `data-sin-puntos`, `data-contador` ("Plan 1 de 4").
 - **Precios**: pestañas de región en `.tabs-fijas` (sticky, en la sección `#planes`); en mobile el plan Popular va primero.
-- `img()` pone `width/height` a las imágenes locales de `img/`. Las de `autopartespro.com` no tienen medidas en el código.
+- `img()` pone `width/height` a todas las imágenes locales (`img/`, incluidas las de `img/wp/`).
+- **Contacto**: no hay formularios. `contacto()` (lib2.py) arma un recuadro con "Agendá" (Calendly, `CAL`) y WhatsApp (`WA`); se usa en demo, partner, scanner y el webinar 2.6.
+- **Redirecciones**: `vercel.json` lleva las 75 URLs del WordPress anterior (páginas, notas del blog, categorías, etiquetas y `/wp-content/...`) a las páginas nuevas. Si se agrega o renombra una página, revisar ahí.
 - Modo oscuro: `html[data-theme="dark"]` en `site.css`, botón `.tema`, preferencia en `localStorage`.
 
 ## Pendiente
-1. Definir a dónde envían los formularios (demo, partner, scanner). Hoy `onsubmit="return false"`.
+1. Formularios con destino propio (CRM o API de la compañía) si se quiere volver a captar datos en la web. Hoy se contacta por Calendly o WhatsApp.
 2. Revisión de la traducción PT por un nativo (sobre todo precios y legales). En `pt/precios` los precios dicen "441 R$ + IVA": en Brasil se escribe "R$ 441" y no se usa "IVA".
-3. Medidas (`width/height`) de las imágenes que vienen de `autopartespro.com`, para evitar saltos de layout.
+3. Las landings `webinar-neumaticos` y `webinar-pneus` del WordPress (diciembre 2026) no tienen página en el sitio nuevo: hoy redirigen a scanner de neumáticos.

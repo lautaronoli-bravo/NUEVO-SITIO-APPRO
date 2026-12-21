@@ -123,7 +123,7 @@ P["partner.html"] = ("Convertite en partner comercial", [
  sec(dos(titulo("Como partner podrás", 'Contactanos hoy y empezá a <em>construir un futuro exitoso</em> con BraVo')
          + checks(["Ofrecer el sistema APPro a centros de servicio, talleres y llanteras.", "Recibir comisiones atractivas por cada licencia vendida.", "Contar con soporte de implementación y marketing brindado por BraVo.", "Trabajar junto a nuestro equipo comercial para asegurar el éxito de cada venta."])
          + '<p style="margin-top:22px">Nuestro equipo está conformado por recursos humanos con amplia trayectoria en el rubro: hemos asesorado a más de 500 empresas de posventa automotriz en países de LATAM.</p>' + '<div class="botones" style="margin-top:18px">' + btn("Conocé al equipo", "quienes-somos.html", "linea") + '</div>',
-         form("Quiero ser partner", "¡Completá tus datos y empezá a ganar comisiones!", [field("Nombre y apellido"), field("Número de WhatsApp", "tel"), field("Correo electrónico", "email"), field("País", "select"), field("Dejanos tu consulta", "textarea")], "Enviar")), id_="form-partner"),
+         contacto("Quiero ser partner", "Escribinos por WhatsApp o agendá una reunión con nuestro equipo comercial y empezá a ganar comisiones.")), id_="form-partner"),
 ], "Programa de partners comerciales de BraVo: promocioná APPro y ganá comisiones.")
 
 # ===================== BLOG + NOTAS =====================
@@ -144,8 +144,8 @@ for p in POSTS:
 # ===================== DEMO / GRACIAS / LOGIN =====================
 P["solicitud-de-demo.html"] = ("Solicitud de demo", [
  f'<section class="hero">{RUEDA.format(c="#002B49")}<div class="wrap"><div><p class="rotulo">Demo gratis</p><h1 style="margin-top:14px"><span class="pre">Solicitá una</span><em>demo gratis</em></h1><p class="bajada">Te mostramos APPro funcionando en un centro de servicios como el tuyo.</p><div style="margin-top:22px">'
- + checks(["Órdenes de servicio, cotizaciones y checklist digital", "App móvil con ScanPro y SophIA", "Recordatorios automáticos por WhatsApp y email"]) + '</div><div class="botones" style="margin-top:24px">' + btn("Consultá por WhatsApp", WA, "linea") + '</div></div>'
- + form("Solicitá una demo gratis", "Completá tus datos y te contactamos.", [field("Nombre y apellido"), field("Número de WhatsApp", "tel"), field("Correo electrónico", "email"), field("Nombre del centro de servicios automotriz", req=False), field("País", "select")], "Solicitar demo") + '</div></section>',
+ + checks(["Órdenes de servicio, cotizaciones y checklist digital", "App móvil con ScanPro y SophIA", "Recordatorios automáticos por WhatsApp y email"]) + '</div></div>'
+ + contacto("Solicitá una demo gratis", "Elegí día y horario en nuestra agenda, o escribinos por WhatsApp y coordinamos la demo.", "Agendá tu demo") + '</div></section>',
 ], "Solicitá una demo gratis de APPro para tu centro de servicios.")
 
 P["gracias.html"] = ("Gracias por tu contacto", [

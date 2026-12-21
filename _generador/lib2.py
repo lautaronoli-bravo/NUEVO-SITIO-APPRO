@@ -257,6 +257,14 @@ def field(label, kind="text", req=True, ph="", options=None):
     return f'<label>{label}{s}{c}</label>'
 
 
+def contacto(title, sub, cal="Agendá una reunión"):
+    """Reemplaza a los formularios: agendar por Calendly y/o escribir por WhatsApp (no se pierden contactos)."""
+    b = (btn(cal, CAL) if cal else "") + f'<a class="btn btn-wa" href="{WA}">{WA_ICO}<span>Escribinos por WhatsApp</span></a>'
+    return (f'<div class="form contacto"><h3 class="cond" style="font-style:italic;font-weight:800;font-size:2rem">{title}</h3>'
+            + (f'<p class="peque">{sub}</p>' if sub else "") + f'<div class="botones">{b}</div>'
+            + '<p class="nota">También podés escribirnos a <a href="mailto:autopartespro@bravosm.com">autopartespro@bravosm.com</a>.</p></div>')
+
+
 def form(title, sub, fields, boton, nota="Usamos tus datos para contactarte sobre APPro. Podés darte de baja cuando quieras. <a href=\"privacidad-ue.html\">Política de privacidad</a>."):
     return f'<form class="form" onsubmit="return false"><h3 class="cond" style="font-style:italic;font-weight:800;font-size:2rem">{title}</h3>' + (f'<p class="peque">{sub}</p>' if sub else "") + "".join(fields) + f'<button class="btn btn-rojo" type="submit">{boton}</button><p class="nota">{nota}</p></form>'
 

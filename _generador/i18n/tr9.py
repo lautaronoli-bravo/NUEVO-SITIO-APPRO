@@ -67,4 +67,11 @@ T = {
     1804: "Bosch Service",
     1805: "Nexen",
     1806: "Cooper Tires",
+    1811: "Agende sua demo",
+    1812: "Agende uma reunião",
+    1813: "Escolha dia e horário na nossa agenda, ou fale com a gente pelo WhatsApp e combinamos a demo.",
+    1814: "Fale com a gente pelo WhatsApp ou agende uma reunião com nossa equipe comercial e comece a ganhar comissões.",
+    1815: "Fale com a gente pelo WhatsApp ou agende uma reunião e mostramos o scanner funcionando.",
+    1816: "Fale com a gente pelo WhatsApp e enviamos o acesso privado e os lembretes do evento.",
+    1817: "Você também pode escrever para",
 }
