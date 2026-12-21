@@ -16,6 +16,7 @@ shutil.copy(GEN + "/site.css", OUT + "css/site.css")
 shutil.copy(GEN + "/motion.css", OUT + "css/motion.css")
 os.makedirs(OUT + "js", exist_ok=True)
 shutil.copy(GEN + "/motion.js", OUT + "js/motion.js")
+shutil.copy(GEN + "/ui.js", OUT + "js/ui.js")
 
 ALL = {**A, **B, **C, **D}
 for fn, v in ALL.items():
