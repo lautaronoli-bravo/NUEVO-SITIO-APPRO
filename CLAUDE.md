@@ -24,7 +24,8 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 - `i18n/` — traducción PT-BR: `todo.json` (cadenas ES por índice) y `tr0.py`…`tr6.py` (`T = {índice: "texto PT"}`). `apply.py` reemplaza textos y atributos, ajusta rutas `../css`, invierte el selector de idioma y deja Precios en la pestaña Brasil. **Todo texto nuevo en ES necesita su traducción**: agregalo a un `tr*.py` (si es una cadena nueva, corré `i18n/extract.py` para regenerar `strings.json` y sumala a `todo.json`; o añadí un `trN.py` con el mapeo).
 
 ## Imágenes
-- Las del sitio actual se enlazan desde `https://autopartespro.com/wp-content/uploads/...`.
+- Las del WordPress anterior están copiadas en `img/wp/uploads/...` y `img/wp/plugins/...` (constantes `WP` en `lib2.py` y `PL` en `pages_c.py`). El sitio no depende de `autopartespro.com/wp-content`: no volver a enlazar imágenes remotas.
+- `img()` pone `width/height` a toda imagen local (PNG, JPG, GIF, WebP).
 - Las de `img/` vienen de Drive, con datos de clientes difuminados.
 
 ## Reglas de datos (organización BraVo)

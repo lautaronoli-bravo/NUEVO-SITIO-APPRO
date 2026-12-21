@@ -61,4 +61,10 @@ T = {
     1798: "borracharias, centros de troca de óleo, oficinas mecânicas e redes com várias filiais",
     1799: "Incluído",
     1800: "Não incluído",
+    1801: "Clientes corporativos",
+    1802: "Michelin",
+    1803: "Bridgestone",
+    1804: "Bosch Service",
+    1805: "Nexen",
+    1806: "Cooper Tires",
 }

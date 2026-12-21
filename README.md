@@ -4,7 +4,7 @@ Rediseño de autopartespro.com con el sistema visual de la landing [/webinar-neu
 Barlow Condensed (títulos en itálica, mayúsculas) + Manrope, azul `#002B49`, rojo `#E31B23`, hero con degradé gris y rueda, banda roja de cierre y pie azul.
 
 Sitio estático (HTML + CSS, sin build). Se publica con GitHub Pages desde `main`.
-Las imágenes, fotos del equipo y videos se cargan desde `autopartespro.com/wp-content/uploads/` (las del WordPress actual);
+Las imágenes, fotos del equipo y videos del WordPress anterior están copiados en `img/wp/` (misma estructura de carpetas que `wp-content/`);
 las capturas de `img/` vienen de la carpeta de Drive de APPro, con los datos de clientes difuminados.
 
 ## Páginas (46)

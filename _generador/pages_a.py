@@ -72,7 +72,8 @@ home = [
                card("Tiendas de llantas y neumáticos", "Escaneá los neumáticos de tus clientes para revisar el estado, emití informes detallados y alertas cuando tengan que hacer el cambio.", "2025/06/Diseno-sin-titulo-1.png")]), "gris"),
  sec(titulo("Confían en nosotros", 'Centros de servicio <em>en toda la región</em>', centro=True)
      + '<div class="marcas">' + "".join(img(l, "Logo de cliente") for l in LOGOS) + '</div>'
-     + img("2026/03/LOGOS-EMPRESAS-WEB-1.png", "Empresas que usan APPro", style="margin:40px auto 0")),
+     + '<p class="rotulo" style="margin:40px 0 14px;text-align:center">Clientes corporativos</p>'
+     + '<ul class="proveedores">' + "".join(f"<li>{x}</li>" for x in ["Michelin", "Bridgestone", "Bosch Service", "Nexen", "Cooper Tires"]) + '</ul>'),
 ]
 P["index.html"] = ("APPro de BraVo · Gestión inteligente para centros de servicio automotriz", home, "APPro es una plataforma integral para centros de servicio automotriz: órdenes, cotizaciones, checklist, marketing y ERP en un solo lugar.")
 

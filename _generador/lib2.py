@@ -1,5 +1,8 @@
 import html as _h
-WP = "https://autopartespro.com/wp-content/uploads/"
+import os, struct, urllib.parse
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Imágenes y videos copiados del WordPress anterior (antes en autopartespro.com/wp-content/uploads/)
+WP = "img/wp/uploads/"
 LOGO = WP + "2026/11/image-2.webp"
 WA = "https://wa.link/67c1vc"
 PLAY = "https://play.google.com/store/apps/details?id=com.bravo.appro_app"
@@ -141,10 +144,44 @@ def botones(*b):
     return '<div class="botones">' + "".join(b) + '</div>'
 
 
+def _medidas(path):
+    """Ancho y alto de una imagen local (PNG, JPG, GIF o WebP), sin dependencias externas."""
+    try:
+        with open(urllib.parse.unquote(path), "rb") as f:
+            d = f.read(1 << 20)
+    except OSError:
+        return None
+    if d[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", d[16:24])
+    if d[:6] in (b"GIF87a", b"GIF89a"):
+        return struct.unpack("<HH", d[6:10])
+    if d[:4] == b"RIFF" and d[8:12] == b"WEBP":
+        k = d[12:16]
+        if k == b"VP8 ":
+            w, h = struct.unpack("<HH", d[26:30]); return w & 0x3FFF, h & 0x3FFF
+        if k == b"VP8L":
+            b = int.from_bytes(d[21:25], "little"); return (b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1
+        if k == b"VP8X":
+            return int.from_bytes(d[24:27], "little") + 1, int.from_bytes(d[27:30], "little") + 1
+    if d[:2] == b"\xff\xd8":
+        i = 2
+        while i < len(d) - 9:
+            if d[i] != 0xFF:
+                i += 1; continue
+            mk = d[i + 1]
+            if mk in (0xC0, 0xC1, 0xC2):
+                h, w = struct.unpack(">HH", d[i + 5:i + 9]); return w, h
+            i += 2 + struct.unpack(">H", d[i + 2:i + 4])[0]
+    return None
+
+
 def img(src, alt="", cls="", style=""):
     c = f' class="{cls}"' if cls else ""
     s = f' style="{style}"' if style else ""
-    return f'<img src="{wp(src)}" alt="{_h.escape(alt)}" loading="lazy"{c}{s}>'
+    u = wp(src)
+    wh = _medidas(os.path.join(RAIZ, u)) if u.startswith("img/") else None
+    d = f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
+    return f'<img src="{u}" alt="{_h.escape(alt)}"{d} loading="lazy"{c}{s}>'
 
 
 def grilla(items, cls=""):

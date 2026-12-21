@@ -94,7 +94,7 @@ P["actualizacion-appro-ia.html"] = ("Actualización a APPro IA 2.5", [
 ], "APPro IA 2.5: SophIA, checklist digital, cotizador express, firma digital, reportes y ERP.")
 
 # ===================== LANZAMIENTO 2.6 =====================
-PL = "https://autopartespro.com/wp-content/plugins/Final-Espana/assets/"
+PL = "img/wp/plugins/Final-Espana/assets/"
 HOR = [("11:00", "Ciudad de México · Centroamérica", "Horario CDMX"), ("12:00", "Panamá · Colombia · Perú · Ecuador", "Hora base del webinar"), ("13:00", "Chile · Bolivia · Venezuela · R. Dominicana · Puerto Rico", "Horario continental"), ("14:00", "Argentina · Uruguay · Brasilia · São Paulo", "Brasilia y São Paulo (BSB/SP)"), ("19:00", "España", "Horario peninsular (CEST)")]
 P["lanzamiento-appro-2-6.html"] = ("APPro 2.6 — Lanzamiento para talleres", [
  hero("Webinar regional · APPro 2.6", '<span class="pre">Tu taller ya</span>te está <em>hablando</em>', "Una nueva forma de conectar cada señal de tu operación con la próxima acción comercial. Viernes 14 de agosto · 12:00 Panamá · YouTube privado · Registro gratuito.", "",
