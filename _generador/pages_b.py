@@ -1,7 +1,7 @@
 import sys, os, json
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "content"))
 from lib2 import *
-from pages_a import COLLAGE_ERP, ERP_PLANES, ERP_PLANES_MX, ERP_PLANES_LATAM
+from pages_a import asi_se_ve, ERP_PLANES, ERP_PLANES_MX, ERP_PLANES_LATAM
 from posts1 import POSTS1
 from posts2 import POSTS2
 from posts3 import POSTS3
@@ -60,9 +60,7 @@ document.querySelectorAll('[data-tab]').forEach(function (b) {
 P["precios.html"] = ("Precios", [
  hero("Precios", '<span class="pre">El mejor sistema,</span>al <em>mejor precio</em>', "Diseñados para cada etapa de crecimiento de tu centro de servicios. Todos los precios publicados son sin impuestos (IVA no incluido).", solo=True),
  sec('<div class="tabs-fijas">' + tabs + '</div>' + panels + '<p class="peque" style="margin-top:28px">Los precios varían por regiones debido a las diferentes integraciones con fuentes de datos locales y normativas de uso de datos.</p>', "gris", id_="planes"),
- sec(dos(titulo("El sistema", 'Así se ve <em>APPro ERP</em>', "Órdenes, cotizaciones, cobros y clientes en la misma plataforma, en todos los planes. Te lo mostramos en una demo con los datos de tu taller.")
-         + botones(btn("Solicitá una demo", DEMO), btn("Conocé APPro ERP", "appro-erp.html", "linea")),
-         COLLAGE_ERP), "gris"),
+ asi_se_ve(botones(btn("Solicitá una demo", DEMO), btn("Conocé APPro ERP", "appro-erp.html", "linea"))),
 ], "Planes APPro ERP para Argentina (Digital+, Smart, Vision y Corporativo) y planes Digital, Smart y Vision para México y Brasil.", TAB_JS)
 
 # ===================== CASOS =====================

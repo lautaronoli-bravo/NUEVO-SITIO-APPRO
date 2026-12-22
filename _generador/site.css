@@ -758,3 +758,22 @@ html[data-theme="dark"] .marcas-deck img,html[data-theme="dark"] .marcas-corp im
   .hero .wrap>div:first-child>.botones{order:2;margin-top:24px}
   .hero .wrap>div:first-child>.leer-mas{order:0}
 }
+
+/* Hero del inicio: foto del taller con tarjetas flotantes */
+.hero-foto{position:relative;margin:0}
+.hero-foto img{width:100%;height:auto;aspect-ratio:1200/866;object-fit:cover;border-radius:var(--r-l);box-shadow:var(--sombra)}
+.hf{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 14px 30px -12px rgba(0,20,40,.45);font-size:.86rem;line-height:1.2}
+.hf b{display:block;font-weight:800}
+.hf small{display:block;color:var(--slate);font-size:.76rem;margin-top:2px}
+.hf-ico{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--azul);color:#fff;font-weight:800}
+.hf-ico.hf-wa{background:#25D366}
+.hf-1{left:16px;top:8%}
+.hf-2{right:16px;bottom:8%}
+html.m .hf{animation:hf-sube .7s var(--e,ease) both}
+html.m .hf-2{animation-delay:.35s}
+@keyframes hf-sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html.m .hf{animation:none}}
+@media (max-width:959px){.hf-1{left:8px;top:8px}.hf-2{right:8px;bottom:8px}.hf{font-size:.78rem;padding:8px 10px}.hf small{font-size:.7rem}.hf-ico{flex-basis:24px;height:24px}
+  .hero-media .hero-foto img{max-height:none;width:100%}}
+html[data-theme="dark"] .hf{background:#13263A;color:#fff}
+html[data-theme="dark"] .hf small{color:#B7C4D3}

@@ -437,4 +437,9 @@ T = {
     2176: "Conheça cada cliente e seu veículo, envie orçamentos pelo WhatsApp e automatize o retorno à oficina com o BMP, a plataforma de marketing com IA. CRM, marketing e fidelização vêm incluídos no APPro ERP.",
     2177: "CRM e marketing BMP:",
     2178: "CRM, marketing e fidelização BMP · APPro ERP | APPro ERP da BraVo",
+    2179: "Ordem #1042 pronta",
+    2180: "Orçamento enviado",
+    2181: "Avisamos o cliente para retirar",
+    2182: "Pelo WhatsApp · há 1 min",
+    2183: "O scanner mede o desgaste dos pneus e envia o resultado pelo WhatsApp",
 }
