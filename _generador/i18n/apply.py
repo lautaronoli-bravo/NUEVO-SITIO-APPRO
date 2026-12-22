@@ -65,6 +65,12 @@ for f in sorted(glob.glob(SITE + "*.html")):
         for p in soup.find_all(attrs={"role": "tabpanel"}):
             if p.get("data-panel") == "br": p.attrs.pop("hidden", None)
             else: p["hidden"] = ""
+    # videos con versión en portugués (YouTube)
+    VIDEO_PT = {"JvsWRG2dGlY": ("fuZ2jPC0eP0", "APPro ERP em ação")}
+    for b in soup.find_all(attrs={"data-yt": True}):
+        if b["data-yt"] in VIDEO_PT:
+            b["data-yt"], b["data-titulo"] = VIDEO_PT[b["data-yt"]]
+            b["aria-label"] = "Reproduzir vídeo: " + b["data-titulo"]
     # hreflang alternates
     head = soup.head
     for code, href in (("es", f"../{fn}"), ("pt-BR", fn)):
