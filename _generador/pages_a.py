@@ -233,21 +233,21 @@ P["appro-erp.html"] = ("APPro ERP", [
 
 
  sec(titulo("Un taller conectado de punta a punta", 'Cada área de tu taller, <em>conectada en un solo flujo</em>', centro=True)
-     + grilla([card("Administración", "Todo el proceso y flujo administrativo del taller, ordenado en un solo lugar."),
+     + dos(img("img/areas-taller.jpg", "Administración, patio de trabajo y área comercial conectados en APPro ERP"), '<div class="pila">' + "".join([card("Administración", "Todo el proceso y flujo administrativo del taller, ordenado en un solo lugar."),
                card("Patio de trabajo", "Usá la app en una tablet, sin complicaciones. Documentá la visita con checklist y fotos, y programá las próximas."),
-               card("Área comercial", "Armá presupuestos y órdenes de servicio. Potenciá la venta con marketing y WhatsApp.")])
+               card("Área comercial", "Armá presupuestos y órdenes de servicio. Potenciá la venta con marketing y WhatsApp.")]) + '</div>')
      + '<p class="bb-centro" style="margin-top:32px">Un solo sistema, un solo flujo: lo que se hace en cada área alimenta a las demás.</p>', "gris"),
  sec(dos(titulo("Desde la app", 'Usá APPro ERP desde la app: <em>mucho más simple</em> para los técnicos', "Una app para tu celular o tablet con los pasos que el técnico necesita, sin cargas dobles.")
          + checks(["Ingresás la patente y APPro ERP completa los datos del vehículo", "Checklist simple, con fotos, videos y audios", "El cliente firma y el técnico también"])
          + botones(btn("Solicitá una demo", DEMO)),
-         img("2025/06/Grupo-527-1.png", "APPro ERP desde la app"))),
+         img("img/app-patente.jpg", "App de APPro ERP: nueva orden por patente y alta del vehículo"))),
  sec(dos(titulo("Novedad · cotización", 'Del presupuesto a la venta: <em>sabé qué se vende y por qué no</em>', "Presupuestos rápidos, claros y profesionales. Tu cliente los recibe por WhatsApp con la opción, sus servicios y todas las formas de pago.")
          + checks(["Productos y servicios en un solo presupuesto", "Del presupuesto a la orden de servicio en un clic", "Presupuestado vs. vendido: medimos la conversión", "Sabé qué se vende para potenciarlo y enfocá el esfuerzo en lo que no se vende"]),
          '<div class="conv-demo" data-r="escala"><span style="--k:0">Presupuestado</span><i style="--k:1">→</i><span style="--k:2">Vendido</span><i style="--k:3">→</i><span style="--k:4">% de venta</span></div>'), "gris"),
  CHECK_DIF,
  sec(titulo("Para redes y mayoristas", 'Todo conectado, <em>cada cliente con su precio</em>', centro=True)
-     + grilla([card("Redes de talleres", "De un taller a una red: casa central con la visión de toda la red, sucursales que operan sobre la misma plataforma y depósitos con mercadería en movimiento. Stock, facturación y rentabilidad en una sola pantalla."),
-               card("Revendedores mayoristas", "Cada cliente con su lista de precios, descuentos y condiciones. Consulta el stock en tiempo real antes de pedir, y el pedido entra solo y descuenta de tu stock.")], "g2")),
+     + grilla([card("Redes de talleres", image="img/red-talleres.jpg", contain=True, text="De un taller a una red: casa central con la visión de toda la red, sucursales que operan sobre la misma plataforma y depósitos con mercadería en movimiento. Stock, facturación y rentabilidad en una sola pantalla."),
+               card("Revendedores mayoristas", image="img/mayoristas.jpg", contain=True, text="Cada cliente con su lista de precios, descuentos y condiciones. Consulta el stock en tiempo real antes de pedir, y el pedido entra solo y descuenta de tu stock.")], "g2")),
  sec(titulo("Módulos comerciales y financieros", 'Ventas, compras y tesorería <em>en el mismo sistema</em>', centro=True)
      + grilla([linea("Cuenta corriente", "Extracto con saldo, cuotas y vencimientos, compensación y antigüedad de deuda."),
                linea("Cobranzas y recibos", "Efectivo, transferencias y cheques, retenciones, imputación parcial y agenda de cobranza."),

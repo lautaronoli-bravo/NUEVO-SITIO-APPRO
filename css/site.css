@@ -536,3 +536,6 @@ html[data-theme="dark"] .erp-partes .card.oscura{background:#0A2F4D}
 .sub-panel .sub-fn small{display:none}
 .sub-panel .sub-ext{margin-top:6px;border-top:1px solid var(--linea);border-radius:0 0 8px 8px}
 @media (max-width:1180px){.cab .sub-rotulo{margin:10px 0 4px 14px}.cab .sub-panel .sub-ext{border-top:0}}
+.pila{display:grid;gap:16px}
+.card .cimg.contain[src^="img/red-"],.card .cimg.contain[src^="img/mayoristas"]{background:#F8FAFC;aspect-ratio:auto;max-height:none}
+html[data-theme="dark"] .pila .card,html[data-theme="dark"] img[src$="areas-taller.jpg"],html[data-theme="dark"] .card .cimg.contain[src^="img/red-"],html[data-theme="dark"] .card .cimg.contain[src^="img/mayoristas"]{border-radius:12px}
