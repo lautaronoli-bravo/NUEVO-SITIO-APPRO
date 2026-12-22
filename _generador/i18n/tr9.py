@@ -192,4 +192,6 @@ T = {
     1933: "3. Adicione fotos, vídeos e áudios",
     1934: "4. O cliente assina no celular",
     1935: "App do APPro ERP: detalhe da ordem com veículo, cliente e ações",
+    1936: "Disponível no",
+    1937: "Exclusivo para clientes do APPro ERP com qualquer um dos planos ativos. Você entra com o seu usuário do sistema.",
 }

@@ -8,6 +8,13 @@ LOGO_ERP = "img/logo-appro-erp.svg"  # logo APPro ERP para fondo claro
 LOGO_ERP_B = "img/logo-appro-erp-blanco.svg"  # para fondo oscuro
 WA = "https://wa.me/5491141889097"
 PLAY = "https://play.google.com/store/apps/details?id=com.bravo.appro_app"
+PLAY_ICO = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d=\"M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z\"/></svg>'
+def play_badge(nota=True):
+    """Botón Google Play y aclaración de que la app es para clientes con plan."""
+    b = f'<a class="badge-play" href="{PLAY}" target="_blank" rel="noopener">{PLAY_ICO}<span><small>Disponible en</small>Google Play</span></a>'
+    if nota:
+        b += '<p class="nota-app">Exclusiva para clientes de APPro ERP con cualquiera de los planes activos. Ingresás con tu usuario del sistema.</p>'
+    return b
 DEMO = "solicitud-de-demo.html"
 CAL = "https://calendly.com/mariela-bravosm"
 SISTEMA = "https://approcrm.com/"
@@ -76,7 +83,6 @@ def header(active):
 <details class="sub"><summary{' class="activo"' if sol_act else ''}>Producto</summary><div class="sub-panel">{sub}</div></details>
 {nav}
 <a class="btn btn-sistema" href="{SISTEMA}" target="_blank" rel="noopener">Ingresar a APPro ERP <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-<a class="cab-wa" href="{WA}" aria-label="Escribinos por WhatsApp">{WA_ICO}<span>WhatsApp</span></a>
 <a class="btn btn-rojo btn-demo" href="{DEMO}">Solicitá una demo</a>
 </nav>
 <button type="button" class="tema" aria-label="Modo oscuro" aria-pressed="false" title="Modo oscuro"><svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>

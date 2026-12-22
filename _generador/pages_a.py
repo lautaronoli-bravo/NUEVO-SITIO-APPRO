@@ -137,7 +137,7 @@ home = [
  ERP_FRENTES,
  PASOS,
  ERP_SOPHIA,
-  sec(dos(titulo("App APPro ERP", 'Ahora disponible <em>en Play Store</em>', "Órdenes, checklist, escaneo de neumáticos, firma y multimedia desde el celular del técnico.") + botones(btn("Descargá ahora", PLAY)),
+  sec(dos(titulo("App APPro ERP", 'Ahora disponible <em>en Play Store</em>', "Órdenes, checklist, escaneo de neumáticos, firma y multimedia desde el celular del técnico.") + play_badge(),
          img("img/app-detalle.jpg", "App de APPro ERP: detalle de la orden con vehículo, cliente y acciones"))
      + '<div class="telefonos carrusel angosto" style="margin-top:40px">' + "".join(img(f"img/app-{a}.jpg", t) for a, t in APP_PANTALLAS) + '</div>', "gris"),
  ERP_FIDEL,
@@ -211,7 +211,7 @@ P["scanpro.html"] = ("ScanPro – Escáner de neumáticos", [
          img("2025/01/tire-tread-3-672x672.png.webp", "Medición de la banda de rodadura")), "gris"),
  sec(dos('<div class="stat" style="margin-bottom:16px"><b>33%</b><span>más ágiles las inspecciones</span></div>' + titulo("Beneficios para tu taller", 'Beneficios <em>para tu taller</em>', "Este sistema agiliza las inspecciones en un 33%, elimina errores manuales con registros digitales, refuerza la confianza del cliente con diagnósticos visuales, impulsa ventas con recomendaciones automáticas y se implementa fácilmente sin equipos costosos.") + botones(btn("Solicitá una demo gratis", DEMO)),
          img("2025/01/tire-scanner-672x672.jpg.webp", "Escáner de neumáticos"), inv=True)),
- sec(dos(titulo("App", 'Ahora disponible <em>en Google Play Store</em>') + botones(btn("Descargá ahora", PLAY)), '<div class="telefonos">' + "".join(img(f"2026/03/{n}-1-1.png", "Pantalla de ScanPro") for n in [4, 5, 6]) + '</div>'), "azul"),
+ sec(dos(titulo("App", 'Ahora disponible <em>en Google Play Store</em>') + play_badge(), '<div class="telefonos">' + "".join(img(f"2026/03/{n}-1-1.png", "Pantalla de ScanPro") for n in [4, 5, 6]) + '</div>'), "azul"),
  sec(titulo("¿Cómo funciona?", '¿Cómo <em>funciona</em>?')
      + grilla([card("1. Escaneo", "El técnico escanea la patente/placa del vehículo y los neumáticos con su celular o tablet.", "2025/01/Grupo-85.png", True),
                card("2. Diagnóstico", "El sistema identifica automáticamente los datos y genera un informe de desgaste.", "2025/01/Grupo-86.png", True),

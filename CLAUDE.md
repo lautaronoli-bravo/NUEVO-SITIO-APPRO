@@ -36,7 +36,7 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 
 ## Mobile (≤760px) y modo oscuro: hechos
 - **Header ≤1180px**: logo + botón "Demo" + hamburguesa. El menú abre a pantalla completa; tema e idioma van en la franja de abajo del menú.
-- **Barra de acción fija** (Demo + WhatsApp) en lugar del botón flotante de WhatsApp. No aparece en demo, gracias y login (`SIN_BARRA` en `lib2.py`).
+- **WhatsApp**: botón flotante en escritorio (no va en el header); en el celular, barra de acción fija (Demo + WhatsApp). No aparece en demo, gracias y login (`SIN_BARRA` en `lib2.py`).
 - **Hero**: bajadas de más de `LARGA` caracteres se cortan a 3 líneas con "Leer más". La imagen del hero carga sin `lazy`.
 - **Carruseles**: agregar la clase `carrusel` a una `grilla(...)` (o a `.telefonos`/`.marcas`) la vuelve carrusel con `scroll-snap` solo en mobile. Modificadores: `angosto` (tarjetas al 62%), `data-sin-puntos`, `data-contador` ("Plan 1 de 4").
 - **Precios**: pestañas de región en `.tabs-fijas` (sticky, en la sección `#planes`); en mobile el plan Popular va primero.

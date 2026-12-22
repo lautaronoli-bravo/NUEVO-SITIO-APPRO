@@ -650,3 +650,11 @@ html[data-theme="dark"] .telefonos figcaption{color:#E6EEF5}
  .cab-sistema span{color:var(--rojo)}
  html[data-theme="dark"] .cab-sistema{background:#122536;color:#E8EEF4}
 }
+
+/* Botón Google Play y aclaración de la app */
+.badge-play{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:9px 18px 9px 14px;border-radius:10px;background:#000;color:#fff;text-decoration:none;box-shadow:0 0 0 1px #A6A6A6 inset;transition:transform .15s}
+.badge-play:hover{transform:translateY(-2px);color:#fff}
+.badge-play span{display:flex;flex-direction:column;font-weight:700;font-size:1.25rem;line-height:1.05;letter-spacing:-.01em}
+.badge-play small{font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.nota-app{margin:12px 0 0;max-width:440px;font-size:.88rem;color:var(--slate)}
+html[data-theme="dark"] .nota-app{color:#A9BBCB}
