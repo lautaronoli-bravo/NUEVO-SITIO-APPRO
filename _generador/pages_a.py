@@ -116,6 +116,12 @@ PASOS = sec(titulo("Cómo funciona", 'Del ingreso al <em>próximo turno</em>', "
     + _paso(4, "Firma y seguimiento", "El cliente firma y vuelve", "El cliente y el técnico firman en la app. La cotización y el informe salen por WhatsApp, y APPro ERP avisa solo cuando toca volver al taller.", "img/app-firma.jpg", "Firma de conformidad en la app de APPro ERP")
     + '</ol>' + botones(btn("Solicitá una demo", DEMO), btn("Conocé APPro ERP", "appro-erp.html", "linea")).replace('class="botones"', 'class="botones" style="justify-content:center;margin-top:40px"'))
 
+APP_PANTALLAS = [("home", "App de APPro ERP: inicio con órdenes, catálogos, clientes y talleres"),
+                 ("nueva-orden", "App de APPro ERP: nueva orden por patente y cliente"),
+                 ("acciones", "App de APPro ERP: acciones de la orden"),
+                 ("checklist", "App de APPro ERP: checklist de alineación y balanceo"),
+                 ("multimedia", "App de APPro ERP: videos y audios de la orden"),
+                 ("firma", "App de APPro ERP: firma de conformidad del cliente")]
 home = [
   hero("BraVo Digital Solutions", '<span class="pre">Gestión inteligente para centros de servicio automotriz</span>APPro <em>ERP</em>',
       "El sistema que cubre todo el flujo administrativo, financiero y comercial del posventa automotriz. Único en Latinoamérica.",
@@ -132,8 +138,8 @@ home = [
  PASOS,
  ERP_SOPHIA,
   sec(dos(titulo("App APPro ERP", 'Ahora disponible <em>en Play Store</em>', "Órdenes, checklist, escaneo de neumáticos, firma y multimedia desde el celular del técnico.") + botones(btn("Descargá ahora", PLAY)),
-         img("2026/12/appro-webinar-app-celulares.webp", "App de APPro ERP en el celular"))
-     + '<div class="telefonos carrusel angosto" style="margin-top:40px">' + "".join(img(f"2026/03/{n}-1.png", "Pantalla de la app APPro ERP") for n in [4, 5, 6, 1, 2, 3]) + '</div>', "gris"),
+         img("img/app-detalle.jpg", "App de APPro ERP: detalle de la orden con vehículo, cliente y acciones"))
+     + '<div class="telefonos carrusel angosto" style="margin-top:40px">' + "".join(img(f"img/app-{a}.jpg", t) for a, t in APP_PANTALLAS) + '</div>', "gris"),
  ERP_FIDEL,
  ERP_CLIENTES,
  sec(dos('<div class="card sombra" style="padding:32px"><p class="rotulo">Testimonio</p><h3 class="cond" style="font-size:2rem;margin:8px 0">Marsili aumentó sus ventas con mensajes de WhatsApp</h3><p>Descubrí cómo Marsili logró potenciar sus ventas al conectar estratégicamente con sus clientes a través de WhatsApp durante fechas comerciales importantes. Una estrategia sencilla, efectiva y escalable.</p>' + botones(btn("Ver testimonio", "casos-de-exito.html")) + '</div>', yt("sUBCGhfJHWw", "Caso Marsili")), "gris"),

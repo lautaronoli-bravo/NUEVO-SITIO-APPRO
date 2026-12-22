@@ -57,7 +57,13 @@ P["scanner-de-neumaticos.html"] = ("Scanner de neumáticos", [
 
 # ===================== CHECKLIST =====================
 P["checklist.html"] = ("Checklist digital", [
- hero("Checklist digital", '<span class="pre">La importancia de la</span>inspección <em>vehicular</em>', "Objetivo: obtener un diagnóstico del auto de un cliente. ¡Si el chequeo es digital, mucho mejor!", btn("Solicitá una demo", DEMO), img("2021/06/Sin-t%C3%ADtulo-1.png", "Checklist digital de APPro ERP")),
+ hero("Checklist digital", '<span class="pre">La importancia de la</span>inspección <em>vehicular</em>', "Objetivo: obtener un diagnóstico del auto de un cliente. ¡Si el chequeo es digital, mucho mejor!", btn("Solicitá una demo", DEMO), img("img/app-checklist.jpg", "Checklist digital en la app de APPro ERP")),
+ sec(titulo("En la app", 'El checklist, <em>paso a paso</em>', "Desde el celular del técnico, en la fosa: sin papeles ni planillas.", centro=True)
+     + '<div class="telefonos carrusel angosto" style="margin-top:32px">' + "".join(f'<figure>{img(f"img/app-{a}.jpg", t)}<figcaption>{c}</figcaption></figure>' for a, t, c in [
+         ("acciones", "App de APPro ERP: acciones de la orden", "1. Abrí la orden y elegí Checklist"),
+         ("checklist", "App de APPro ERP: checklist de alineación y balanceo", "2. Marcá OK, preventivo o cambio"),
+         ("multimedia", "App de APPro ERP: videos y audios de la orden", "3. Sumá fotos, videos y audios"),
+         ("firma", "App de APPro ERP: firma de conformidad del cliente", "4. El cliente firma en el celular")]) + '</div>', ""),
  sec(grilla([linea("65% compra con ayuda visual", "El 65% de los clientes compran los servicios recomendados cuando hay una ‘ayuda visual’. Ayuda a enfocarse en los temas que son relevantes a discutir."),
              linea("Más facturación", "Impulsa la facturación y aporta gran valor al cliente."),
              linea("Cada servicio, explicado", "Poner énfasis en lo que implica cada servicio y las razones que hacen necesario el trabajo."),

@@ -81,6 +81,7 @@ def header(active):
 </nav>
 <button type="button" class="tema" aria-label="Modo oscuro" aria-pressed="false" title="Modo oscuro"><svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 <nav class="idioma" aria-label="Idioma"><span aria-current="true" aria-label="Español" title="Español">{FLAG_ES}</span><a href="pt/{active}" hreflang="pt-BR" lang="pt-BR" aria-label="Português" title="Português">{FLAG_BR}</a></nav>
+<a class="cab-sistema" href="{SISTEMA}" target="_blank" rel="noopener">Ingresar a APPro ERP <span aria-hidden="true">↗</span></a>
 </div></header>'''
 
 
