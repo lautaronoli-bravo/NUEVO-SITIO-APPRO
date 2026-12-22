@@ -281,10 +281,6 @@ P["appro-erp.html"] = ("APPro ERP", [
  hero("APPro ERP", '<span class="pre">Administrá, operá, vendé y fidelizá</span>desde <em>una sola plataforma</em>',
       "APPro ERP es la solución integral de BraVo Digital Solutions para el posventa automotriz: cuentas corrientes, stock, compras, tesorería e informes, conectados con la recepción del taller y con tus clientes. Más de 12 años de experiencia en el rubro.",
       btn("Solicitá una demo", DEMO) + btn("Ver precios", "precios.html", "linea"), yt_portada("JvsWRG2dGlY", "APPro ERP en acción", "2025/07/conPlay-scaled.png", "APPro ERP en computadora: reproducir video")),
- sec(grilla([stat("+12", "Años de experiencia vertical"), stat("+800", "Centros de servicio operando"), stat("9", "Países de América Latina y España"),
-             stat("+30%", "Incremento de ticket promedio"), stat("+2M", "Órdenes de servicio generadas"), stat("+1,3M", "Clientes creados")], "g3"), "chica"),
- sec('<p class="recomendado">Recomendado y desarrollado especialmente para <b>gomerías, lubricentros, talleres mecánicos y redes multisucursal</b>.</p>', "chica"),
- ERP_QUE,
  ERP_FRENTES,
  sec(dos(titulo("Órdenes", 'Todas tus órdenes, <em>de un vistazo</em>', "Cada pedido en una tarjeta: vehículo, cliente, servicios, total y estado, de la orden de servicio a la facturación. Filtrá por estado, vendedor, técnico o fecha, y exportá a Excel.")
          + botones(btn("Solicitá una demo", DEMO)),
@@ -292,7 +288,6 @@ P["appro-erp.html"] = ("APPro ERP", [
  sec(dos(titulo("Cotizaciones", 'Cotizaciones con opciones <em>y formas de pago</em>', "Armá varias opciones en la misma cotización, por ejemplo dos marcas de neumáticos, y sumá los servicios una sola vez. APPro ERP calcula el total de cada opción según la forma de pago: tarjeta, cuotas, transferencia o efectivo.")
          + checks(["Bloques de opciones con sus servicios comunes", "Recargos y descuentos por forma de pago, calculados solos", "Se envía al cliente por WhatsApp para que elija"]),
          img("img/erp-precios-pago.jpg", "Precios de una opción de la cotización de APPro ERP según cada forma de pago"), inv=True)),
- ERP_CLIENTES,
 
 
 
