@@ -60,6 +60,11 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 - BraVo Boxes: solo una tarjeta al final del inicio (`BOXES_CARD` en `pages_a.py`), con el contenido de su landing y enlace en pestaña nueva. Sin precios de Boxes en la web.
 - Precios (Argentina y México): primero los planes con montos y debajo los bloques Software y Soporte ERP (`ERP_SOFT_SOP`, igual para todos los países).
 
+## Tarjeta al compartir (Open Graph)
+- `page()` (lib2.py) pone og:title, og:description, og:url, og:image (`img/og-es.jpg`, 1200×630) y `summary_large_image`. En `pt/`, `apply.py` los pasa a portugués: título traducido, descripción de `DESC_PT` (seo.py), `img/og-pt.jpg`, `og:locale` pt_BR.
+- `SITE_URL` (lib2.py) es la dirección pública para las URLs absolutas: hoy GitHub Pages; **al pasar el DNS, cambiarla a https://autopartespro.com** y volver a construir.
+- Inicio: en español el hero muestra la captura de BMP (`img/hero-bmp.jpg`); en portugués sigue el video (`.solo-es` / `.solo-pt`).
+
 ## Versión por país
 - `_generador/pais.js` (se copia a `js/pais.js`): grupos `ar`, `mx`, `br` y `latam` (cualquier otro país). Detección: función de Vercel `api/pais.js` (devuelve solo el código del encabezado `x-vercel-ip-country`, sin registrar nada); en GitHub Pages o si falla, zona horaria e idioma del navegador. Se guarda solo el código en `localStorage` (`appro-pais`).
 - Precios abre en la pestaña del país. "Otros países" (`latam`, `ERP_PLANES_LATAM`): Software de Argentina con promoción pasado a USD con `TC_LATAM` = 1.550 ARS (Banco Nación, 22/12/2026), redondeado al dólar; Soporte ERP e implementación a cotizar. Si cambia el tipo de cambio, se actualiza `TC_LATAM`.

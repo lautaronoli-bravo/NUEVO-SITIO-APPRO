@@ -428,4 +428,6 @@ T = {
     2167: "E mais...",
     2168: "Usuários ilimitados em todos os planos. Software: valores mensais em dólares americanos, sem impostos, sujeitos a condições e vigência comerciais. Suporte ERP e implantação são orçados conforme o seu país.",
     2169: "+ Suporte ERP a orçar",
+    2170: "borracharias, lojas de pneus, centros automotivos, troca de óleo, oficinas mecânicas e redes com várias filiais",
+    2171: "borracharias, lojas de pneus, centros automotivos, troca de óleo, oficinas e redes",
 }

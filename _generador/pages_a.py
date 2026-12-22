@@ -149,11 +149,12 @@ home = [
   hero("BraVo Digital Solutions", '<span class="pre">Gestión inteligente para centros de servicio automotriz</span>APPro <em>ERP</em>',
       "El sistema que cubre todo el flujo administrativo, financiero y comercial del posventa automotriz. Único en Latinoamérica.",
       btn("Solicitá una demo", DEMO) + btn("Consultá por WhatsApp", WA, "linea"),
-      yt_portada("ItEV2EPsJEM", "APPro ERP en acción", "2025/07/conPlay-scaled.png", "APPro ERP en computadora: reproducir video")),
+      ('<div class="solo-es">' + img("img/hero-bmp.jpg", "Marketing Platform BMP de APPro ERP: campañas por WhatsApp con mensajes enviados y retorno en ventas") + '</div>'
+       + '<div class="solo-pt">' + yt_portada("ItEV2EPsJEM", "APPro ERP en acción", "2025/07/conPlay-scaled.png", "APPro ERP en computadora: reproducir video") + '</div>')),
   '<div class="franja"><div class="wrap"><p class="rotulo">Trabajamos con</p>' + PROV + '</div></div>',
   sec(grilla([stat("+12", "Años de experiencia vertical"), stat("+800", "Centros de servicio operando"), stat("9", "Países de América Latina"),
              stat("+30%", "Incremento de ticket promedio"), stat("+2M", "Órdenes de servicio generadas"), stat("+1,3M", "Clientes creados")], "g3"), "chica"),
- sec('<p class="recomendado">Recomendado y desarrollado especialmente para <b>gomerías, lubricentros, talleres mecánicos y redes multisucursal</b>.</p>'
+ sec('<p class="recomendado">Recomendado y desarrollado especialmente para <b>gomerías, llanteras, llanterías, servitecas, vulcanizadoras, lubricentros, talleres mecánicos y redes multisucursal</b>.</p>'
      + '<div class="botones" style="justify-content:center;margin-top:24px">' + btn("Conocé APPro ERP", "appro-erp.html") + btn("Ver precios", "precios.html", "linea") + '</div>', "chica"),
  RESULTADOS,
  ERP_QUE,
@@ -166,7 +167,7 @@ home = [
  ERP_FIDEL,
  ERP_CLIENTES,
  sec(dos('<div class="card sombra" style="padding:32px"><p class="rotulo">Testimonio</p><h3 class="cond" style="font-size:2rem;margin:8px 0">Marsili aumentó sus ventas con mensajes de WhatsApp</h3><p>Descubrí cómo Marsili logró potenciar sus ventas al conectar estratégicamente con sus clientes a través de WhatsApp durante fechas comerciales importantes. Una estrategia sencilla, efectiva y escalable.</p>' + botones(btn("Ver testimonio", "casos-de-exito.html")) + '</div>', yt("sUBCGhfJHWw", "Caso Marsili")), "gris"),
- sec(titulo("Para quién", 'Recomendado para <em>gomerías, lubricentros, talleres y redes</em>')
+ sec(titulo("Para quién", 'Recomendado para <em>gomerías, llanteras, servitecas, lubricentros, talleres y redes</em>')
      + grilla([card("Gomerías", "Escaneá los neumáticos de tus clientes para revisar el estado, emití informes detallados y alertas cuando tengan que hacer el cambio.", "2025/06/Diseno-sin-titulo-1.png"),
                card("Lubricentros", "Hacé inspecciones en minutos, creá órdenes de servicio y avisale a tus clientes cuándo tienen que regresar.", "2025/06/Diseno-sin-titulo-2.png"),
                card("Talleres mecánicos", "Creá historiales de vehículo y chequeos digitales integrales, y enviá recordatorios automáticos a tus clientes.", "2025/06/Diseno-sin-titulo-3.png"),

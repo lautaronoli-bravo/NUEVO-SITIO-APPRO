@@ -138,6 +138,10 @@ function pinta(){b.setAttribute("aria-pressed",document.documentElement.getAttri
 pinta();b.addEventListener("click",function(){var oscuro=document.documentElement.getAttribute("data-theme")!=="dark";
 if(oscuro)document.documentElement.setAttribute("data-theme","dark");else document.documentElement.removeAttribute("data-theme");
 try{localStorage.setItem("appro-tema",oscuro?"dark":"light")}catch(e){}pinta()})})();</script>"""
+# Dirección pública del sitio para las tarjetas al compartir (og:url, og:image). Al pasar el DNS, cambiar a "https://autopartespro.com".
+SITE_URL = "https://lautaronoli-bravo.github.io/NUEVO-SITIO-APPRO"
+
+
 def page(fn, title, body, desc="APPro ERP de BraVo · CRM automotriz para centros de servicio.", lang="es", script=""):
     ROBOTS_TAG = '<meta name="robots" content="noindex,follow">' if fn in _NOINDEX else ""
     DEMO_FLOT = '' if fn in SIN_BARRA else (f'<a class="demo-flotante" href="{DEMO}">Solicitá una demo</a>'
@@ -154,7 +158,14 @@ def page(fn, title, body, desc="APPro ERP de BraVo · CRM automotriz para centro
 <meta property="og:site_name" content="APPro ERP">
 <meta property="og:title" content="{esc(title)} | APPro ERP">
 <meta property="og:description" content="{_h.escape(desc)}">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="{SITE_URL}/{fn}">
+<meta property="og:locale" content="es_LA">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:image" content="{SITE_URL}/img/og-es.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="APPro ERP: gestión inteligente para centros de servicio automotriz">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="facebook-domain-verification" content="ccw8uf46ivhcpwacg3or64ohvekm71">
 {ROBOTS_TAG}<script type="application/ld+json">{SCHEMA_JSON}</script>
 <link rel="icon" href="{LOGO}">

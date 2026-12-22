@@ -1,4 +1,7 @@
 import glob, json, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from lib2 import SITE_URL
+from seo import DESC_PT
 from bs4 import BeautifulSoup, NavigableString, Comment
 sys.path.insert(0, os.path.dirname(__file__))
 SITE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + "/"; PT = SITE + "pt/"
@@ -33,7 +36,18 @@ for f in sorted(glob.glob(SITE + "*.html")):
                 if el.has_attr(a) and norm(el[a]) in M and not (el.name in ("span","a") and el.parent and "idioma" in (el.parent.get("class") or [])):
                     el[a] = M[norm(el[a])]
         m = soup.find("meta", attrs={"name": "description"})
-        if m and norm(m["content"]) in M: m["content"] = M[norm(m["content"])]
+        if m and fn in DESC_PT: m["content"] = DESC_PT[fn]
+        elif m and norm(m["content"]) in M: m["content"] = M[norm(m["content"])]
+        # Tarjeta al compartir en portugués: título, descripción, imagen, URL e idioma.
+        def og(prop, val):
+            t = soup.find("meta", attrs={"property": prop})
+            if t: t["content"] = val
+        if soup.title: og("og:title", soup.title.get_text().replace(" | APPro ERP da BraVo", " | APPro ERP"))
+        if m: og("og:description", m["content"])
+        og("og:url", f"{SITE_URL}/pt/{fn}")
+        og("og:locale", "pt_BR"); og("og:locale:alternate", "es_LA")
+        og("og:image", f"{SITE_URL}/img/og-pt.jpg")
+        og("og:image:alt", "APPro ERP: gestão inteligente para centros de serviço automotivo")
         nav = soup.find("nav", class_="idioma")
         if nav: nav["aria-label"] = "Idioma"
     if fn == "soluciones.html":
