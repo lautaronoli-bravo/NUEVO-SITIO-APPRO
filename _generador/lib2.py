@@ -110,11 +110,11 @@ def page(fn, title, body, desc="APPro de BraVo · CRM automotriz para centros de
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-{TEMA_INIT}<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/motion.css">
+{TEMA_INIT}<link rel="stylesheet" href="css/site.css?v={_v("site.css")}">
+<link rel="stylesheet" href="css/motion.css?v={_v("motion.css")}">
 <script>document.documentElement.classList.add("m");setTimeout(function(){{if(!window.__motion)document.documentElement.classList.add("m-ready")}},2500)</script>
-<script src="js/motion.js" defer></script>
-<script src="js/ui.js" defer></script>
+<script src="js/motion.js?v={_v("motion.js")}" defer></script>
+<script src="js/ui.js?v={_v("ui.js")}" defer></script>
 </head>
 <body>
 {header(fn)}
@@ -257,6 +257,12 @@ def field(label, kind="text", req=True, ph="", options=None):
     else:
         c = f'<input type="{kind}" placeholder="{ph}"{r}>'
     return f'<label>{label}{s}{c}</label>'
+
+
+def _v(nombre):
+    """Versión corta según el contenido: el navegador baja el CSS/JS nuevo en cada publicación con cambios."""
+    import hashlib
+    return hashlib.sha1(open(os.path.join(RAIZ, "_generador", nombre), "rb").read()).hexdigest()[:8]
 
 
 def contacto(title, sub, cal="Agendá una reunión"):
