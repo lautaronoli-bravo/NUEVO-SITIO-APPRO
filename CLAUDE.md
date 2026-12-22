@@ -56,6 +56,13 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 - **Conversions API de Meta**: función de Vercel `api/meta-evento.js` (Node.js 20, sin dependencias; Vercel no ejecuta .NET). Eventos `PageView`, `Contact` (clic en WhatsApp) y `Lead` (demo o Calendly), solo con consentimiento de Marketing. El navegador manda el mismo `event_id` al Pixel y a la función, y Meta deduplica. A Meta van: evento, event_id, URL, hora, IP, navegador y cookies `_fbp`/`_fbc`; nunca nombre, email ni teléfono. Solo acepta esos tres eventos y orígenes autopartespro.com o *.vercel.app. Variables en Vercel: `META_CAPI_TOKEN` (obligatoria, secreta), `META_TEST_EVENT_CODE`, `META_PIXEL_ID`, `META_GRAPH_VERSION` (por defecto v24.0). Sin token responde 503 y el Pixel sigue funcionando solo. En GitHub Pages no existe.
 - "Trabajamos con": logos en `img/socios/` (AWS, Microsoft, Odoo, Meta, Claude), armados desde los paquetes `simple-icons`, `devicon` y `@lobehub/icons-static-svg`.
 
+## Versión por país
+- `_generador/pais.js` (se copia a `js/pais.js`): grupos `ar`, `mx`, `br` y `latam` (cualquier otro país). Detección: función de Vercel `api/pais.js` (devuelve solo el código del encabezado `x-vercel-ip-country`, sin registrar nada); en GitHub Pages o si falla, zona horaria e idioma del navegador. Se guarda solo el código en `localStorage` (`appro-pais`).
+- Precios abre en la pestaña del país; "Otros países" (`latam`) no muestra montos: "Consultá el precio para tu país" + WhatsApp.
+- Brasil: la primera visita abre `pt/`; si el visitante elige idioma con las banderas (`appro-idioma`), se respeta.
+- Testimonios: `cita()` (pages_c.py) toma el país del final de la empresa ("… · México"); los del país del visitante pasan al principio. Un testimonio nuevo tiene que terminar con " · País".
+- Selector "País" en el pie para cambiarlo a mano. Videos por idioma: `VIDEO_PT` en `i18n/apply.py`.
+
 ## Pendiente
 1. Formularios con destino propio (CRM o API de la compañía) si se quiere volver a captar datos en la web. Hoy se contacta por Calendly o WhatsApp.
 2. Revisión de la traducción PT por un nativo (sobre todo precios y legales). En `pt/precios` los precios dicen "441 R$ + IVA": en Brasil se escribe "R$ 441" y no se usa "IVA".

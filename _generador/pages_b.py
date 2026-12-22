@@ -23,6 +23,7 @@ def plans(d, s, v, per, di, si, vi, promo="", dig=DIG, sma=SMA, vis=VIS, i_s="To
 
 REG = [
  ("ar", "Argentina", ERP_PLANES, []),  # Argentina: planes APPro ERP de la presentación comercial (dic. 2026)
+ ("latam", "Otros países", '<div class="otros-paises"><h3 class="cond">Consultá el precio para tu país</h3><p>APPro ERP opera en 9 países de América Latina y España. Los planes y precios se ajustan a cada mercado por las integraciones locales (facturación, medios de pago y WhatsApp). Escribinos y te pasamos la propuesta para tu país.</p><div class="botones" style="justify-content:center">' + btn("Consultá por WhatsApp", WA) + btn("Solicitá una demo", DEMO, "linea") + '</div></div>', []),
  ("mx", "México", plans("1485 MXN + IVA", "4019 MXN + IVA", "6329 MXN + IVA", "", ["Implementación: 1039 MXN + IVA"], ["Implementación: 5628 MXN + IVA"], ["Implementación: 8862 MXN + IVA"], OFF), []),
  ("br", "Brasil", plans("441 R$ + IVA", "1150 R$ + IVA", "1790 R$ + IVA", "", ["Imp. padrão: R$ 159 + IVA", "Imp. plus: R$ 318 + IVA"], ["Imp. padrão: R$ 799 + IVA", "Imp. plus: R$ 1598 + IVA"], ["Imp. plus: R$ 2500 + IVA"], OFF,
   dig=["Módulo APPro ERP: orçamentos, OS, checklist e relatório web", "Usuários ilimitados", "Até 10.000 veículos", "Alertas automáticos e-mail", "Lembretes por WhatsApp (Meta) *", "Portal de fornecedores", "Capacitação de vendas", "Suporte via ticket"],
@@ -32,6 +33,7 @@ REG = [
   ["API disponível para integração avançada com ERP externo. Pagamento único de USD 2000, inclui 35 hrs.", "A ativação dos lembretes por WhatsApp, do faturamento e/ou do controle de estoque requer a Implementação Plus."]),
 ]
 
+REG = [r for r in REG if r[0] != "latam"] + [r for r in REG if r[0] == "latam"]  # "Otros países" va al final
 
 def plan_html(name, price, per, intro, items, promo, impl, pop):
     return (f'<div class="plan{" pop" if pop else ""}">' + ('<span class="badge">Popular</span>' if pop else "") + f'<h3 class="cond">{name}</h3><div><div class="precio">{price}</div>'

@@ -113,7 +113,7 @@ def footer():
 {col("Clientes", [(SISTEMA, "Ingresar a APPro ERP"), ("videos-tutoriales.html", "Videos tutoriales"), ("actualizacion-appro-ia.html", "Actualización APPro IA"), (DEMO, "Solicitud de demo"), (WA, "WhatsApp")])}
 {col("Legales", [("aviso-legal.html", "Aviso legal"), ("descargo-de-responsabilidad.html", "Descargo de responsabilidad"), ("privacidad-ue.html", "Privacidad (UE)"), ("privacidad-uk.html", "Privacidad (UK)"), ("privacidad-br.html", "Privacidad (BR)"), ("cookies-ue.html", "Cookies (UE)"), ("cookies-uk.html", "Cookies (UK)"), ("cookies-br.html", "Cookies (BR)"), ("#cookies", "Configurar cookies")])}
 </div>
-<div class="pie-base"><span>Software de centros de servicio automotriz · © 2026 APPro Soluciones Digitales.</span><span><a href="https://www.facebook.com/autopartesproCRM" style="display:inline">Facebook</a> · <a href="https://www.instagram.com/autopartespro/" style="display:inline">Instagram</a></span></div>
+<div class="pie-base"><span>Software de centros de servicio automotriz · © 2026 APPro Soluciones Digitales.</span><label class="pie-pais">País <select data-pais-sel aria-label="Tu país"><option value="ar">Argentina</option><option value="mx">México</option><option value="br">Brasil</option><option value="latam">Otro país</option></select></label><span><a href="https://www.facebook.com/autopartesproCRM" style="display:inline">Facebook</a> · <a href="https://www.instagram.com/autopartespro/" style="display:inline">Instagram</a></span></div>
 </div></footer>
 <a class="wa" href="{WA}" aria-label="Escribinos por WhatsApp">{WA_ICO}</a>'''
 
@@ -164,6 +164,7 @@ def page(fn, title, body, desc="APPro ERP de BraVo · CRM automotriz para centro
 <script>document.documentElement.classList.add("m");setTimeout(function(){{if(!window.__motion)document.documentElement.classList.add("m-ready")}},2500)</script>
 <script src="js/motion.js?v={_v("motion.js")}" defer></script>
 <script src="js/ui.js?v={_v("ui.js")}" defer></script>
+<script src="js/pais.js?v={_v("pais.js")}" defer></script>
 <script src="js/tracking.js?v={_v("tracking.js")}" defer></script>
 </head>
 <body>

@@ -221,4 +221,10 @@ T = {
     1961: "Checklist no app",
     1962: "Ações da ordem no app",
     1963: "Assinatura do cliente no app",
+    1964: "Outros países",
+    1965: "Consulte o preço para o seu país",
+    1966: "O APPro ERP opera em 9 países da América Latina e na Espanha. Os planos e preços se ajustam a cada mercado pelas integrações locais (faturamento, meios de pagamento e WhatsApp). Escreva para nós e enviamos a proposta para o seu país.",
+    839: "País",
+    1967: "Outro país",
+    1968: "Seu país",
 }

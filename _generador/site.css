@@ -694,3 +694,13 @@ html[data-theme="dark"] .cl-chip{background:#122536;color:#E8EEF4}
 .marcas-corp img{height:40px;max-width:150px;filter:none;opacity:1}
 html[data-theme="dark"] .marcas-deck img,html[data-theme="dark"] .marcas-corp img{filter:invert(.92);opacity:.9}
 @media (max-width:760px){.marcas-deck.carrusel img{height:36px;max-width:100%}.marcas-corp{gap:16px 26px}.marcas-corp img{height:30px}}
+
+/* Versión por país */
+.otros-paises{max-width:720px;margin:10px auto 0;padding:40px 32px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px var(--linea);text-align:center}
+.otros-paises h3{font-size:2rem;margin:0 0 12px;color:var(--azul)}
+.otros-paises p{margin:0 0 22px}
+html[data-theme="dark"] .otros-paises{background:#122536;box-shadow:inset 0 0 0 1px #24405A}
+html[data-theme="dark"] .otros-paises h3{color:#E8EEF4}
+.pie-pais{display:inline-flex;align-items:center;gap:8px;font-size:.88rem}
+.pie-pais select{font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;cursor:pointer}
+.pie-pais select option{color:#0C2236}
