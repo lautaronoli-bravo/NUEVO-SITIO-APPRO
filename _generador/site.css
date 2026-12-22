@@ -44,9 +44,8 @@ h3{font-family:var(--body);font-weight:800;font-size:1.14rem;line-height:1.3;col
 .cab .logo{display:inline-flex;align-items:center}
 .cab .logo img{height:44px;width:auto;transition:height .25s}
 .cab.compacta .logo img{height:38px}
-.cab .logo .logo-oscuro{display:none}
-html[data-theme="dark"] .cab .logo .logo-claro{display:none}
-html[data-theme="dark"] .cab .logo .logo-oscuro{display:block}
+html[data-theme="dark"] .cab .logo .logo-claro{display:none!important}
+html[data-theme="dark"] .cab .logo .logo-oscuro{display:block!important}
 .menu{display:flex;align-items:center;gap:22px}
 .menu>a,.menu summary{font-weight:700;font-size:.92rem;color:var(--azul);text-decoration:none;cursor:pointer;list-style:none}
 .menu>a[aria-current],.menu summary.activo{color:var(--rojo)}

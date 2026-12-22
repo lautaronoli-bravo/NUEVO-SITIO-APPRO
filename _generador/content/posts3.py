@@ -30,6 +30,6 @@ Detalles clave de la nueva funcionalidad:
 - Entrega a tiempo: verificá si tus clientes consideraron que la entrega del vehículo se realizó en los tiempos acordados.
 Estos nuevos filtros se combinan con los ya existentes.
 Accedé a esta nueva funcionalidad con un plus en tu licencia: te permite visualizar en mayor detalle quiénes te calificaron, ayudándote a tomar decisiones más informadas.
-No pierdas la oportunidad de transformar tu centro de servicio y llevarlo al siguiente nivel. Agendá una demo gratuita y descubrí cómo nuestro CRM APPro y el módulo de marketing pueden ayudarte a crecer.
+No pierdas la oportunidad de transformar tu centro de servicio y llevarlo al siguiente nivel. Agendá una demo gratuita y descubrí cómo nuestro CRM APPro ERP y el módulo de marketing pueden ayudarte a crecer.
 > Agendá una demo gratuita"""),
 ]

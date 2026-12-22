@@ -3,7 +3,7 @@ import os, re, struct, urllib.parse
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Imágenes y videos copiados del WordPress anterior (antes en autopartespro.com/wp-content/uploads/)
 WP = "img/wp/uploads/"
-LOGO = WP + "2026/11/image-2.webp"  # isotipo APPro: ícono de la pestaña y mockups
+LOGO = WP + "2026/11/image-2.webp"  # isotipo APPro ERP: ícono de la pestaña y mockups
 LOGO_ERP = "img/logo-appro-erp.svg"  # logo APPro ERP para fondo claro
 LOGO_ERP_B = "img/logo-appro-erp-blanco.svg"  # para fondo oscuro
 WA = "https://wa.link/67c1vc"
@@ -15,8 +15,8 @@ FLAG_ES = '<svg viewBox="0 0 30 20" width="26" height="18" aria-hidden="true"><r
 FLAG_BR = '<svg viewBox="0 0 30 20" width="26" height="18" aria-hidden="true"><rect width="30" height="20" rx="3" fill="#009B3A"/><path d="M15 2.6 27 10 15 17.4 3 10z" fill="#FEDF00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6 9.2c2.9-.5 6.1.1 8.8 1.6" stroke="#fff" stroke-width=".9" fill="none"/></svg>'
 RUEDA = '<svg class="rueda" viewBox="0 0 600 600" aria-hidden="true" fill="none" stroke="{c}"><circle cx="300" cy="300" r="270" stroke-width="54" stroke-dasharray="20 9"></circle><circle cx="300" cy="300" r="222" stroke-width="26" stroke-dasharray="46 7"></circle><circle cx="300" cy="300" r="196" stroke-width="10" stroke-dasharray="12 12"></circle><circle cx="300" cy="300" r="150" stroke-width="3"></circle><circle cx="300" cy="300" r="104" stroke-width="22" stroke-dasharray="54 28"></circle></svg>'
 
-SOL = [("appro.html", "APPro", "CRM para centros de servicio"), ("bmp.html", "BMP", "Marketing automatizado"),
-       ("appro-erp.html", "APPro ERP", "ERP para centros de servicio"), ("https://bravodigitalsolutions.net/bravo-boxes.html", "BraVo Boxes", "Datos convertidos en decisiones")]
+SOL = [("appro-erp.html", "APPro ERP", "Sistema integral para el posventa"), ("bmp.html", "BMP", "Marketing automatizado"),
+       ("https://bravodigitalsolutions.net/bravo-boxes.html", "BraVo Boxes", "Datos convertidos en decisiones")]
 NAV = [("precios.html", "Precios"), ("casos-de-exito.html", "Casos de éxito"), ("quienes-somos.html", "Quiénes somos"), ("partner.html", "Partner"), ("blog.html", "Blog")]
 
 
@@ -38,7 +38,7 @@ def header(active):
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV)
     return f'''<a class="salto" href="#contenido">Ir al contenido</a>
 <header class="cab"><div class="wrap">
-<a class="logo" href="index.html" aria-label="APPro ERP, inicio"><img class="logo-claro" src="{LOGO_ERP}" alt="APPro ERP" width="108" height="44"><img class="logo-oscuro" src="{LOGO_ERP_B}" alt="APPro ERP" width="108" height="44"></a>
+<a class="logo" href="index.html" aria-label="APPro ERP, inicio"><img class="logo-claro" src="{LOGO_ERP}" alt="APPro ERP" width="108" height="44"><img class="logo-oscuro" src="{LOGO_ERP_B}" alt="" width="108" height="44" style="display:none"></a>
 {'' if active in SIN_BARRA else f'<a class="btn btn-rojo cab-demo" href="{DEMO}">Demo</a>'}
 <input type="checkbox" id="nav" class="nav-toggle" aria-label="Abrir menú">
 <label for="nav" class="burger" aria-hidden="true"><svg class="ico-abrir" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico-cerrar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></label>
@@ -73,10 +73,10 @@ def footer():
 from seo import NOINDEX as _NOINDEX
 SCHEMA_JSON = (
     '{"@context":"https://schema.org","@graph":['
-    '{"@type":"Organization","@id":"https://autopartespro.com/#org","name":"APPro",'
-    '"alternateName":"APPro de BraVo","url":"https://autopartespro.com/",'
+    '{"@type":"Organization","@id":"https://autopartespro.com/#org","name":"APPro ERP",'
+    '"alternateName":"APPro ERP de BraVo","url":"https://autopartespro.com/",'
     '"parentOrganization":{"@type":"Organization","name":"BraVo Digital Solutions"}},'
-    '{"@type":"WebSite","@id":"https://autopartespro.com/#website","name":"APPro",'
+    '{"@type":"WebSite","@id":"https://autopartespro.com/#website","name":"APPro ERP",'
     '"url":"https://autopartespro.com/","inLanguage":"es","publisher":{"@id":"https://autopartespro.com/#org"}}]}'
 )
 
@@ -88,7 +88,7 @@ function pinta(){b.setAttribute("aria-pressed",document.documentElement.getAttri
 pinta();b.addEventListener("click",function(){var oscuro=document.documentElement.getAttribute("data-theme")!=="dark";
 if(oscuro)document.documentElement.setAttribute("data-theme","dark");else document.documentElement.removeAttribute("data-theme");
 try{localStorage.setItem("appro-tema",oscuro?"dark":"light")}catch(e){}pinta()})})();</script>"""
-def page(fn, title, body, desc="APPro de BraVo · CRM automotriz para centros de servicio.", lang="es", script=""):
+def page(fn, title, body, desc="APPro ERP de BraVo · CRM automotriz para centros de servicio.", lang="es", script=""):
     ROBOTS_TAG = '<meta name="robots" content="noindex,follow">' if fn in _NOINDEX else ""
     DEMO_FLOT = '' if fn in SIN_BARRA else (f'<a class="demo-flotante" href="{DEMO}">Solicitá una demo</a>'
                  f'<div class="barra-accion" role="region" aria-label="Acciones rápidas"><a class="btn btn-rojo" href="{DEMO}">Solicitá una demo</a>'
@@ -98,11 +98,11 @@ def page(fn, title, body, desc="APPro de BraVo · CRM automotriz para centros de
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} | APPro de BraVo</title>
+<title>{esc(title)} | APPro ERP de BraVo</title>
 <meta name="description" content="{_h.escape(desc)}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="APPro">
-<meta property="og:title" content="{esc(title)} | APPro">
+<meta property="og:site_name" content="APPro ERP">
+<meta property="og:title" content="{esc(title)} | APPro ERP">
 <meta property="og:description" content="{_h.escape(desc)}">
 <meta name="twitter:card" content="summary">
 {ROBOTS_TAG}<script type="application/ld+json">{SCHEMA_JSON}</script>
@@ -273,7 +273,7 @@ def contacto(title, sub, cal="Agendá una reunión"):
             + '<p class="nota">También podés escribirnos a <a href="mailto:autopartespro@bravosm.com">autopartespro@bravosm.com</a>.</p></div>')
 
 
-def form(title, sub, fields, boton, nota="Usamos tus datos para contactarte sobre APPro. Podés darte de baja cuando quieras. <a href=\"privacidad-ue.html\">Política de privacidad</a>."):
+def form(title, sub, fields, boton, nota="Usamos tus datos para contactarte sobre APPro ERP. Podés darte de baja cuando quieras. <a href=\"privacidad-ue.html\">Política de privacidad</a>."):
     return f'<form class="form" onsubmit="return false"><h3 class="cond" style="font-style:italic;font-weight:800;font-size:2rem">{title}</h3>' + (f'<p class="peque">{sub}</p>' if sub else "") + "".join(fields) + f'<button class="btn btn-rojo" type="submit">{boton}</button><p class="nota">{nota}</p></form>'
 
 

@@ -35,6 +35,16 @@
   ],
   "redirects": [
     {
+      "source": "/appro.html",
+      "destination": "/appro-erp.html",
+      "permanent": true
+    },
+    {
+      "source": "/pt/appro.html",
+      "destination": "/pt/appro-erp.html",
+      "permanent": true
+    },
+    {
       "source": "/en-construccion{/}?",
       "destination": "/",
       "permanent": true
@@ -111,7 +121,7 @@
     },
     {
       "source": "/appro{/}?",
-      "destination": "/appro.html",
+      "destination": "/appro-erp.html",
       "permanent": true
     },
     {

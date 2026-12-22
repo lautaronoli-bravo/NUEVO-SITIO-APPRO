@@ -45,7 +45,7 @@ Si liderás una red de talleres o una operación independiente y querés dar el 
 > ¿Querés saber cómo puede ayudarte APPro ERP?"""),
  dict(slug="marketing-con-ia", title="El Módulo de Marketing incorpora inteligencia artificial", date="Mayo 2025",
       img="2025/05/nota-01-1.png", yt="", extra_img="2025/05/mockup.png", body="""¡Tenemos una novedad que hará más fácil y efectiva la comunicación con tus clientes!
-Tu base de datos de APPro ahora podrás potenciarla con el Módulo de Marketing, que incorpora inteligencia artificial para ayudarte a conectar con tus clientes de forma rápida, personalizada y masiva por WhatsApp y mail.
+Tu base de datos de APPro ERP ahora podrás potenciarla con el Módulo de Marketing, que incorpora inteligencia artificial para ayudarte a conectar con tus clientes de forma rápida, personalizada y masiva por WhatsApp y mail.
 # ¿Qué beneficios obtendrás?
 - Segmenta automáticamente tu base de clientes.
 - Genera mensajes personalizados en segundos con IA.
@@ -58,26 +58,26 @@ Es muy sencillo:
 ¡Aprovecha esta oportunidad y descubre cómo mejorar tu comunicación!
 > Solicita una reunión con un ejecutivo"""),
  dict(slug="scanpro-nuevo-scanner", title="ScanPro: El nuevo Scanner de neumáticos está aquí", date="Febrero 2025",
-      img="2025/02/mobile-tire-tread-scanner.png.webp", yt="97H9Tkz6pt0", extra_img="2025/02/Captura-de-pantalla-2025-02-20-104816.png", body="""En BraVo consideramos importante transformar la industria con tecnología: escáner de neumáticos y patentes integrado a APPro para centros de servicios.
-La tecnología sigue revolucionando la industria automotriz, y el nuevo escáner de neumáticos y patentes integrado al sistema de gestión APPro es prueba de ello. Esta solución innovadora no solo mejora la inspección y el diagnóstico de neumáticos, sino que también eleva la experiencia del cliente en los centros de servicio.
+      img="2025/02/mobile-tire-tread-scanner.png.webp", yt="97H9Tkz6pt0", extra_img="2025/02/Captura-de-pantalla-2025-02-20-104816.png", body="""En BraVo consideramos importante transformar la industria con tecnología: escáner de neumáticos y patentes integrado a APPro ERP para centros de servicios.
+La tecnología sigue revolucionando la industria automotriz, y el nuevo escáner de neumáticos y patentes integrado al sistema de gestión APPro ERP es prueba de ello. Esta solución innovadora no solo mejora la inspección y el diagnóstico de neumáticos, sino que también eleva la experiencia del cliente en los centros de servicio.
 # Diagnósticos rápidos y precisos para incrementar ventas
 Con un dispositivo móvil, como un celular o tablet, los centros de servicio pueden capturar en segundos datos clave como la patente del vehículo, medidas de neumáticos y profundidad de la banda de rodamiento. Este sistema reduce errores humanos, optimiza tiempos y genera informes automáticos que pueden enviarse al cliente y al sistema de gestión.
 # ¿Qué hace único a este escáner?
 - Fidelización del cliente: envía recordatorios personalizados para mantenimiento o reemplazo de llantas.
 - Inspecciones en segundos: diagnósticos rápidos que se registran automáticamente en la base de datos.
-- Eliminación de errores humanos: información digitalizada directamente en el sistema APPro.
+- Eliminación de errores humanos: información digitalizada directamente en el sistema APPro ERP.
 - Reducción de costos: inspecciones más rápidas y eficientes, disminuyendo tiempos y recursos.
-En la industria, la tecnología sigue siendo un aliado clave para optimizar procesos y mejorar la experiencia del cliente. Con el nuevo escáner de neumáticos y patentes integrado a APPro, los centros de servicio ahora cuentan con una herramienta que transforma la forma en que inspeccionan y gestionan los datos de sus clientes.
+En la industria, la tecnología sigue siendo un aliado clave para optimizar procesos y mejorar la experiencia del cliente. Con el nuevo escáner de neumáticos y patentes integrado a APPro ERP, los centros de servicio ahora cuentan con una herramienta que transforma la forma en que inspeccionan y gestionan los datos de sus clientes.
 # Genera un diagnóstico rápido y preciso que te ayuda a aumentar las ventas
 Una nueva tecnología marcará un antes y un después en los centros de servicios: no solo podrás enviar al cliente de forma digital un informe del estado de sus llantas, sino también enviarle recordatorios automáticos por WhatsApp sugiriendo realizar el reemplazo o una revisión.
-Además, se puede integrar con el módulo de marketing de APPro, con el que podrás activar recordatorios automáticos cuando sea el tiempo del cambio de neumáticos, asegurando que tus clientes regresen a tu centro de servicios en el momento oportuno.
+Además, se puede integrar con el módulo de marketing de APPro ERP, con el que podrás activar recordatorios automáticos cuando sea el tiempo del cambio de neumáticos, asegurando que tus clientes regresen a tu centro de servicios en el momento oportuno.
 # Implementación sencilla
 - Requiere de un dispositivo móvil Android o iOS con cámara: configuración rápida y sin complicaciones.
 - Conexión estable a internet.
 - Activar el sistema de gestión de talleres.
 - Hacer la capacitación al personal.
 # Llevá tu centro de servicios al siguiente nivel
-El escáner, integrado con APPro, no solo mejora los procesos internos, sino que también ofrece herramientas para analizar la calidad de tus clientes, impulsar ventas recurrentes y programar acciones estratégicas.
+El escáner, integrado con APPro ERP, no solo mejora los procesos internos, sino que también ofrece herramientas para analizar la calidad de tus clientes, impulsar ventas recurrentes y programar acciones estratégicas.
 ¡Solicitá una demostración hoy mismo! Contactá a nuestro equipo comercial de todo LATAM y preparate para transformar tu negocio.
 > Solicitar demo"""),
 ]

@@ -1,6 +1,6 @@
-# APPro
+# APPro ERP
 
-> APPro es un software de gestión para centros de servicio automotriz: talleres mecánicos, lubricentros, gomerías, concesionarias y redes de servicio. Lo desarrolla BraVo Digital Solutions.
+> APPro ERP es un software de gestión para centros de servicio automotriz: talleres mecánicos, lubricentros, gomerías, concesionarias y redes de servicio. Lo desarrolla BraVo Digital Solutions.
 
 ## Qué resuelve
 - Recepción, orden de servicio y checklist digital de inspección.
@@ -14,7 +14,7 @@
 
 ## Páginas principales
 - Inicio: https://autopartespro.com/
-- APPro: https://autopartespro.com/appro.html
+- APPro ERP: https://autopartespro.com/appro-erp.html
 - APPro ERP: https://autopartespro.com/appro-erp.html
 - ScanPro: https://autopartespro.com/scanpro.html
 - SophIA: https://autopartespro.com/sophia.html
