@@ -66,7 +66,7 @@ for f in sorted(glob.glob(SITE + "*.html")):
             if p.get("data-panel") == "br": p.attrs.pop("hidden", None)
             else: p["hidden"] = ""
     # videos con versión en portugués (YouTube)
-    VIDEO_PT = {"JvsWRG2dGlY": ("fuZ2jPC0eP0", "APPro ERP em ação")}
+    VIDEO_PT = {"ItEV2EPsJEM": ("fuZ2jPC0eP0", "APPro ERP em ação")}
     for b in soup.find_all(attrs={"data-yt": True}):
         if b["data-yt"] in VIDEO_PT:
             b["data-yt"], b["data-titulo"] = VIDEO_PT[b["data-yt"]]

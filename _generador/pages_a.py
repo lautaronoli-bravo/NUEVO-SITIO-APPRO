@@ -128,7 +128,7 @@ home = [
   hero("BraVo Digital Solutions", '<span class="pre">Gestión inteligente para centros de servicio automotriz</span>APPro <em>ERP</em>',
       "El sistema que cubre todo el flujo administrativo, financiero y comercial del posventa automotriz. Único en Latinoamérica.",
       btn("Solicitá una demo", DEMO) + btn("Consultá por WhatsApp", WA, "linea"),
-      yt_portada("JvsWRG2dGlY", "APPro ERP en acción", "2025/07/conPlay-scaled.png", "APPro ERP en computadora: reproducir video")),
+      yt_portada("ItEV2EPsJEM", "APPro ERP en acción", "2025/07/conPlay-scaled.png", "APPro ERP en computadora: reproducir video")),
   '<div class="franja"><div class="wrap"><p class="rotulo">Trabajamos con</p>' + PROV + '</div></div>',
   sec(grilla([stat("+12", "Años de experiencia vertical"), stat("+800", "Centros de servicio operando"), stat("9", "Países de América Latina y España"),
              stat("+30%", "Incremento de ticket promedio"), stat("+2M", "Órdenes de servicio generadas"), stat("+1,3M", "Clientes creados")], "g3"), "chica"),
@@ -280,7 +280,7 @@ ERP_PLANES = (
 P["appro-erp.html"] = ("APPro ERP", [
  hero("APPro ERP", '<span class="pre">Administrá, operá, vendé y fidelizá</span>desde <em>una sola plataforma</em>',
       "APPro ERP es la solución integral de BraVo Digital Solutions para el posventa automotriz: cuentas corrientes, stock, compras, tesorería e informes, conectados con la recepción del taller y con tus clientes. Más de 12 años de experiencia en el rubro.",
-      btn("Solicitá una demo", DEMO) + btn("Ver precios", "precios.html", "linea"), yt_portada("JvsWRG2dGlY", "APPro ERP en acción", "2025/07/conPlay-scaled.png", "APPro ERP en computadora: reproducir video")),
+      btn("Solicitá una demo", DEMO) + btn("Ver precios", "precios.html", "linea"), yt_portada("ItEV2EPsJEM", "APPro ERP en acción", "2025/07/conPlay-scaled.png", "APPro ERP en computadora: reproducir video")),
  ERP_FRENTES,
  sec(dos(titulo("Órdenes", 'Todas tus órdenes, <em>de un vistazo</em>', "Cada pedido en una tarjeta: vehículo, cliente, servicios, total y estado, de la orden de servicio a la facturación. Filtrá por estado, vendedor, técnico o fecha, y exportá a Excel.")
          + botones(btn("Solicitá una demo", DEMO)),
