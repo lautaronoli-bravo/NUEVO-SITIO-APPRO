@@ -81,4 +81,4 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 ## Pendiente
 1. Formularios con destino propio (CRM o API de la compañía) si se quiere volver a captar datos en la web. Hoy se contacta por Calendly o WhatsApp.
 2. Revisión de la traducción PT por un nativo (sobre todo precios y legales). En `pt/precios` los precios dicen "441 R$ + IVA": en Brasil se escribe "R$ 441" y no se usa "IVA".
-3. Las landings `webinar-neumaticos` y `webinar-pneus` del WordPress (diciembre 2026) no tienen página en el sitio nuevo: hoy redirigen a scanner de neumáticos.
+3. Las landings `webinar-neumaticos` y `webinar-pneus` del WordPress (diciembre 2026) no tienen página en el sitio nuevo: hoy redirigen a APPro ERP (`/appro-erp.html` y `/pt/appro-erp.html`).

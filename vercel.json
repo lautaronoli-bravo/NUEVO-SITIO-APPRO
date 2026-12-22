@@ -321,12 +321,12 @@
     },
     {
       "source": "/webinar-neumaticos{/}?",
-      "destination": "/scanner-de-neumaticos.html",
+      "destination": "/appro-erp.html",
       "permanent": true
     },
     {
       "source": "/webinar-pneus{/}?",
-      "destination": "/pt/scanner-de-neumaticos.html",
+      "destination": "/pt/appro-erp.html",
       "permanent": true
     },
     {
