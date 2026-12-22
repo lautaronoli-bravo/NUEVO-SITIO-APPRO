@@ -249,7 +249,7 @@ def linea(title, text=""):
 
 
 def checks(items):
-    return '<ul class="lista-check">' + "".join(f"<li>{x}</li>" for x in items) + '</ul>'
+    return '<ul class="lista-check">' + "".join(f"<li><span>{x}</span></li>" if "<a " in x else f"<li>{x}</li>" for x in items) + '</ul>'
 
 
 def stat(n, label):

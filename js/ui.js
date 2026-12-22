@@ -45,6 +45,26 @@
     });
   });
 
+  /* ---------- pestañas por resultado (inicio) ---------- */
+  document.querySelectorAll('.resultados').forEach(function (r) {
+    var tabs = [].slice.call(r.querySelectorAll('[role=tab]'));
+    function activar(t, foco) {
+      tabs.forEach(function (x) {
+        var on = x === t; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
+        var p = document.getElementById(x.getAttribute('aria-controls')); if (p) p.hidden = !on;
+      });
+      if (foco) t.focus();
+      if (t.scrollIntoView && t.parentNode.scrollWidth > t.parentNode.clientWidth) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { activar(t); });
+      t.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (n) { e.preventDefault(); activar(tabs[(i + n + tabs.length) % tabs.length], true); }
+      });
+    });
+  });
+
   /* ---------- "Leer más" en la bajada del hero ---------- */
   document.querySelectorAll('.leer-mas').forEach(function (b) {
     var p = document.getElementById(b.getAttribute('aria-controls'));

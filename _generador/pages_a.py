@@ -64,6 +64,58 @@ ERP_CLIENTES = sec(titulo("Clientes", 'Las redes líderes del sector <em>operan 
      + '<p class="rotulo" style="margin:40px 0 14px;text-align:center">Clientes corporativos</p>'
      + '<ul class="proveedores">' + "".join(f"<li>{x}</li>" for x in ["Michelin", "Bridgestone", "Bosch Service", "Nexen", "Cooper Tires"]) + '</ul>')
 
+# ---------- Inicio: pestañas por resultado (estilo AutoLeap). Cifras y capturas de la presentación APPro ERP ----------
+def _tab_panel(k, rot, h3, texto, items, enlace, imagen, alt, datos=(), cel=False):
+    d = "".join(f'<div class="res-dato"><b>{n}</b><span>{t}</span></div>' for n, t in datos)
+    return (f'<div class="res-panel" role="tabpanel" id="res-{k}" aria-labelledby="res-t-{k}"{"" if k == "fac" else " hidden"}>'
+            f'<div><p class="rotulo">{rot}</p><h3 class="display res-h">{h3}</h3><p class="res-texto">{texto}</p>'
+            + checks(items) + (f'<div class="res-datos">{d}</div>' if d else "")
+            + f'<a class="res-link" href="{enlace[0]}">{enlace[1]} →</a></div>'
+            f'<div class="res-media{" cel" if cel else ""}">{img(imagen, alt)}</div></div>')
+
+RES = [("fac", "Facturación"), ("cot", "Cotizaciones"), ("vuelven", "Clientes que vuelven"), ("control", "Control gerencial"), ("compras", "Compras y tesorería")]
+RESULTADOS = sec(titulo("Resultados", 'Lo que cambia en tu taller con <em>APPro ERP</em>', "Software de gestión pensado para ahorrar tiempo, vender más servicios y hacer crecer la rentabilidad de tu centro de servicio.", centro=True)
+    + '<div class="resultados"><div class="tabs res-tabs" role="tablist" aria-label="Resultados de APPro ERP">'
+    + "".join(f'<button type="button" role="tab" id="res-t-{k}" aria-controls="res-{k}" aria-selected="{"true" if k == "fac" else "false"}"{"" if k == "fac" else " tabindex=\"-1\""}>{t}</button>' for k, t in RES) + '</div>'
+    + _tab_panel("fac", "Facturación", '<em>+30%</em> de facturación con el checklist',
+                 "Con poco margen en el producto, el checklist vende los servicios: fotos reales desde la fosa, analizadas por SophIA, con semáforo de prioridades.",
+                 ['<a href="checklist.html">Checklist digital</a> con fotos, videos y audios', 'Cambio urgente, preventivo o todo en orden, con el próximo servicio programado',
+                  'El <a href="scanner-de-neumaticos.html">scanner</a> mide el desgaste de neumáticos y envía el resultado por WhatsApp'],
+                 ("checklist.html", "Conocé el checklist digital"), "img/app-checklist.jpg", "Checklist de APPro ERP en la app: alineación y balanceo con OK, preventivo o cambio", cel=True)
+    + _tab_panel("cot", "Cotizaciones", '<em>+40%</em> de cotizaciones post-check',
+                 "Presupuestos rápidos, claros y profesionales. Tu cliente recibe la opción, sus servicios y todas las formas de pago por WhatsApp.",
+                 ["Un solo presupuesto con productos, servicios y cada forma de pago", "Del presupuesto a la orden de servicio en un clic", "Medís la conversión: presupuestado, vendido y % de venta"],
+                 ("appro-erp.html", "Conocé APPro ERP"), "img/tab-cotizaciones.jpg", "Cotización de APPro ERP con productos, servicios y formas de pago")
+    + _tab_panel("vuelven", "Clientes que vuelven", 'Marketing, WhatsApp oficial y <em>clientes que vuelven</em>',
+                 "Recordatorios y campañas automáticas para que cada cliente vuelva al taller cuando le toca.",
+                 ['<a href="appro.html">WhatsApp API oficial de Meta</a>: chat integrado y envíos masivos con plantillas aprobadas', '<a href="bmp.html">Marketing BMP</a>: campañas por servicio, vehículo y fecha de compra', "Encuestas NPS y recompensas para activar el retorno"],
+                 ("appro.html", "Conocé el CRM de APPro ERP"), "img/tab-fidelizacion.jpg", "Gestión de campañas en Marketing Platform BMP",
+                 datos=[("48%", "de las visitas son recurrentes"), ("42%", "de la facturación: clientes con +1 compra")])
+    + _tab_panel("control", "Control gerencial", 'Informes y auditoría para <em>dirigir el negocio</em>',
+                 "Indicadores online de retorno, recurrencia y checklist, por sucursal y por empresa.",
+                 ["Ventas, deudores, antigüedad, retenciones y Libro IVA", "Tabla dinámica con 21 dimensiones y 9 medidas", "Auditable: nada se borra, las correcciones son anulaciones con su motivo"],
+                 ("appro-erp.html", "Conocé APPro ERP"), "img/tab-reportes.jpg", "Tablero de ventas de APPro ERP: sucursales, órdenes y ventas por día",
+                 datos=[("+77%", "en ventas post-check")])
+    + _tab_panel("compras", "Compras y tesorería", 'Facturas de proveedores <em>cargadas con IA</em>',
+                 "SophIA lee las facturas de proveedores desde una foto o PDF y propone la carga para revisar y aprobar.",
+                 ["Órdenes de compra: solicitud, aprobación y recepción", "Pagos a proveedores, retenciones y certificados", "Inventario valorizado, kardex y toma", "Tesorería: cajas, bancos y conciliación"],
+                 ("sophia.html", "Conocé SophIA"), "img/tab-compras.jpg", "Carga de comprobantes de compra en APPro ERP")
+    + '</div>', "gris")
+
+# ---------- Inicio: flujo en pasos numerados ----------
+def _paso(n, titulo_, sub, texto, imagen, alt):
+    return (f'<li class="paso2"><span class="paso2-n" aria-hidden="true">{n}</span><div class="paso2-card">'
+            f'<div><h3 class="display">{titulo_}</h3><p class="paso2-sub">{sub}</p><p>{texto}</p></div>'
+            f'<div class="paso2-media">{img(imagen, alt)}</div></div></li>')
+
+PASOS = sec(titulo("Cómo funciona", 'Del ingreso al <em>próximo turno</em>', "Así trabaja un centro de servicios con APPro ERP, de la recepción del vehículo al recordatorio del próximo servicio.", centro=True)
+    + '<ol class="pasos2">'
+    + _paso(1, "Recepción", "La patente completa el vehículo", "Buscás la patente, elegís el cliente y abrís la orden de servicio en segundos, desde la web o el celular.", "img/app-patente.jpg", "App de APPro ERP: nueva orden por patente y alta del vehículo")
+    + _paso(2, "Inspección", "Checklist con fotos y semáforo", "Cada punto queda en OK, preventivo o cambio, con fotos, videos y audios, y el próximo servicio por kilómetros o fecha.", "img/app-acciones.jpg", "Acciones de la orden en la app: checklist, escaneo de neumáticos, firma y multimedia")
+    + _paso(3, "Cotización", "Todas las formas de pago", "Sumás productos y servicios con el precio de cada forma de pago. El cliente aprueba desde su celular.", "img/app-productos.jpg", "Productos y servicios agregados a la orden en la app de APPro ERP")
+    + _paso(4, "Firma y seguimiento", "El cliente firma y vuelve", "El cliente y el técnico firman en la app. La cotización y el informe salen por WhatsApp, y APPro ERP avisa solo cuando toca volver al taller.", "img/app-firma.jpg", "Firma de conformidad en la app de APPro ERP")
+    + '</ol>' + botones(btn("Solicitá una demo", DEMO), btn("Conocé APPro ERP", "appro-erp.html", "linea")).replace('class="botones"', 'class="botones" style="justify-content:center;margin-top:40px"'))
+
 home = [
   hero("BraVo Digital Solutions", '<span class="pre">Gestión inteligente para centros de servicio automotriz</span>APPro <em>ERP</em>',
       "El sistema que cubre todo el flujo administrativo, financiero y comercial del posventa automotriz. Único en Latinoamérica.",
@@ -74,10 +126,10 @@ home = [
              stat("+30%", "Incremento de ticket promedio"), stat("+2M", "Órdenes de servicio generadas"), stat("+1,3M", "Clientes creados")], "g3"), "chica"),
  sec('<p class="recomendado">Recomendado y desarrollado especialmente para <b>gomerías, lubricentros, talleres mecánicos y redes multisucursal</b>.</p>'
      + '<div class="botones" style="justify-content:center;margin-top:24px">' + btn("Conocé APPro ERP", "appro-erp.html") + btn("Ver precios", "precios.html", "linea") + '</div>', "chica"),
+ RESULTADOS,
  ERP_QUE,
  ERP_FRENTES,
- PROCESO,
- CHECK_DIF,
+ PASOS,
  ERP_SOPHIA,
   sec(dos(titulo("App APPro ERP", 'Ahora disponible <em>en Play Store</em>', "Órdenes, checklist, escaneo de neumáticos, firma y multimedia desde el celular del técnico.") + botones(btn("Descargá ahora", PLAY)),
          img("2026/12/appro-webinar-app-celulares.webp", "App de APPro ERP en el celular"))

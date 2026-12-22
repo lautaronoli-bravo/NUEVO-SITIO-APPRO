@@ -563,3 +563,49 @@ html[data-theme="dark"] .pila .card,html[data-theme="dark"] img[src$="areas-tall
 .hero-media .video{border-radius:var(--r-m);overflow:hidden}
 @media (min-width:1181px){.menu>a.cab-wa{width:44px;height:44px;padding:0!important;justify-content:center}.menu>a.cab-wa span{display:none}.menu>a.cab-wa svg{width:22px;height:22px}
 .menu>a:not(.btn):not(.cab-wa),.menu>details.sub>summary{padding:9px 12px!important}}
+
+/* Capturas de la app (celular): nunca a todo el ancho de la columna */
+img[src*="img/app-"]:not([src*="app-patente"]){max-width:300px;width:100%;height:auto;margin-inline:auto;display:block;border-radius:22px;box-shadow:0 18px 40px -18px rgba(0,43,73,.45),0 0 0 1px var(--linea)}
+
+/* Inicio: pestañas por resultado */
+.resultados{margin-top:36px}
+.res-tabs{margin-bottom:28px}
+.res-panel{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center;background:#fff;border-radius:var(--r-m);box-shadow:var(--sombra),inset 0 0 0 1px var(--linea);padding:44px}
+.res-panel[hidden]{display:none}
+.res-h{font-size:clamp(2rem,3.4vw,3rem);margin:8px 0 14px}
+.res-h em{color:var(--rojo)}
+.res-texto{font-size:1.08rem;margin-bottom:18px}
+.res-datos{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 4px}
+.res-dato{background:var(--gris-1);border-radius:12px;padding:12px 16px;min-width:150px}
+.res-dato b{display:block;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:2rem;line-height:1;color:var(--rojo)}
+.res-dato span{font-size:.85rem;color:var(--slate)}
+.res-link{display:inline-block;margin-top:18px;font-weight:800;color:var(--rojo);text-decoration:none}
+.res-link:hover{text-decoration:underline}
+.res-media{background:var(--gris-1);border-radius:var(--r-m);padding:22px;display:grid;place-items:center}
+.res-media img{width:100%;height:auto;border-radius:10px}
+.res-media.cel img{max-width:260px}
+html[data-theme="dark"] .res-panel{background:#122536}
+html[data-theme="dark"] .res-media,html[data-theme="dark"] .res-dato{background:#0F1F2E}
+@media (max-width:900px){.res-panel{grid-template-columns:1fr;gap:28px;padding:26px 20px}.res-media{order:-1}}
+@media (max-width:760px){.res-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.res-tabs::-webkit-scrollbar{display:none}.res-tabs button{flex:none}}
+
+/* Inicio: flujo en pasos numerados */
+.pasos2{list-style:none;margin:40px 0 0;padding:0;position:relative;display:grid;gap:28px}
+.pasos2::before{content:"";position:absolute;left:31px;top:20px;bottom:20px;width:3px;background:linear-gradient(var(--rojo),var(--linea))}
+.paso2{display:grid;grid-template-columns:64px 1fr;gap:24px;align-items:start;position:relative}
+.paso2-n{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:#fff;color:var(--rojo);font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:2.2rem;box-shadow:var(--sombra),inset 0 0 0 2px var(--rojo);position:sticky;top:96px}
+.paso2-card{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;background:#fff;border-radius:var(--r-m);box-shadow:var(--sombra),inset 0 0 0 1px var(--linea);padding:36px}
+.paso2-card h3{font-size:clamp(1.8rem,3vw,2.5rem);margin-bottom:6px}
+.paso2-sub{color:var(--rojo);font-weight:800;margin-bottom:10px}
+.paso2-media{background:var(--gris-1);border-radius:var(--r-m);padding:20px;display:grid;place-items:center;max-height:420px;overflow:hidden}
+.paso2-media img{max-width:230px!important}
+.paso2-media img[src*="app-patente"]{max-width:100%!important;width:100%;height:auto;border-radius:10px}
+html[data-theme="dark"] .paso2-card,html[data-theme="dark"] .paso2-n{background:#122536}
+html[data-theme="dark"] .paso2-media{background:#0F1F2E}
+@media (max-width:760px){.pasos2::before{left:21px}.paso2{grid-template-columns:44px 1fr;gap:12px}.paso2-n{width:44px;height:44px;font-size:1.6rem;border-radius:12px;top:80px}.paso2-card{grid-template-columns:1fr;gap:20px;padding:22px 18px}.paso2-media{max-height:340px}}
+@media (min-width:1181px){.menu>a.btn-sistema{margin-left:14px}.menu>a.cab-wa{margin-left:10px}.cab .menu .btn-demo{margin-left:10px}}
+.res-panel .res-datos{display:flex!important;flex-direction:row;flex-wrap:wrap}
+.res-panel .res-dato{flex:0 1 auto}
+.res-h{padding-left:4px}
+.paso2-media{max-height:360px}
+.paso2-card{padding:30px 36px}
