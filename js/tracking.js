@@ -1,0 +1,121 @@
+/* APPro · aviso de cookies y etiquetas de seguimiento.
+   Ninguna etiqueta externa se carga hasta que el visitante acepta su categoría.
+   La elección se guarda en localStorage ("appro-consent") y se puede cambiar
+   desde "Configurar cookies" en el pie (cualquier elemento con [data-cookies]).
+
+   Estadísticas: Hotjar, Yandex Metrica y Google Tag Manager (analytics_storage).
+   Marketing:    Meta Pixel, Perfit y Google Tag Manager (ad_storage). */
+(function () {
+  var IDS = {
+    gtm: ['GTM-PF42HH75', 'GTM-P3DXNCNZ', 'GTM-KPT3RRB'],
+    metaPixel: '1760549641174044',
+    hotjar: 2519760,
+    yandex: 83423674,
+    perfit: 'https://optin.myperfit.com/res/js/bravosm/v62vJLfD.js'
+  };
+  var CLAVE = 'appro-consent', VERSION = 1;
+  var pt = /^pt/i.test(document.documentElement.lang);
+  var TX = pt ? {
+    t: 'Usamos cookies', p: 'Usamos cookies próprios e de terceiros para medir o uso do site e mostrar anúncios relevantes. Você pode aceitar todos, recusar ou escolher.',
+    acc: 'Aceitar todos', rech: 'Recusar', conf: 'Configurar', guardar: 'Salvar escolha',
+    est: 'Estatísticas', estD: 'Hotjar, Yandex Metrica e Google Analytics: como o site é usado.',
+    mkt: 'Marketing', mktD: 'Meta Pixel, Google Ads e Perfit: anúncios e campanhas.',
+    nec: 'Necessários', necD: 'Preferências de tema e de cookies. Sempre ativos.', pol: 'Política de cookies', polUrl: 'cookies-br.html'
+  } : {
+    t: 'Usamos cookies', p: 'Usamos cookies propias y de terceros para medir el uso del sitio y mostrar anuncios relevantes. Podés aceptar todas, rechazarlas o elegir.',
+    acc: 'Aceptar todas', rech: 'Rechazar', conf: 'Configurar', guardar: 'Guardar elección',
+    est: 'Estadísticas', estD: 'Hotjar, Yandex Metrica y Google Analytics: cómo se usa el sitio.',
+    mkt: 'Marketing', mktD: 'Meta Pixel, Google Ads y Perfit: anuncios y campañas.',
+    nec: 'Necesarias', necD: 'Preferencias de tema y de cookies. Siempre activas.', pol: 'Política de cookies', polUrl: 'cookies-ue.html'
+  };
+
+  function leer() { try { var c = JSON.parse(localStorage.getItem(CLAVE)); return c && c.v === VERSION ? c : null; } catch (e) { return null; } }
+  function guardar(est, mkt) { var c = { v: VERSION, est: !!est, mkt: !!mkt, fecha: new Date().toISOString().slice(0, 10) }; try { localStorage.setItem(CLAVE, JSON.stringify(c)); } catch (e) {} return c; }
+  function script(src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); }
+
+  /* Google Consent Mode: todo denegado hasta que el visitante elige */
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+
+  var cargado = {};
+  function aplicar(c) {
+    gtag('consent', 'update', {
+      analytics_storage: c.est ? 'granted' : 'denied',
+      ad_storage: c.mkt ? 'granted' : 'denied', ad_user_data: c.mkt ? 'granted' : 'denied', ad_personalization: c.mkt ? 'granted' : 'denied'
+    });
+    if ((c.est || c.mkt) && !cargado.gtm) {
+      cargado.gtm = 1;
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      IDS.gtm.forEach(function (id) { script('https://www.googletagmanager.com/gtm.js?id=' + id); });
+    }
+    if (c.est && !cargado.est) {
+      cargado.est = 1;
+      /* Hotjar */
+      (function (h, o, t, j, a, r) {
+        h.hj = h.hj || function () { (h.hj.q = h.hj.q || []).push(arguments); };
+        h._hjSettings = { hjid: IDS.hotjar, hjsv: 6 };
+        script(t + h._hjSettings.hjid + j + h._hjSettings.hjsv);
+      })(window, document, 'https://static.hotjar.com/c/hotjar-', '.js?sv=');
+      /* Yandex Metrica */
+      window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
+      window.ym.l = 1 * new Date();
+      script('https://mc.yandex.ru/metrika/tag.js');
+      window.ym(IDS.yandex, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true });
+    }
+    if (c.mkt && !cargado.mkt) {
+      cargado.mkt = 1;
+      /* Meta Pixel */
+      (function (f) {
+        if (f.fbq) return;
+        var n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+        if (!f._fbq) f._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+        script('https://connect.facebook.net/en_US/fbevents.js');
+      })(window);
+      window.fbq('init', IDS.metaPixel);
+      window.fbq('track', 'PageView');
+      /* Perfit (suscripción por email) */
+      script(IDS.perfit);
+    }
+  }
+
+  /* ---------- aviso ---------- */
+  var caja;
+  function cerrar() { if (caja) { caja.remove(); caja = null; } }
+  function mostrar(conf) {
+    cerrar();
+    var c = leer() || { est: false, mkt: false };
+    caja = document.createElement('div');
+    caja.className = 'cookies'; caja.setAttribute('role', 'dialog'); caja.setAttribute('aria-live', 'polite'); caja.setAttribute('aria-label', TX.t);
+    caja.innerHTML = '<div class="cookies-in"><p class="cookies-t">' + TX.t + '</p><p>' + TX.p + ' <a href="' + TX.polUrl + '">' + TX.pol + '</a></p>'
+      + '<div class="cookies-op"' + (conf ? '' : ' hidden') + '>'
+      + '<label><input type="checkbox" checked disabled> <span><b>' + TX.nec + '</b>' + TX.necD + '</span></label>'
+      + '<label><input type="checkbox" data-c="est"' + (c.est ? ' checked' : '') + '> <span><b>' + TX.est + '</b>' + TX.estD + '</span></label>'
+      + '<label><input type="checkbox" data-c="mkt"' + (c.mkt ? ' checked' : '') + '> <span><b>' + TX.mkt + '</b>' + TX.mktD + '</span></label></div>'
+      + '<div class="cookies-bt"><button type="button" class="btn btn-rojo" data-a="acc">' + TX.acc + '</button>'
+      + '<button type="button" class="btn btn-linea" data-a="rech">' + TX.rech + '</button>'
+      + '<button type="button" class="cookies-conf" data-a="conf">' + (conf ? TX.guardar : TX.conf) + '</button></div></div>';
+    document.body.appendChild(caja);
+    caja.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-a]'); if (!a) return;
+      var op = caja.querySelector('.cookies-op'), k = a.getAttribute('data-a');
+      if (k === 'acc') { aplicar(guardar(true, true)); cerrar(); }
+      else if (k === 'rech') { aplicar(guardar(false, false)); cerrar(); }
+      else if (op.hidden) { op.hidden = false; a.textContent = TX.guardar; }
+      else {
+        aplicar(guardar(caja.querySelector('[data-c=est]').checked, caja.querySelector('[data-c=mkt]').checked));
+        cerrar();
+      }
+    });
+  }
+
+  function iniciar() {
+    var c = leer();
+    if (c) aplicar(c); else mostrar(false);
+    document.addEventListener('click', function (e) {
+      var l = e.target.closest('[data-cookies]'); if (!l) return;
+      e.preventDefault(); mostrar(true);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();

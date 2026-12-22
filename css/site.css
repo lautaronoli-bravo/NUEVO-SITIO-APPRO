@@ -609,3 +609,21 @@ html[data-theme="dark"] .paso2-media{background:#0F1F2E}
 .res-h{padding-left:4px}
 .paso2-media{max-height:360px}
 .paso2-card{padding:30px 36px}
+
+/* Aviso de cookies */
+.cookies{position:fixed;left:20px;bottom:20px;z-index:1200;max-width:460px;width:calc(100% - 40px);background:#fff;color:var(--texto);border-radius:var(--r-m);box-shadow:0 24px 60px -18px rgba(0,43,73,.55),inset 0 0 0 1px var(--linea);font-size:.92rem}
+.cookies-in{padding:22px 22px 18px}
+.cookies-t{font-weight:800;color:var(--azul);font-size:1.05rem;margin-bottom:6px}
+.cookies a{color:var(--rojo);font-weight:700}
+.cookies-op{display:grid;gap:10px;margin:14px 0 4px}
+.cookies-op[hidden]{display:none}
+.cookies-op label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.cookies-op input{margin-top:4px;width:18px;height:18px;accent-color:var(--rojo);flex:none}
+.cookies-op b{display:block;color:var(--azul)}
+.cookies-op span{font-size:.85rem;color:var(--slate)}
+.cookies-bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.cookies-bt .btn{min-height:42px;padding:8px 16px;font-size:.88rem}
+.cookies-conf{border:0;background:none;color:var(--azul);font-weight:800;text-decoration:underline;cursor:pointer;padding:8px 4px;font-size:.88rem}
+html[data-theme="dark"] .cookies{background:#122536;color:var(--texto)}
+html[data-theme="dark"] .cookies-t,html[data-theme="dark"] .cookies-op b,html[data-theme="dark"] .cookies-conf{color:var(--ink)}
+@media (max-width:760px){.cookies{left:10px;right:10px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom))}.cookies-in{padding:18px 16px 14px}}

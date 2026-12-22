@@ -85,7 +85,7 @@ def header(active):
 
 
 def footer():
-    col = lambda t, ls: f'<div><h4>{t}</h4>' + "".join(f'<a href="{h}"' + (' target="_blank" rel="noopener"' if h == BOXES else "") + f'>{x}</a>' for h, x in ls) + '</div>'
+    col = lambda t, ls: f'<div><h4>{t}</h4>' + "".join(f'<a href="{h}"' + (' target="_blank" rel="noopener"' if h == BOXES else ' data-cookies' if h == "#cookies" else "") + f'>{x}</a>' for h, x in ls) + '</div>'
     return f'''<section class="cierre">{RUEDA.format(c="#fff")}<div class="wrap"><div><h2 class="display">Solicitá una demo</h2><p>Todo lo que necesita un centro de servicios, en un solo lugar. Con el respaldo de BraVo.</p></div>
 <div class="botones"><a class="btn btn-blanco" href="{DEMO}">Solicitá una demo</a><a class="btn btn-linea-blanca" href="{WA}">Consultá por WhatsApp</a></div></div></section>
 <footer class="pie"><div class="wrap">
@@ -94,7 +94,7 @@ def footer():
 {col("Soluciones", [(h, t) for h, t, d, k in SOL] + [("soluciones.html", "Todas las soluciones")])}
 {col("Empresa", NAV + [("testimonios.html", "Testimonios"), ("bravo-academy.html", "BraVo Academy")])}
 {col("Clientes", [(SISTEMA, "Ingresar a APPro ERP"), ("videos-tutoriales.html", "Videos tutoriales"), ("actualizacion-appro-ia.html", "Actualización APPro IA"), (DEMO, "Solicitud de demo"), (WA, "WhatsApp")])}
-{col("Legales", [("aviso-legal.html", "Aviso legal"), ("descargo-de-responsabilidad.html", "Descargo de responsabilidad"), ("privacidad-ue.html", "Privacidad (UE)"), ("privacidad-uk.html", "Privacidad (UK)"), ("privacidad-br.html", "Privacidad (BR)"), ("cookies-ue.html", "Cookies (UE)"), ("cookies-uk.html", "Cookies (UK)"), ("cookies-br.html", "Cookies (BR)")])}
+{col("Legales", [("aviso-legal.html", "Aviso legal"), ("descargo-de-responsabilidad.html", "Descargo de responsabilidad"), ("privacidad-ue.html", "Privacidad (UE)"), ("privacidad-uk.html", "Privacidad (UK)"), ("privacidad-br.html", "Privacidad (BR)"), ("cookies-ue.html", "Cookies (UE)"), ("cookies-uk.html", "Cookies (UK)"), ("cookies-br.html", "Cookies (BR)"), ("#cookies", "Configurar cookies")])}
 </div>
 <div class="pie-base"><span>Software de centros de servicio automotriz · © 2026 APPro Soluciones Digitales.</span><span><a href="https://www.facebook.com/autopartesproCRM" style="display:inline">Facebook</a> · <a href="https://www.instagram.com/autopartespro/" style="display:inline">Instagram</a></span></div>
 </div></footer>
@@ -136,6 +136,7 @@ def page(fn, title, body, desc="APPro ERP de BraVo · CRM automotriz para centro
 <meta property="og:title" content="{esc(title)} | APPro ERP">
 <meta property="og:description" content="{_h.escape(desc)}">
 <meta name="twitter:card" content="summary">
+<meta name="facebook-domain-verification" content="ccw8uf46ivhcpwacg3or64ohvekm71">
 {ROBOTS_TAG}<script type="application/ld+json">{SCHEMA_JSON}</script>
 <link rel="icon" href="{LOGO}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -146,6 +147,7 @@ def page(fn, title, body, desc="APPro ERP de BraVo · CRM automotriz para centro
 <script>document.documentElement.classList.add("m");setTimeout(function(){{if(!window.__motion)document.documentElement.classList.add("m-ready")}},2500)</script>
 <script src="js/motion.js?v={_v("motion.js")}" defer></script>
 <script src="js/ui.js?v={_v("ui.js")}" defer></script>
+<script src="js/tracking.js?v={_v("tracking.js")}" defer></script>
 </head>
 <body>
 {header(fn)}
