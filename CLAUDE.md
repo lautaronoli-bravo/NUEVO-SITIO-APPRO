@@ -56,6 +56,9 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 - **Conversions API de Meta**: función de Vercel `api/meta-evento.js` (Node.js 20, sin dependencias; Vercel no ejecuta .NET). Eventos `PageView`, `Contact` (clic en WhatsApp) y `Lead` (demo o Calendly), solo con consentimiento de Marketing. El navegador manda el mismo `event_id` al Pixel y a la función, y Meta deduplica. A Meta van: evento, event_id, URL, hora, IP, navegador y cookies `_fbp`/`_fbc`; nunca nombre, email ni teléfono. Solo acepta esos tres eventos y orígenes autopartespro.com o *.vercel.app. Variables en Vercel: `META_CAPI_TOKEN` (obligatoria, secreta), `META_TEST_EVENT_CODE`, `META_PIXEL_ID`, `META_GRAPH_VERSION` (por defecto v24.0). Sin token responde 503 y el Pixel sigue funcionando solo. En GitHub Pages no existe.
 - "Trabajamos con": logos en `img/socios/` (AWS, Microsoft, Odoo, Meta, Claude), armados desde los paquetes `simple-icons`, `devicon` y `@lobehub/icons-static-svg`.
 
+- BraVo Boxes: solo una tarjeta al final del inicio (`BOXES_CARD` en `pages_a.py`), con el contenido de su landing y enlace en pestaña nueva. Sin precios de Boxes en la web.
+- Precios (Argentina y México): primero los planes con montos y debajo los bloques Software y Soporte ERP (`ERP_SOFT_SOP`, igual para todos los países).
+
 ## Versión por país
 - `_generador/pais.js` (se copia a `js/pais.js`): grupos `ar`, `mx`, `br` y `latam` (cualquier otro país). Detección: función de Vercel `api/pais.js` (devuelve solo el código del encabezado `x-vercel-ip-country`, sin registrar nada); en GitHub Pages o si falla, zona horaria e idioma del navegador. Se guarda solo el código en `localStorage` (`appro-pais`).
 - Precios abre en la pestaña del país; "Otros países" (`latam`) no muestra montos: "Consultá el precio para tu país" + WhatsApp.
