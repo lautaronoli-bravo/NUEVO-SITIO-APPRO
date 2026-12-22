@@ -67,7 +67,9 @@ CLIENTES_MX = [('polyllantas', 'Polyllantas'), ('tanajara', 'Auto Partes Tanajar
 CLIENTES_CORP = [('michelin', 'Michelin'), ('bridgestone', 'Bridgestone'), ('auto-tyre', 'Auto Tyre'), ('bosch-service', 'Bosch Service'), ('nexen', 'Nexen'), ('cooper-tires', 'Cooper Tires')]
 ERP_CLIENTES = sec(titulo("Clientes", 'Las redes líderes del sector <em>operan con APPro ERP</em>', centro=True)
      + '<div class="marcas marcas-deck carrusel" data-sin-puntos>' + "".join(img(f"img/clientes/{a}.png", n) for a, n in CLIENTES_RED)
-     + "".join(img(f"img/clientes/{a}.png", n).replace("<img ", '<img data-pais="mx" ', 1) for a, n in CLIENTES_MX) + '</div>'
+     + "".join(img(f"img/clientes/{a}.png", n).replace("<img ", '<img data-pais="mx" ', 1) for a, n in CLIENTES_MX)
+     + img("img/clientes/rio-claro.png", "Rio Claro Pneus").replace("<img ", '<img data-pais="br" ', 1)
+     + '<span class="marcas-mas">Y más...</span></div>'
      + '<p class="rotulo" style="margin:40px 0 18px;text-align:center">Clientes corporativos</p>'
      + '<div class="marcas marcas-corp">' + "".join(img(f"img/clientes/{a}.png", n) for a, n in CLIENTES_CORP) + '</div>')
 
@@ -165,10 +167,10 @@ home = [
  ERP_CLIENTES,
  sec(dos('<div class="card sombra" style="padding:32px"><p class="rotulo">Testimonio</p><h3 class="cond" style="font-size:2rem;margin:8px 0">Marsili aumentó sus ventas con mensajes de WhatsApp</h3><p>Descubrí cómo Marsili logró potenciar sus ventas al conectar estratégicamente con sus clientes a través de WhatsApp durante fechas comerciales importantes. Una estrategia sencilla, efectiva y escalable.</p>' + botones(btn("Ver testimonio", "casos-de-exito.html")) + '</div>', yt("sUBCGhfJHWw", "Caso Marsili")), "gris"),
  sec(titulo("Para quién", 'Recomendado para <em>gomerías, lubricentros, talleres y redes</em>')
-     + grilla([card("Gomerías", "Escaneá los neumáticos de tus clientes para revisar el estado, emití informes detallados y alertas cuando tengan que hacer el cambio.", "2025/06/Diseno-sin-titulo-1.png", extra=botones(btn("Ver más", "software-para-gomerias.html", "linea"))),
-               card("Lubricentros", "Hacé inspecciones en minutos, creá órdenes de servicio y avisale a tus clientes cuándo tienen que regresar.", "2025/06/Diseno-sin-titulo-2.png", extra=botones(btn("Ver más", "software-para-lubricentros.html", "linea"))),
-               card("Talleres mecánicos", "Creá historiales de vehículo y chequeos digitales integrales, y enviá recordatorios automáticos a tus clientes.", "2025/06/Diseno-sin-titulo-3.png", extra=botones(btn("Ver más", "software-para-talleres-mecanicos.html", "linea"))),
-               card("Redes multisucursal", "De un taller a una red: casa central con la visión de toda la red, sucursales sobre la misma plataforma y depósitos con mercadería en movimiento.", "2025/06/Diseno-sin-titulo-4.png", extra=botones(btn("Ver más", "software-para-redes-de-servicio.html", "linea")))], "carrusel"), "gris"),
+     + grilla([card("Gomerías", "Escaneá los neumáticos de tus clientes para revisar el estado, emití informes detallados y alertas cuando tengan que hacer el cambio.", "2025/06/Diseno-sin-titulo-1.png"),
+               card("Lubricentros", "Hacé inspecciones en minutos, creá órdenes de servicio y avisale a tus clientes cuándo tienen que regresar.", "2025/06/Diseno-sin-titulo-2.png"),
+               card("Talleres mecánicos", "Creá historiales de vehículo y chequeos digitales integrales, y enviá recordatorios automáticos a tus clientes.", "2025/06/Diseno-sin-titulo-3.png"),
+               card("Redes multisucursal", "De un taller a una red: casa central con la visión de toda la red, sucursales sobre la misma plataforma y depósitos con mercadería en movimiento.", "2025/06/Diseno-sin-titulo-4.png")], "carrusel"), "gris"),
  ERP_ACOMP,
  BOXES_CARD,
 ]
@@ -319,6 +321,29 @@ ERP_PLANES_MX = (
     + '<p class="erp-nota">Usuarios ilimitados en todos los planes. Todos los valores son mensuales por sucursal, en pesos mexicanos (M$N) más IVA, salvo la implementación, que es un pago único en pesos mexicanos más IVA. Personalizaciones o cambios: $1,000 M$N más IVA por hora de desarrollo.</p>'
     + '<p class="erp-nota">A cargo del cliente, una vez por año: servidor Odoo SH (USD 1,000 por año) más USD 12 por usuario de Odoo; se necesitan 2 usuarios por sucursal.</p>'
     + '<h3 class="erp-tabla-t">Qué incluye cada plan: <em>alcance comparado</em></h3>' + erp_tabla((1, 2, 3), sin=("BraVo Boxes Plus",))
+    + '<p class="erp-nota">Cada plan incluye todo lo del anterior. ERP Corporativo suma automatizaciones y personalizaciones a la medida de cada empresa, con alcance definido por contrato.</p>'
+)
+
+
+# ---- Planes APPro ERP · Otros países (latam) ----
+# Software: precio de Argentina con promoción (ERP_PLANES) en USD, con tipo de cambio Banco Nación 1 USD = 1.550 ARS
+# (indicado el 22/12/2026), redondeado al dólar entero: 127.200/1550 = 82,06 -> 82; 299.000/1550 = 192,90 -> 193;
+# 399.000/1550 = 257,42 -> 257. Soporte ERP e implementación: a cotizar según el país. Sin BraVo Boxes.
+TC_LATAM = 1550
+def _usd(ars):
+    return f"USD {round(ars / TC_LATAM)}"
+ERP_PLANES_LATAM = (
+    '<div class="sellos"><span class="chip">Usuarios ilimitados</span><span class="chip">Abono mensual</span><span class="chip">Valores en dólares</span></div>'
+    + '<div class="grilla erp-grilla carrusel" data-contador>'
+    + _erp_card("ERP Digital+", "Digitalizá y facturá", _usd(127200), "", "A cotizar", "", _usd(127200) + "<span class=\"erp-mas\">+ Soporte ERP a cotizar</span>", "", "a cotizar", "Soporte por WhatsApp, capacitación funcional y mantenimiento operativo.")
+    + _erp_card("ERP Smart", "Administrá todo tu negocio", _usd(299000), "", "A cotizar", "", _usd(299000) + "<span class=\"erp-mas\">+ Soporte ERP a cotizar</span>", "", "a cotizar", "Ejecutivo asignado, consultoría e indicadores, optimización de procesos y mejora continua.")
+    + _erp_card("ERP Vision", "Crecé y optimizá", _usd(399000), "", "A cotizar", "", _usd(399000) + "<span class=\"erp-mas\">+ Soporte ERP a cotizar</span>", "", "a cotizar", "Todo Smart, más soporte prioritario y capacitación personalizada.", rec=True)
+    + _erp_card("ERP Corporativo", "Automatizá y transformá", "A cotizar", "", "A cotizar", "", "A cotizar", "", "a cotizar según el alcance", "Todo Vision, más automatizaciones a la medida de tu empresa.")
+    + '</div>'
+    + ERP_SOFT_SOP
+    + '<p class="erp-nota">Usuarios ilimitados en todos los planes. Software: valores mensuales en dólares estadounidenses, sin impuestos, sujetos a condiciones y vigencia comerciales. Soporte ERP e implementación se cotizan según tu país.</p>'
+    + botones(btn("Pedí la cotización para tu país", WA), btn("Solicitá una demo", DEMO, "linea"))
+    + '<h3 class="erp-tabla-t">Qué incluye cada plan: <em>alcance comparado</em></h3>' + erp_tabla(sin=("BraVo Boxes Plus",))
     + '<p class="erp-nota">Cada plan incluye todo lo del anterior. ERP Corporativo suma automatizaciones y personalizaciones a la medida de cada empresa, con alcance definido por contrato.</p>'
 )
 

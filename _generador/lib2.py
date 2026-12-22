@@ -55,7 +55,6 @@ RECURSOS = [("casos-de-exito.html", "Casos de éxito", "Resultados de centros qu
             ("testimonios.html", "Testimonios", "Lo que dicen nuestros clientes"),
             ("blog.html", "Blog", "Novedades y buenas prácticas"),
             ("videos-tutoriales.html", "Videos tutoriales", "Aprendé a usar cada función"),
-            ("actualizacion-appro-ia.html", "Actualización APPro IA", "Lo nuevo del sistema"),
             ("quienes-somos.html", "Quiénes somos", "BraVo Digital Solutions"),
             ("partner.html", "Partner", "Sumate como socio comercial")]
 
@@ -84,7 +83,7 @@ def header(active):
         act = ' class="activo"' if active in [x[0] for x in items] else ""
         cuerpo = "".join(_it(h, t, d, "fn") for h, t, d in items)
         return f'<details class="sub"><summary{act}>{titulo}</summary><div class="sub-panel sub-con-desc">{cuerpo}</div></details>'
-    nav = (_menu("Tipos de taller", TIPOS) + f'<a href="precios.html"{" aria-current=\"page\"" if active == "precios.html" else ""}>Precios</a>'
+    nav = (f'<a href="precios.html"{" aria-current=\"page\"" if active == "precios.html" else ""}>Precios</a>'
            + _menu("Recursos", RECURSOS))
     return f'''<a class="salto" href="#contenido">Ir al contenido</a>
 <header class="cab"><div class="wrap">
@@ -113,7 +112,7 @@ def footer():
 <div><img src="{LOGO_ERP_B}" alt="APPro ERP" width="128" height="52" style="margin-bottom:14px"><p>Software de centros de servicio automotriz. Con el respaldo de BraVo Digital Solutions.</p><a href="mailto:contact@bravosm.com" style="margin-top:10px;font-weight:700">contact@bravosm.com</a></div>
 {col("Soluciones", [(h, t) for h, t, d, k in SOL] + [("soluciones.html", "Todas las soluciones")])}
 {col("Empresa", NAV + [("testimonios.html", "Testimonios")])}
-{col("Clientes", [(SISTEMA, "Ingresar a APPro ERP"), ("videos-tutoriales.html", "Videos tutoriales"), ("actualizacion-appro-ia.html", "Actualización APPro IA"), (DEMO, "Solicitud de demo"), (WA, "WhatsApp")])}
+{col("Clientes", [(SISTEMA, "Ingresar a APPro ERP"), ("videos-tutoriales.html", "Videos tutoriales"), (DEMO, "Solicitud de demo"), (WA, "WhatsApp")])}
 {col("Legales", [("aviso-legal.html", "Aviso legal"), ("descargo-de-responsabilidad.html", "Descargo de responsabilidad"), ("privacidad-ue.html", "Privacidad (UE)"), ("privacidad-uk.html", "Privacidad (UK)"), ("privacidad-br.html", "Privacidad (BR)"), ("cookies-ue.html", "Cookies (UE)"), ("cookies-uk.html", "Cookies (UK)"), ("cookies-br.html", "Cookies (BR)"), ("#cookies", "Configurar cookies")])}
 </div>
 <div class="pie-base"><span>Software de centros de servicio automotriz · © 2026 APPro Soluciones Digitales.</span><label class="pie-pais">País <select data-pais-sel aria-label="Tu país"><option value="ar">Argentina</option><option value="mx">México</option><option value="br">Brasil</option><option value="latam">Otro país</option></select></label><span><a href="https://www.facebook.com/autopartesproCRM" style="display:inline">Facebook</a> · <a href="https://www.instagram.com/autopartespro/" style="display:inline">Instagram</a></span></div>

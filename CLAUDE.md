@@ -62,10 +62,12 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 
 ## Versión por país
 - `_generador/pais.js` (se copia a `js/pais.js`): grupos `ar`, `mx`, `br` y `latam` (cualquier otro país). Detección: función de Vercel `api/pais.js` (devuelve solo el código del encabezado `x-vercel-ip-country`, sin registrar nada); en GitHub Pages o si falla, zona horaria e idioma del navegador. Se guarda solo el código en `localStorage` (`appro-pais`).
-- Precios abre en la pestaña del país; "Otros países" (`latam`) no muestra montos: "Consultá el precio para tu país" + WhatsApp.
+- Precios abre en la pestaña del país. "Otros países" (`latam`, `ERP_PLANES_LATAM`): Software de Argentina con promoción pasado a USD con `TC_LATAM` = 1.550 ARS (Banco Nación, 22/12/2026), redondeado al dólar; Soporte ERP e implementación a cotizar. Si cambia el tipo de cambio, se actualiza `TC_LATAM`.
 - México: planes de la presentación de México (`ERP_PLANES_MX` en `pages_a.py`): Smart, Vision y Corporativo, sin Digital+, en M$N más IVA, con nota de Odoo SH. Sin fila de BraVo Boxes en la tabla de México.
 - Brasil: la primera visita abre `pt/`; si el visitante elige idioma con las banderas (`appro-idioma`), se respeta.
 - Testimonios: `cita()` (pages_c.py) toma el país del final de la empresa ("… · México"); los del país del visitante pasan al principio. Un testimonio nuevo tiene que terminar con " · País".
+- Sin página: BraVo Academy y Actualización APPro IA (redirigen a videos tutoriales y APPro ERP). Las landings `software-para-*` existen pero no se enlazan (sin menú "Tipos de taller"). Quiénes somos sin Partners.
+- Logos de clientes: todos en gris; al final del carrusel, "Y más...". Rio Claro (`data-pais="br"`).
 - BraVo Academy ya no tiene página: `/bravo-academy` redirige a videos-tutoriales (vercel.json).
 - Selector "País" en el pie para cambiarlo a mano. Videos por idioma: `VIDEO_PT` en `i18n/apply.py`.
 

@@ -419,4 +419,13 @@ T = {
     2158: "Da ordem à",
     2159: "Seu estoque, à vista em",
     2160: "Que cada cliente volte e",
+    2161: "USD 193 + Suporte ERP",
+    2162: "USD 257 + Suporte ERP",
+    2163: "USD 82 + Suporte ERP",
+    2164: "Peça o orçamento para o seu país",
+    2165: "a orçar",
+    2166: "Valores em dólares",
+    2167: "E mais...",
+    2168: "Usuários ilimitados em todos os planos. Software: valores mensais em dólares americanos, sem impostos, sujeitos a condições e vigência comerciais. Suporte ERP e implantação são orçados conforme o seu país.",
+    2169: "+ Suporte ERP a orçar",
 }

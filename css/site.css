@@ -736,3 +736,9 @@ html[data-theme="dark"] .fn-otra{color:#fff}
 .erp-partes .lista-check{font-size:.85rem;gap:4px}
 .erp-partes .lista-check li{gap:8px;margin-bottom:4px}
 .erp-partes .lista-check li::before{width:11px;height:6px;margin-top:6px}
+
+/* Logos de clientes: todos en gris */
+.marcas-deck img,.marcas-corp img{filter:grayscale(1);opacity:.85}
+html[data-theme="dark"] .marcas-deck img,html[data-theme="dark"] .marcas-corp img{filter:grayscale(1) invert(.92);opacity:.9}
+.marcas-mas{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:1.4rem;color:var(--slate);white-space:nowrap}
+.erp-precios .erp-mas{display:block;font-size:.72rem;font-weight:600;color:var(--slate);text-decoration:none;line-height:1.2;margin-top:2px}

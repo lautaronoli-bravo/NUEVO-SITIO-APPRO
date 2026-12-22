@@ -1,7 +1,7 @@
 import sys, os, json
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "content"))
 from lib2 import *
-from pages_a import ERP_PLANES, ERP_PLANES_MX
+from pages_a import ERP_PLANES, ERP_PLANES_MX, ERP_PLANES_LATAM
 from posts1 import POSTS1
 from posts2 import POSTS2
 from posts3 import POSTS3
@@ -23,7 +23,7 @@ def plans(d, s, v, per, di, si, vi, promo="", dig=DIG, sma=SMA, vis=VIS, i_s="To
 
 REG = [
  ("ar", "Argentina", ERP_PLANES, []),  # Argentina: planes APPro ERP de la presentación comercial (dic. 2026)
- ("latam", "Otros países", '<div class="otros-paises"><h3 class="cond">Consultá el precio para tu país</h3><p>APPro ERP opera en 9 países de América Latina. Los planes y precios se ajustan a cada mercado por las integraciones locales (facturación, medios de pago y WhatsApp). Escribinos y te pasamos la propuesta para tu país.</p><div class="botones" style="justify-content:center">' + btn("Consultá por WhatsApp", WA) + btn("Solicitá una demo", DEMO, "linea") + '</div></div>', []),
+ ("latam", "Otros países", ERP_PLANES_LATAM, []),  # Otros países: Software de Argentina en USD (TC 1.550), Soporte e implementación a cotizar
  ("mx", "México", ERP_PLANES_MX, []),  # México: planes APPro ERP de la presentación comercial de México (dic. 2026)
  ("br", "Brasil", plans("441 R$ + IVA", "1150 R$ + IVA", "1790 R$ + IVA", "", ["Imp. padrão: R$ 159 + IVA", "Imp. plus: R$ 318 + IVA"], ["Imp. padrão: R$ 799 + IVA", "Imp. plus: R$ 1598 + IVA"], ["Imp. plus: R$ 2500 + IVA"], OFF,
   dig=["Módulo APPro ERP: orçamentos, OS, checklist e relatório web", "Usuários ilimitados", "Até 10.000 veículos", "Alertas automáticos e-mail", "Lembretes por WhatsApp (Meta) *", "Portal de fornecedores", "Capacitação de vendas", "Suporte via ticket"],
@@ -96,24 +96,13 @@ COL = [("Antonella D’Alessandro", "Líder de posventa", "Con amplia experienci
        ("Patricio Zanna", "Ejecutivo comercial", "Responsable de ventas en la región LATAM, conecta centros de servicio con herramientas digitales para optimizar sus procesos.", "2024/12/1695215601326.jpg"),
        ("Esperanza Wolf", "SDR", "Responsable de ventas en la región LATAM, conecta centros de servicio con herramientas digitales para optimizar sus procesos.", "2025/07/fotos-de-perfil-6-980x980.png"),
        ("Martina Basile", "Posventa", POS, "2024/12/1713223552966.jpg"),
-       ("Iván Biscaldi", "Ejecutivo posventa", POS, "2025/07/fotos-de-perfil-4-980x980.png"),
        ("Ludmila Celeste", "Posventa", POS, "2025/07/WhatsApp-Image-2025-07-17-at-10.23.20-AM-980x1034.jpeg"),
        ("Lautaro Noli", "Ejecutivo posventa y administrativo", "Combina su rol en posventa con tareas administrativas clave para el funcionamiento interno de APPro ERP. Brinda soporte a los clientes en el uso del sistema y colabora con la gestión operativa.", "2025/07/fotos-de-perfil-5-980x980.png"),
-       ("Tomas Pino", "SDR", "Identifica y califica nuevas oportunidades comerciales, asesorando a talleres sobre cómo optimizar su gestión a través de la tecnología de APPro ERP.", "2025/09/WhatsApp-Image-2025-09-01-at-10.43.37-AM-1.jpeg"),
-       ("Mariela Jofré", "SDR", "Especialista en contacto inicial con talleres, detecta sus necesidades y los guía en el camino hacia la digitalización de sus procesos con nuestra plataforma.", "2025/09/IMG_20250820_1132552612-1.jpg"),
-       ("Joselina Izurieta", "SDR", "Identifica y califica nuevas oportunidades comerciales, asesorando a talleres sobre cómo optimizar su gestión a través de la tecnología de APPro ERP.", "2026/02/Jose-sin-logo-980x980.png"),
-       ("Agustina Tettamanzi", "Ejecutiva de marketing", "Desarrolla estrategias de marketing digital orientadas al sector automotriz, creando contenido y campañas que impulsan la adopción tecnológica de APPro ERP.", "2024/12/1731347375534.jpg"),
-       ("Melina Orlandi", "Ejecutiva de marketing", "Especialista en comunicación digital, trabaja en la difusión de APPro ERP a través de contenidos y estrategias que conectan con talleres en proceso de transformación digital.", "2024/12/1732800104448.jpg")]
-PART = [("Richard Suarez", "Partner Brasil", "Consultor de negocios especializado en la industria automotriz en la región de Brasil.", "2025/07/richard.jpg"),
-        ("Sergio Prada", "Partner Colombia", "Consultor de negocios especializado en la industria automotriz en la región de Colombia.", "2025/07/1749951427532.jpg"),
-        ("Alexander Montanaro", "Partner Costa Rica", "Consultor de negocios especializado en la industria automotriz en la región de Costa Rica.", "2025/07/1594601411000.jpg"),
-        ("Marcia Videla", "Partner estratégico", "Lidera todas las acciones de marketing y comunicación a través de su agencia especializada. Desde estrategia digital hasta producción creativa, trabajamos de forma integrada para potenciar la marca y el crecimiento del negocio automotriz.", "2025/07/1581077560067.jpg"),
-        ("Berenice López", "Partner México", "Consultora de negocios especializada en la industria automotriz en la región de México.", "2025/09/1603739099426.jpeg")]
+       ("Mariela Jofré", "SDR", "Especialista en contacto inicial con talleres, detecta sus necesidades y los guía en el camino hacia la digitalización de sus procesos con nuestra plataforma.", "2025/09/IMG_20250820_1132552612-1.jpg")]
 P["quienes-somos.html"] = ("Quiénes somos", [
  hero("Quiénes somos", '<span class="pre">Un equipo con</span><em>trayectoria</em> en el rubro', "Nuestro equipo está conformado por recursos humanos con amplia trayectoria en el rubro: hemos asesorado a más de 500 empresas de posventa automotriz.", solo=True),
  sec(titulo("Fundadores", 'Quienes <em>lideran</em> BraVo') + grilla([persona(*x) for x in FUND])),
  sec(titulo("Colaboradores", 'El equipo detrás de <em>cada implementación</em>') + grilla([persona(*x) for x in COL]), "gris"),
- sec(titulo("Partners", 'Presencia <em>en la región</em>') + grilla([persona(*x) for x in PART]) + '<div class="botones" style="margin-top:32px">' + btn("Quiero ser partner", "partner.html", "linea") + '</div>'),
 ], "El equipo de BraVo y APPro ERP: fundadores, colaboradores y partners.")
 
 # ===================== PARTNER =====================

@@ -85,20 +85,9 @@ P["soluciones.html"] = ("Soluciones", [
  hero("Soluciones", '<span class="pre">Digitalizá tu</span>centro de servicio <em>automotriz</em>', "Aumentá las ventas y la satisfacción de tus clientes, en cada etapa del recorrido.", btn("Solicitá una demo", DEMO) + btn("Ver precios", "precios.html", "linea"), solo=True),
  "".join(sec(dos(f'<p class="rotulo">Etapa {i + 1}</p><h2 class="display" style="margin:12px 0 22px">{t}</h2>' + checks(items), img(im, t), inv=i % 2 == 1), "gris" if i % 2 == 0 else "") for i, (t, im, items) in enumerate(ETAPAS)),
  sec(titulo("Beneficios adicionales", 'Beneficios <em>adicionales</em>') + grilla([linea(t, d) for t, d in BEN], "g3"), "azul"),
- sec(titulo("Por tipo de negocio", 'Para tu <em>tipo de negocio</em>', "Elegí la página de tu rubro para ver cómo APPro ERP se adapta a tu operación.") + botones(*[btn(t, h, "linea") for t, h in __import__("pages_d").LINKS]), "gris", id_="por-tipo"),
 ], "Soluciones de APPro ERP para preventa, atención, posventa y reportes.")
 
 # ===================== ACTUALIZACIÓN APPRO IA 2.5 =====================
-P["actualizacion-appro-ia.html"] = ("Actualización a APPro IA 2.5", [
- hero("Actualización", '<span class="pre">APPro IA 2.5</span>ya está <em>aquí</em>', "Más rápida, más inteligente y pensada exclusivamente para tu taller. ¡Sé de los primeros en actualizarte a APPro IA 2.5!", btn("Quiero actualizarme", DEMO) + btn("Consultá por WhatsApp", WA, "linea"), solo=True),
- sec(titulo("¿Qué trae de nuevo?", '¿Qué trae <em>de nuevo</em>?')
-     + grilla([card_num("01", "SophIA IA automotriz", "Asistente especializado que registra información de clientes y vehículos con imágenes, detecta inconvenientes y da recomendaciones que podrás cargar en el checklist."),
-               card_num("02", "Checklist digital", "Control completo del estado del vehículo con fotos y observaciones desde cualquier dispositivo."),
-               card_num("03", "Cotizador express", "Presupuestá con todos los métodos de pago en menos de un minuto."),
-               card_num("04", "Firma digital", "Facilita la aprobación de presupuestos y órdenes de servicio sin papeles."),
-               card_num("05", "Reportes en tiempo real", "Conocé el rendimiento de tu centro de servicio al instante."),
-               card_num("06", "APPro ERP integrado", "Emití facturas y gestioná todo en un único sistema.", True)], "g3"), "gris"),
-], "APPro IA 2.5: SophIA, checklist digital, cotizador express, firma digital, reportes y ERP.")
 
 # ===================== LANZAMIENTO 2.6 =====================
 PL = "img/wp/plugins/Final-Espana/assets/"

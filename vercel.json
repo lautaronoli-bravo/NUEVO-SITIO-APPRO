@@ -151,7 +151,7 @@
     },
     {
       "source": "/solicitud-actualizacion-a-appro-ia-2-5{/}?",
-      "destination": "/actualizacion-appro-ia.html",
+      "destination": "/appro-erp.html",
       "permanent": true
     },
     {
@@ -417,6 +417,16 @@
     {
       "source": "/pt/bravo-academy.html",
       "destination": "/pt/videos-tutoriales.html",
+      "permanent": true
+    },
+    {
+      "source": "/actualizacion-appro-ia.html",
+      "destination": "/appro-erp.html",
+      "permanent": true
+    },
+    {
+      "source": "/pt/actualizacion-appro-ia.html",
+      "destination": "/pt/appro-erp.html",
       "permanent": true
     }
   ]
