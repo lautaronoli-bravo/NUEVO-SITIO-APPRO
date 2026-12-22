@@ -258,10 +258,15 @@ ERP_COMP = [  # (función, Digital+, Smart, Vision, Corporativo)
  ("Automatizaciones y personalizaciones a medida", NO, NO, NO, SI),
 ]
 ERP_NOMBRES = ["ERP Digital+", "ERP Smart", "ERP Vision", "ERP Corporativo"]
-ERP_TABLA = ('<div class="tabla-scroll" role="region" aria-label="Qué incluye cada plan" tabindex="0"><table class="erp-tabla"><thead><tr><th scope="col">Qué incluye</th>'
-             + "".join(f'<th scope="col"{" class=\"rec\"" if n == "ERP Vision" else ""}>{n}</th>' for n in ERP_NOMBRES) + '</tr></thead><tbody>'
-             + "".join(f'<tr><th scope="row">{f}</th>' + "".join(f'<td{" class=\"rec\"" if k == 2 else ""}>{v}</td>' for k, v in enumerate(vs)) + '</tr>' for f, *vs in ERP_COMP)
-             + '</tbody></table></div>')
+def erp_tabla(cols=(0, 1, 2, 3), sin=()):
+    """Tabla 'Qué incluye cada plan'. cols: índices de ERP_NOMBRES a mostrar (México no tiene Digital+)."""
+    return ('<div class="tabla-scroll" role="region" aria-label="Qué incluye cada plan" tabindex="0"><table class="erp-tabla"><thead><tr><th scope="col">Qué incluye</th>'
+            + "".join(f'<th scope="col"{" class=\"rec\"" if ERP_NOMBRES[k] == "ERP Vision" else ""}>{ERP_NOMBRES[k]}</th>' for k in cols) + '</tr></thead><tbody>'
+            + "".join(f'<tr><th scope="row">{f}</th>' + "".join(f'<td{" class=\"rec\"" if k == 2 else ""}>{vs[k]}</td>' for k in cols) + '</tr>' for f, *vs in ERP_COMP if f not in sin)
+            + '</tbody></table></div>')
+
+
+ERP_TABLA = erp_tabla()
 ERP_PLANES = (
     '<div class="sellos"><span class="chip">Usuarios ilimitados</span><span class="chip">Abono mensual</span><span class="chip">Más de 1 sucursal: ahorro en Soporte ERP</span></div>'
     + grilla([card("Software", "La tecnología de APPro ERP, siempre actualizada.", extra=checks(["Licencia de APPro ERP", "Infraestructura y hosting", "Desarrollo y actualizaciones", "Mantenimiento técnico", "Seguridad", "Evolución del producto"])),
@@ -274,6 +279,23 @@ ERP_PLANES = (
     + '</div>'
     + '<p class="erp-nota">Usuarios ilimitados en todos los planes. Todos los valores son mensuales, en pesos argentinos y sin IVA. Precios con promoción del 20% sobre el precio de lista, sujetos a condiciones y vigencia comerciales. Implementación en pesos argentinos, sin IVA, sujeta a confirmación comercial y promociones vigentes.</p>'
     + '<h3 class="erp-tabla-t">Qué incluye cada plan: <em>alcance comparado</em></h3>' + ERP_TABLA
+    + '<p class="erp-nota">Cada plan incluye todo lo del anterior. ERP Corporativo suma automatizaciones y personalizaciones a la medida de cada empresa, con alcance definido por contrato.</p>'
+)
+
+
+# ---- Planes APPro ERP · México (fuente: presentación comercial APPro ERP México, dic. 2026). Sin Digital+. ----
+ERP_PLANES_MX = (
+    '<div class="sellos"><span class="chip">Usuarios ilimitados</span><span class="chip">Abono mensual por sucursal</span></div>'
+    + grilla([card("Software", "La tecnología de APPro ERP, siempre actualizada.", extra=checks(["Licencia de APPro ERP", "Infraestructura y hosting", "Desarrollo y actualizaciones", "Mantenimiento técnico", "Seguridad", "Evolución del producto"])),
+              card("Soporte ERP", "BraVo, tu socio tecnológico.", extra=checks(["Soporte y capacitación", "Mantenimiento operativo", "Ejecutivo de cuentas (según plan)", "Consultoría e indicadores", "Optimización de procesos", "Mejora continua"]))], 2)
+    + '<div class="grilla erp-grilla erp-grilla-3 carrusel" data-contador>'
+    + _erp_card("ERP Smart", "Administrá todo tu negocio", "$3,284", "", "$2,000", "", "$5,284", "", "$71,000 pago único", "Soporte ERP con 2 horas de soporte. Ejecutivo asignado, consultoría e indicadores, optimización de procesos y mejora continua.")
+    + _erp_card("ERP Vision", "Crecé y optimizá", "$4,238", "", "$2,000", "", "$6,238", "", "$121,000 pago único", "Soporte ERP con 2 horas de soporte. Todo Smart, más soporte prioritario y capacitación personalizada.", rec=True)
+    + _erp_card("ERP Corporativo", "Automatizá y transformá", "A cotizar", "", "A cotizar", "", "A cotizar", "", "a cotizar según el alcance", "Todo Vision, más automatizaciones a la medida de tu empresa.")
+    + '</div>'
+    + '<p class="erp-nota">Usuarios ilimitados en todos los planes. Todos los valores son mensuales por sucursal, en pesos mexicanos (M$N) más IVA, salvo la implementación, que es un pago único en pesos mexicanos más IVA. Personalizaciones o cambios: $1,000 M$N más IVA por hora de desarrollo.</p>'
+    + '<p class="erp-nota">A cargo del cliente, una vez por año: servidor Odoo SH (USD 1,000 por año) más USD 12 por usuario de Odoo; se necesitan 2 usuarios por sucursal.</p>'
+    + '<h3 class="erp-tabla-t">Qué incluye cada plan: <em>alcance comparado</em></h3>' + erp_tabla((1, 2, 3), sin=("BraVo Boxes Plus",))
     + '<p class="erp-nota">Cada plan incluye todo lo del anterior. ERP Corporativo suma automatizaciones y personalizaciones a la medida de cada empresa, con alcance definido por contrato.</p>'
 )
 

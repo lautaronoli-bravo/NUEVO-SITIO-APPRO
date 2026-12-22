@@ -230,4 +230,13 @@ T = {
     1969: "Países da América Latina",
     1970: "O APPro ERP opera em 8 países da América Latina. Os planos e preços se ajustam a cada mercado pelas integrações locais (faturamento, meios de pagamento e WhatsApp). Escreva para nós e enviamos a proposta para o seu país.",
     1971: "O APPro ERP opera em 9 países da América Latina. Os planos e preços se ajustam a cada mercado pelas integrações locais (faturamento, meios de pagamento e WhatsApp). Escreva para nós e enviamos a proposta para o seu país.",
+    1972: "$121,000 pagamento único",
+    1973: "$71,000 pagamento único",
+    1974: "A cargo do cliente, uma vez por ano: servidor Odoo SH (USD 1,000 por ano) mais USD 12 por usuário do Odoo; são necessários 2 usuários por filial.",
+    1975: "Mensalidade por filial",
+    1976: "BraVo, seu parceiro tecnológico.",
+    1977: "Executivo de contas (conforme o plano)",
+    1978: "Suporte ERP com 2 horas de suporte. Executivo dedicado, consultoria e indicadores, otimização de processos e melhoria contínua.",
+    1979: "Suporte ERP com 2 horas de suporte. Tudo do Smart, mais suporte prioritário e capacitação personalizada.",
+    1980: "Usuários ilimitados em todos os planos. Todos os valores são mensais por filial, em pesos mexicanos (M$N) mais impostos, exceto a implantação, que é um pagamento único em pesos mexicanos mais impostos. Personalizações ou alterações: $1,000 M$N mais impostos por hora de desenvolvimento.",
 }

@@ -59,6 +59,7 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 ## Versión por país
 - `_generador/pais.js` (se copia a `js/pais.js`): grupos `ar`, `mx`, `br` y `latam` (cualquier otro país). Detección: función de Vercel `api/pais.js` (devuelve solo el código del encabezado `x-vercel-ip-country`, sin registrar nada); en GitHub Pages o si falla, zona horaria e idioma del navegador. Se guarda solo el código en `localStorage` (`appro-pais`).
 - Precios abre en la pestaña del país; "Otros países" (`latam`) no muestra montos: "Consultá el precio para tu país" + WhatsApp.
+- México: planes de la presentación de México (`ERP_PLANES_MX` en `pages_a.py`): Smart, Vision y Corporativo, sin Digital+, en M$N más IVA, con nota de Odoo SH. Sin fila de BraVo Boxes en la tabla de México.
 - Brasil: la primera visita abre `pt/`; si el visitante elige idioma con las banderas (`appro-idioma`), se respeta.
 - Testimonios: `cita()` (pages_c.py) toma el país del final de la empresa ("… · México"); los del país del visitante pasan al principio. Un testimonio nuevo tiene que terminar con " · País".
 - Selector "País" en el pie para cambiarlo a mano. Videos por idioma: `VIDEO_PT` en `i18n/apply.py`.
