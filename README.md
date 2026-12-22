@@ -7,7 +7,7 @@ Sitio estático (HTML + CSS, sin build). Se publica con GitHub Pages desde `main
 Las imágenes, fotos del equipo y videos del WordPress anterior están copiados en `img/wp/` (misma estructura de carpetas que `wp-content/`);
 las capturas de `img/` vienen de la carpeta de Drive de APPro ERP, con los datos de clientes difuminados.
 
-## Páginas (50)
+## Páginas (49)
 | Archivo | Título |
 |---|---|
 | actualizacion-appro-ia.html | Actualización a APPro IA 2.5 |
@@ -27,7 +27,6 @@ las capturas de `img/` vienen de la carpeta de Drive de APPro ERP, con los datos
 | blog-stock-por-sucursal.html | Nueva funcionalidad: Gestión de stock por sucursal |
 | blog.html | Blog |
 | bmp.html | BMP – Bravo Marketing Platform |
-| bravo-academy.html | BraVo Academy |
 | casos-de-exito.html | Casos de éxito |
 | checklist.html | Checklist digital |
 | cookies-br.html | Política de cookies (BR) |

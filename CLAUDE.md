@@ -40,7 +40,7 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 - **WhatsApp**: botón flotante en escritorio (no va en el header); en el celular, barra de acción fija (Demo + WhatsApp). No aparece en demo, gracias y login (`SIN_BARRA` en `lib2.py`).
 - **Hero**: bajadas de más de `LARGA` caracteres se cortan a 3 líneas con "Leer más". La imagen del hero carga sin `lazy`.
 - **Collage** (`collage()` en lib2.py): ventana de escritorio + celular que van pasando capturas, solo CSS; se usa en Precios ("Así se ve APPro ERP"). Capturas de escritorio en `img/erp-*.jpg` (nombres y patentes difuminados).
-- **Logos de clientes**: `img/clientes/*.png`, recortados de la lámina "Clientes" de la presentación (49 redes + 6 corporativos); lista en `CLIENTES_RED` y `CLIENTES_CORP` (pages_a.py). Si llegan los logos oficiales a color de las marcas corporativas, reemplazar esos PNG.
+- **Logos de clientes**: `img/clientes/*.png`, recortados de la lámina "Clientes" de la presentación (49 redes + 6 corporativos); lista en `CLIENTES_RED` y `CLIENTES_CORP` (pages_a.py). Los 24 de México (`CLIENTES_MX`) y los corporativos a color salen de la lámina 4 de la presentación de México; llevan `data-pais="mx"` y `pais.js` los pone primero para visitantes de México. Si llegan los logos oficiales a color de las marcas corporativas, reemplazar esos PNG.
 - **Carruseles**: agregar la clase `carrusel` a una `grilla(...)` (o a `.telefonos`/`.marcas`) la vuelve carrusel con `scroll-snap` solo en mobile. Modificadores: `angosto` (tarjetas al 62%), `data-sin-puntos`, `data-contador` ("Plan 1 de 4").
 - **Precios**: pestañas de región en `.tabs-fijas` (sticky, en la sección `#planes`); en mobile el plan Popular va primero.
 - `img()` pone `width/height` a todas las imágenes locales (`img/`, incluidas las de `img/wp/`).
@@ -66,6 +66,7 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 - México: planes de la presentación de México (`ERP_PLANES_MX` en `pages_a.py`): Smart, Vision y Corporativo, sin Digital+, en M$N más IVA, con nota de Odoo SH. Sin fila de BraVo Boxes en la tabla de México.
 - Brasil: la primera visita abre `pt/`; si el visitante elige idioma con las banderas (`appro-idioma`), se respeta.
 - Testimonios: `cita()` (pages_c.py) toma el país del final de la empresa ("… · México"); los del país del visitante pasan al principio. Un testimonio nuevo tiene que terminar con " · País".
+- BraVo Academy ya no tiene página: `/bravo-academy` redirige a videos-tutoriales (vercel.json).
 - Selector "País" en el pie para cambiarlo a mano. Videos por idioma: `VIDEO_PT` en `i18n/apply.py`.
 
 ## Pendiente

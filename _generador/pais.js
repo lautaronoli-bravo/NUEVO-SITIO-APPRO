@@ -68,6 +68,13 @@
       });
     }
 
+    // Logos de clientes: los del país pasan al principio.
+    var logos = document.querySelectorAll('.marcas-deck img[data-pais="' + pais + '"]');
+    if (logos.length) {
+      var caja = logos[0].parentNode, ini = caja.firstChild;
+      Array.prototype.forEach.call(logos, function (l) { caja.insertBefore(l, ini); });
+    }
+
     var sel = document.querySelector('[data-pais-sel]'); if (sel) sel.value = pais;
     document.documentElement.setAttribute('data-pais', pais);
   }

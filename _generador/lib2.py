@@ -55,7 +55,6 @@ RECURSOS = [("casos-de-exito.html", "Casos de éxito", "Resultados de centros qu
             ("testimonios.html", "Testimonios", "Lo que dicen nuestros clientes"),
             ("blog.html", "Blog", "Novedades y buenas prácticas"),
             ("videos-tutoriales.html", "Videos tutoriales", "Aprendé a usar cada función"),
-            ("bravo-academy.html", "BraVo Academy", "Capacitación para tu equipo"),
             ("actualizacion-appro-ia.html", "Actualización APPro IA", "Lo nuevo del sistema"),
             ("quienes-somos.html", "Quiénes somos", "BraVo Digital Solutions"),
             ("partner.html", "Partner", "Sumate como socio comercial")]
@@ -113,7 +112,7 @@ def footer():
 <div class="pie-cols">
 <div><img src="{LOGO_ERP_B}" alt="APPro ERP" width="128" height="52" style="margin-bottom:14px"><p>Software de centros de servicio automotriz. Con el respaldo de BraVo Digital Solutions.</p><a href="mailto:contact@bravosm.com" style="margin-top:10px;font-weight:700">contact@bravosm.com</a></div>
 {col("Soluciones", [(h, t) for h, t, d, k in SOL] + [("soluciones.html", "Todas las soluciones")])}
-{col("Empresa", NAV + [("testimonios.html", "Testimonios"), ("bravo-academy.html", "BraVo Academy")])}
+{col("Empresa", NAV + [("testimonios.html", "Testimonios")])}
 {col("Clientes", [(SISTEMA, "Ingresar a APPro ERP"), ("videos-tutoriales.html", "Videos tutoriales"), ("actualizacion-appro-ia.html", "Actualización APPro IA"), (DEMO, "Solicitud de demo"), (WA, "WhatsApp")])}
 {col("Legales", [("aviso-legal.html", "Aviso legal"), ("descargo-de-responsabilidad.html", "Descargo de responsabilidad"), ("privacidad-ue.html", "Privacidad (UE)"), ("privacidad-uk.html", "Privacidad (UK)"), ("privacidad-br.html", "Privacidad (BR)"), ("cookies-ue.html", "Cookies (UE)"), ("cookies-uk.html", "Cookies (UK)"), ("cookies-br.html", "Cookies (BR)"), ("#cookies", "Configurar cookies")])}
 </div>
