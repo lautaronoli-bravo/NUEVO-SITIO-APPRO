@@ -39,10 +39,8 @@ SOL = [("appro-erp.html", "APPro ERP", "Sistema integral para el posventa", "erp
        ("facturacion-y-cuentas-corrientes.html", "Facturación y cuentas corrientes", "Cobranzas, pagos y tesorería", "fn"),
        ("stock-e-inventario.html", "Stock e inventario", "Por sucursal y depósito, con compras con IA", "fn"),
        ("turnos-recordatorios-y-reportes.html", "Turnos, recordatorios y reportes", "Agenda, avisos e indicadores", "fn"),
-       ("appro.html", "CRM y fidelización", "Clientes, WhatsApp y retorno", "fn"),
-       ("bmp.html", "Marketing BMP", "Campañas automatizadas", "fn"),
+       ("appro.html", "CRM, marketing y fidelización BMP", "Clientes, campañas, WhatsApp y retorno", "fn"),
        ("checklist.html", "Checklist digital", "Inspección con fotos e IA", "fn"),
-       ("scanner-de-neumaticos.html", "Scanner de neumáticos", "Desgaste medido con el celular", "fn"),
        ("sophia.html", "SophIA", "La inteligencia artificial del taller", "fn"),
        (BOXES, "BraVo Boxes", "Producto aparte: datos convertidos en decisiones", "ext")]
 NAV = [("precios.html", "Precios"), ("casos-de-exito.html", "Casos de éxito"), ("quienes-somos.html", "Quiénes somos"), ("partner.html", "Partner"), ("blog.html", "Blog")]

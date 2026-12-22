@@ -1,12 +1,11 @@
 # SEO por página (auditoría GEO/SEO/CRO, dic 2026). Descripciones de 140-160 caracteres.
 # Solo afirman funciones que ya aparecen en el sitio.
 DESC = {
- "appro.html": "CRM y fidelización de APPro ERP: conocé a cada cliente y su vehículo, cotizá por WhatsApp, automatizá recordatorios y medí el retorno. Pedí tu demo.",
+ "appro.html": "CRM, marketing y fidelización BMP de APPro ERP: conocé a cada cliente y su vehículo, cotizá por WhatsApp, automatizá recordatorios y campañas con IA, y medí el retorno.",
  "index.html": "APPro ERP: el sistema que cubre todo el flujo administrativo, financiero y comercial del posventa automotriz. Órdenes, cotizaciones, checklist, WhatsApp y más. Pedí tu demo.",
  "appro-erp.html": "APPro ERP: facturación, stock, cuentas corrientes, compras y posventa en un solo sistema para centros de servicio automotriz. Pedí una demo.",
  "scanpro.html": "ScanPro: escáner de neumáticos desde el celular para diagnosticar el desgaste y avisar al cliente. Conocé cómo funciona en una demo.",
  "sophia.html": "SophIA, la inteligencia artificial de APPro ERP para la posventa automotriz: consultas, seguimiento y atención a tus clientes en un solo lugar.",
- "bmp.html": "BMP, la plataforma de marketing de BraVo para centros de servicio: campañas, recordatorios y fidelización de clientes desde APPro ERP.",
  "precios.html": "Planes de APPro ERP por país: Digital+, Smart, Vision y Corporativo en Argentina; Smart, Vision y Corporativo en México; planes para Brasil y precios en dólares para otros países.",
  "casos-de-exito.html": "Casos de éxito de talleres y centros de servicio que digitalizaron su gestión con APPro ERP. Historias reales de sus dueños.",
  "quienes-somos.html": "BraVo Digital Solutions desarrolla APPro ERP, el CRM para centros de servicio automotriz. Conocé al equipo detrás del sistema.",
@@ -25,14 +24,14 @@ DESC = {
  "software-para-redes-de-servicio.html": "Software para redes de centros de servicio: reportes gerenciales, stock por sucursal y API de integración con APPro ERP. Pedí una demo.",
 }
 # Páginas que no deben indexarse (gracias y login).
-NOINDEX = {"gracias.html", "login.html"}
+NOINDEX = {"gracias.html", "login.html", "scanner-de-neumaticos.html", "scanpro.html"}  # scanner: oculto (sin menú ni enlaces)
 # Páginas nuevas sin versión en portugués (pendiente de traducción y revisión comercial).
 NO_PT = {"software-para-talleres-mecanicos.html", "software-para-lubricentros.html", "software-para-gomerias.html", "software-para-concesionarias.html", "software-para-redes-de-servicio.html"}
 
 # Descripciones en portugués para pt/ (meta description y tarjeta al compartir).
 DESC_PT = {
  "index.html": "APPro ERP: o sistema que cobre todo o fluxo administrativo, financeiro e comercial do pós-venda automotivo. Ordens, orçamentos, checklist, WhatsApp e mais. Peça sua demo.",
- "appro.html": "CRM e fidelização do APPro ERP: conheça cada cliente e seu veículo, envie orçamentos pelo WhatsApp, automatize lembretes e meça o retorno. Peça sua demo.",
+ "appro.html": "CRM, marketing e fidelização BMP do APPro ERP: conheça cada cliente e seu veículo, envie orçamentos pelo WhatsApp, automatize lembretes e campanhas com IA e meça o retorno.",
  "blog.html": "Novidades do APPro ERP, novas funções e guias para gerir seu centro de serviço automotivo e vender mais serviços de pós-venda.",
  "casos-de-exito.html": "Casos de sucesso de oficinas e centros de serviço que digitalizaram sua gestão com o APPro ERP. Histórias reais de seus donos.",
  "checklist.html": "Checklist digital de inspeção para oficinas: registre o estado do veículo, colete a assinatura de conformidade e compartilhe com o cliente.",

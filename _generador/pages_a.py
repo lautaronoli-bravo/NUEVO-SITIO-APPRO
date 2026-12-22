@@ -95,7 +95,7 @@ RESULTADOS = sec(titulo("Resultados", 'Lo que cambia en tu taller con <em>APPro 
     + _tab_panel("fac", "Facturación", '<em>+30%</em> de facturación con el checklist',
                  "Con poco margen en el producto, el checklist vende los servicios: fotos reales desde la fosa, analizadas por SophIA, con semáforo de prioridades.",
                  ['<a href="checklist.html">Checklist digital</a> con fotos, videos y audios', 'Cambio urgente, preventivo o todo en orden, con el próximo servicio programado',
-                  'El <a href="scanner-de-neumaticos.html">scanner</a> mide el desgaste de neumáticos y envía el resultado por WhatsApp'],
+                  'El scanner mide el desgaste de neumáticos y envía el resultado por WhatsApp'],
                  ("checklist.html", "Conocé el checklist digital"), "img/app-checklist.jpg", "Checklist de APPro ERP en la app: alineación y balanceo con OK, preventivo o cambio", cel=True)
     + _tab_panel("cot", "Cotizaciones", '<em>+40%</em> de cotizaciones post-check',
                  "Presupuestos rápidos, claros y profesionales. Tu cliente recibe la opción, sus servicios y todas las formas de pago por WhatsApp.",
@@ -103,7 +103,7 @@ RESULTADOS = sec(titulo("Resultados", 'Lo que cambia en tu taller con <em>APPro 
                  ("cotizaciones-y-ordenes.html", "Conocé cotizaciones y órdenes"), "img/erp-precios-pago.jpg", "Precios de una opción de la cotización de APPro ERP según cada forma de pago")
     + _tab_panel("vuelven", "Clientes que vuelven", 'Marketing, WhatsApp oficial y <em>clientes que vuelven</em>',
                  "Recordatorios y campañas automáticas para que cada cliente vuelva al taller cuando le toca.",
-                 ['<a href="appro.html">WhatsApp API oficial de Meta</a>: chat integrado y envíos masivos con plantillas aprobadas', '<a href="bmp.html">Marketing BMP</a>: campañas por servicio, vehículo y fecha de compra', "Encuestas NPS y recompensas para activar el retorno"],
+                 ['<a href="appro.html">WhatsApp API oficial de Meta</a>: chat integrado y envíos masivos con plantillas aprobadas', '<a href="appro.html#bmp">Marketing BMP</a>: campañas por servicio, vehículo y fecha de compra', "Encuestas NPS y recompensas para activar el retorno"],
                  ("appro.html", "Conocé el CRM de APPro ERP"), "img/tab-fidelizacion.jpg", "Gestión de campañas en Marketing Platform BMP",
                  datos=[("48%", "de las visitas son recurrentes"), ("42%", "de la facturación: clientes con +1 compra")])
     + _tab_panel("control", "Control gerencial", 'Informes y auditoría para <em>dirigir el negocio</em>',
@@ -186,9 +186,9 @@ P["index.html"] = ("APPro ERP · Gestión inteligente para centros de servicio a
 
 
 # ===================== CRM Y FIDELIZACIÓN (función de APPro ERP) =====================
-P["appro.html"] = ("CRM y fidelización · APPro ERP", [
- hero("APPro ERP · CRM y fidelización", '<span class="pre">El CRM de APPro ERP:</span>clientes que <em>vuelven</em>',
-      "Conocé a cada cliente y a su vehículo, cotizá por WhatsApp y automatizá el retorno al taller. El CRM y la fidelización vienen incluidos en APPro ERP.",
+P["appro.html"] = ("CRM, marketing y fidelización BMP · APPro ERP", [
+ hero("APPro ERP · CRM, marketing y fidelización BMP", '<span class="pre">CRM y marketing BMP:</span>clientes que <em>vuelven</em>',
+      "Conocé a cada cliente y a su vehículo, cotizá por WhatsApp y automatizá el retorno al taller con BMP, la plataforma de marketing con IA. CRM, marketing y fidelización vienen incluidos en APPro ERP.",
       btn("Solicitá una demo", DEMO) + btn("Consultá por WhatsApp", WA, "linea"), img("2025/08/Diseno-sin-titulo-1.gif", "APPro ERP en acción")),
  sec(grilla([linea("Clientes y vehículos", "Gestioná la información de tus clientes y sus vehículos en el mismo lugar."),
              linea("Checklist con SophIA", "Realizá un checklist digital de manera rápida y efectiva con ayuda de SophIA, nuestra asistente de inteligencia artificial."),
@@ -200,6 +200,15 @@ P["appro.html"] = ("CRM y fidelización · APPro ERP", [
      + '<div class="dos" style="margin-top:56px"><div>' + img("img/cotizacion-formas-pago.jpg", "Cotización con precios por forma de pago", style="border-radius:12px;box-shadow:var(--sombra)") + '</div><div>' + img("img/precios-por-pago.jpg", "Precios por forma de pago", style="border-radius:12px;box-shadow:var(--sombra)") + '</div></div>'),
  ERP_FIDEL,
  ERP_PORTALES,
+ sec(titulo("Marketing BMP", 'Medí el retorno de las campañas y comunicaciones <em>enviadas a tus clientes</em>', "Vos tenés la opción de definir qué alertas querés que se envíen por WhatsApp y cuáles por mail.", centro=True), "azul", id_="bmp"),
+ sec(grilla([f'<div class="linea-top"><h3>Qué es BMP</h3><p>BMP (Bravo Marketing Platform) es la solución diseñada para transformar la experiencia posventa mediante comunicaciones oportunas, relevantes y automatizadas. Desde mantenimientos preventivos hasta promociones exclusivas, BMP permite generar alertas y recordatorios que fortalecen la relación con tus clientes, sin intervención manual.</p></div>',
+             f'<div class="linea-top"><h3>Con SophIA BraVo</h3><p>Gracias a la inteligencia de SophIA BraVo, podés segmentar tu base de datos con simples instrucciones, generar contenido estratégico y ejecutar campañas multicanal de forma ágil y efectiva. Todo esto en sincronía con la información operativa de APPro ERP, garantizando una gestión integral de marketing desde el primer contacto hasta la recompra.</p></div>'], "g2")),
+ sec(titulo("Funcionalidades clave", 'Funcionalidades clave <em>de BMP</em>')
+     + grilla([card_num("01", "Alertas automáticas personalizadas", "Comunicación proactiva con tus clientes sobre mantenimientos, vencimientos, inspecciones y más. Totalmente automatizado desde APPro ERP."),
+               card_num("02", "Campañas segmentadas de alto impacto", "Llegá al público correcto en el momento ideal. Segmentá tu base por historial, tipo de vehículo, frecuencia de visita y más."),
+               card_num("03", "Asistencia con IA por SophIA BraVo", "Generá contenido profesional con simples instrucciones. Desde textos promocionales hasta mensajes listos para enviar por WhatsApp."),
+               card_num("04", "Canales integrados: WhatsApp y email", "Enviá mensajes directamente desde BMP utilizando los canales que tus clientes ya usan. Sin salir del ecosistema APPro ERP.", True)], "g2"), "gris"),
+ sec(dos(titulo("Video", 'BMP <em>en acción</em>') + botones(btn("Solicitá una demo", DEMO), btn("Ver tutoriales", "videos-tutoriales.html", "linea")), yt("SdC6oZGh7BM", "BMP"))),
  sec(dos(titulo("Retorno", 'APPro ERP te permite medir <em>el retorno</em> sobre la inversión publicitaria', "Con BMP medí tus campañas de Google, Meta y WhatsApp, y aumentá el ticket promedio y las cotizaciones con la herramienta de inspección más eficiente del mercado."),
          img("2025/09/APPro-SEP25-Original.pptx.png", "Reporte de retorno en APPro ERP")), "azul"),
  sec(titulo("Etapas", 'Una herramienta para <em>cada momento</em> del cliente')
@@ -214,22 +223,8 @@ P["appro.html"] = ("CRM y fidelización · APPro ERP", [
                linea("CRM – Prospección", "El equipo comercial podrá gestionar las oportunidades de venta de manera organizada y podrá proyectar el cierre de negocios.")]), "gris"),
  sec(titulo("Todo en un solo sistema", 'El CRM es parte de <em>APPro ERP</em>', "Taller, ventas, compras y finanzas conectados con tus clientes. Conocé todo lo que incluye.", centro=True)
      + '<div class="botones" style="justify-content:center">' + btn("Conocé APPro ERP", "appro-erp.html") + btn("Solicitá una demo", DEMO, "linea") + '</div>'),
-], "CRM y fidelización de APPro ERP: clientes y vehículos, cotización por WhatsApp, recordatorios, campañas, encuestas NPS y Mi Garage.")
+], "CRM, marketing y fidelización BMP de APPro ERP: clientes y vehículos, cotización por WhatsApp, recordatorios, campañas con IA por WhatsApp y email, encuestas NPS y Mi Garage.")
 
-P["bmp.html"] = ("BMP – Bravo Marketing Platform", [
- hero("BMP · Bravo Marketing Platform", '<span class="pre">Automatización inteligente</span>para fidelizar, <em>comunicar y crecer</em>',
-      "El módulo de marketing directo de APPro ERP, impulsado por IA, que conecta de forma proactiva con tus clientes mediante recordatorios automáticos, campañas personalizadas y segmentación avanzada. Todo desde un solo lugar, con integración a WhatsApp y email.",
-      btn("Solicitá una demo", DEMO) + btn("Consultá por WhatsApp", WA, "linea"), img("2023/09/mockup-01.png", "BMP en APPro ERP")),
- sec(titulo(None, 'Medí el retorno de las campañas y comunicaciones <em>enviadas a tus clientes</em>', "Vos tenés la opción de definir qué alertas querés que se envíen por WhatsApp y cuáles por mail.", centro=True), "azul"),
- sec(grilla([f'<div class="linea-top"><h3>Qué es BMP</h3><p>BMP (Bravo Marketing Platform) es la solución diseñada para transformar la experiencia posventa mediante comunicaciones oportunas, relevantes y automatizadas. Desde mantenimientos preventivos hasta promociones exclusivas, BMP permite generar alertas y recordatorios que fortalecen la relación con tus clientes, sin intervención manual.</p></div>',
-             f'<div class="linea-top"><h3>Con SophIA BraVo</h3><p>Gracias a la inteligencia de SophIA BraVo, podés segmentar tu base de datos con simples instrucciones, generar contenido estratégico y ejecutar campañas multicanal de forma ágil y efectiva. Todo esto en sincronía con la información operativa de APPro ERP, garantizando una gestión integral de marketing desde el primer contacto hasta la recompra.</p></div>'], "g2")),
- sec(titulo("Funcionalidades clave", 'Funcionalidades clave <em>de BMP</em>')
-     + grilla([card_num("01", "Alertas automáticas personalizadas", "Comunicación proactiva con tus clientes sobre mantenimientos, vencimientos, inspecciones y más. Totalmente automatizado desde APPro ERP."),
-               card_num("02", "Campañas segmentadas de alto impacto", "Llegá al público correcto en el momento ideal. Segmentá tu base por historial, tipo de vehículo, frecuencia de visita y más."),
-               card_num("03", "Asistencia con IA por SophIA BraVo", "Generá contenido profesional con simples instrucciones. Desde textos promocionales hasta mensajes listos para enviar por WhatsApp."),
-               card_num("04", "Canales integrados: WhatsApp y email", "Enviá mensajes directamente desde BMP utilizando los canales que tus clientes ya usan. Sin salir del ecosistema APPro ERP.", True)], "g2"), "gris"),
- sec(dos(titulo("Video", 'BMP <em>en acción</em>') + botones(btn("Solicitá una demo", DEMO), btn("Ver tutoriales", "videos-tutoriales.html", "linea")), yt("SdC6oZGh7BM", "BMP"))),
-], "BMP: el módulo de marketing directo de APPro ERP, con IA, recordatorios automáticos y campañas por WhatsApp y email.")
 
 # ===================== SCANPRO =====================
 P["scanpro.html"] = ("ScanPro – Escáner de neumáticos", [

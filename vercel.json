@@ -428,6 +428,16 @@
       "source": "/pt/actualizacion-appro-ia.html",
       "destination": "/pt/appro-erp.html",
       "permanent": true
+    },
+    {
+      "source": "/bmp.html",
+      "destination": "/appro.html#bmp",
+      "permanent": true
+    },
+    {
+      "source": "/pt/bmp.html",
+      "destination": "/pt/appro.html#bmp",
+      "permanent": true
     }
   ]
 }

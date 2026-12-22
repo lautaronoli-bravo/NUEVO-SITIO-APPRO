@@ -71,6 +71,8 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 - México: planes de la presentación de México (`ERP_PLANES_MX` en `pages_a.py`): Smart, Vision y Corporativo, sin Digital+, en M$N más IVA, con nota de Odoo SH. Sin fila de BraVo Boxes en la tabla de México.
 - Brasil: la primera visita abre `pt/`; si el visitante elige idioma con las banderas (`appro-idioma`), se respeta.
 - Testimonios: `cita()` (pages_c.py) toma el país del final de la empresa ("… · México"); los del país del visitante pasan al principio. Un testimonio nuevo tiene que terminar con " · País".
+- CRM y BMP: una sola página `appro.html` ("CRM, marketing y fidelización BMP"), con la sección de BMP en `#bmp`; `bmp.html` ya no existe y redirige ahí (vercel.json).
+- Scanner de neumáticos (`scanner-de-neumaticos.html`, `scanpro.html`): oculto, sin menú ni enlaces y con noindex (`NOINDEX` en seo.py).
 - Sin página: BraVo Academy y Actualización APPro IA (redirigen a videos tutoriales y APPro ERP). Las landings `software-para-*` existen pero no se enlazan (sin menú "Tipos de taller"). Quiénes somos sin Partners.
 - Logos de clientes: todos en gris; al final del carrusel, "Y más...". Rio Claro (`data-pais="br"`).
 - BraVo Academy ya no tiene página: `/bravo-academy` redirige a videos-tutoriales (vercel.json).

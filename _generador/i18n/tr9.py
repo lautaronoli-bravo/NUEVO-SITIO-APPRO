@@ -431,4 +431,10 @@ T = {
     2170: "borracharias, lojas de pneus, centros automotivos, troca de óleo, oficinas mecânicas e redes com várias filiais",
     2171: "borracharias, lojas de pneus, centros automotivos, troca de óleo, oficinas e redes",
     2172: "Marketing Platform BMP do APPro ERP: campanhas pelo WhatsApp com mensagens enviadas e retorno em vendas",
+    2173: "Clientes, campanhas, WhatsApp e retorno",
+    2174: "CRM, marketing e fidelização BMP",
+    2175: "APPro ERP · CRM, marketing e fidelização BMP",
+    2176: "Conheça cada cliente e seu veículo, envie orçamentos pelo WhatsApp e automatize o retorno à oficina com o BMP, a plataforma de marketing com IA. CRM, marketing e fidelização vêm incluídos no APPro ERP.",
+    2177: "CRM e marketing BMP:",
+    2178: "CRM, marketing e fidelização BMP · APPro ERP | APPro ERP da BraVo",
 }

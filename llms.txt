@@ -18,7 +18,7 @@
 - APPro ERP: https://autopartespro.com/appro-erp.html
 - ScanPro: https://autopartespro.com/scanpro.html
 - SophIA: https://autopartespro.com/sophia.html
-- BMP: https://autopartespro.com/bmp.html
+- BMP (CRM, marketing y fidelización): https://autopartespro.com/appro.html#bmp
 - Precios por país: https://autopartespro.com/precios.html
 - Soluciones por tipo de negocio: https://autopartespro.com/soluciones.html
 - Casos de éxito: https://autopartespro.com/casos-de-exito.html
