@@ -15,8 +15,15 @@ FLAG_ES = '<svg viewBox="0 0 30 20" width="26" height="18" aria-hidden="true"><r
 FLAG_BR = '<svg viewBox="0 0 30 20" width="26" height="18" aria-hidden="true"><rect width="30" height="20" rx="3" fill="#009B3A"/><path d="M15 2.6 27 10 15 17.4 3 10z" fill="#FEDF00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6 9.2c2.9-.5 6.1.1 8.8 1.6" stroke="#fff" stroke-width=".9" fill="none"/></svg>'
 RUEDA = '<svg class="rueda" viewBox="0 0 600 600" aria-hidden="true" fill="none" stroke="{c}"><circle cx="300" cy="300" r="270" stroke-width="54" stroke-dasharray="20 9"></circle><circle cx="300" cy="300" r="222" stroke-width="26" stroke-dasharray="46 7"></circle><circle cx="300" cy="300" r="196" stroke-width="10" stroke-dasharray="12 12"></circle><circle cx="300" cy="300" r="150" stroke-width="3"></circle><circle cx="300" cy="300" r="104" stroke-width="22" stroke-dasharray="54 28"></circle></svg>'
 
-SOL = [("appro-erp.html", "APPro ERP", "Sistema integral para el posventa"), ("bmp.html", "BMP", "Marketing automatizado"),
-       ("https://bravodigitalsolutions.net/bravo-boxes.html", "BraVo Boxes", "Datos convertidos en decisiones")]
+BOXES = "https://bravodigitalsolutions.net/bravo-boxes.html"
+# (enlace, nombre, descripción, tipo): "erp" = producto principal, "fn" = función de APPro ERP, "ext" = producto aparte (pestaña nueva)
+SOL = [("appro-erp.html", "APPro ERP", "Sistema integral para el posventa", "erp"),
+       ("appro.html", "CRM y fidelización", "Clientes, WhatsApp y retorno", "fn"),
+       ("bmp.html", "Marketing BMP", "Campañas automatizadas", "fn"),
+       ("checklist.html", "Checklist digital", "Inspección con fotos e IA", "fn"),
+       ("scanner-de-neumaticos.html", "Scanner de neumáticos", "Desgaste medido con el celular", "fn"),
+       ("sophia.html", "SophIA", "La inteligencia artificial del taller", "fn"),
+       (BOXES, "BraVo Boxes", "Producto aparte: datos convertidos en decisiones", "ext")]
 NAV = [("precios.html", "Precios"), ("casos-de-exito.html", "Casos de éxito"), ("quienes-somos.html", "Quiénes somos"), ("partner.html", "Partner"), ("blog.html", "Blog")]
 
 
@@ -33,8 +40,13 @@ WA_ICO = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2
 
 
 def header(active):
-    sol_act = active in [s[0] for s in SOL]
-    sub = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}<small>{d}</small></a>' for h, t, d in SOL)
+    sol_act = active in [x[0] for x in SOL]
+    def _it(h, t, d, k):
+        ext = ' target="_blank" rel="noopener"' if k == "ext" else ""
+        cur = ' aria-current="page"' if h == active else ""
+        return f'<a class="sub-{k}" href="{h}"{ext}{cur}>{t}{" ↗" if k == "ext" else ""}<small>{d}</small></a>'
+    sub = (_it(*SOL[0]) + '<p class="sub-rotulo">Funciones de APPro ERP</p>'
+           + "".join(_it(*x) for x in SOL if x[3] == "fn") + "".join(_it(*x) for x in SOL if x[3] == "ext"))
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV)
     return f'''<a class="salto" href="#contenido">Ir al contenido</a>
 <header class="cab"><div class="wrap">
@@ -54,13 +66,13 @@ def header(active):
 
 
 def footer():
-    col = lambda t, ls: f'<div><h4>{t}</h4>' + "".join(f'<a href="{h}">{x}</a>' for h, x in ls) + '</div>'
+    col = lambda t, ls: f'<div><h4>{t}</h4>' + "".join(f'<a href="{h}"' + (' target="_blank" rel="noopener"' if h == BOXES else "") + f'>{x}</a>' for h, x in ls) + '</div>'
     return f'''<section class="cierre">{RUEDA.format(c="#fff")}<div class="wrap"><div><h2 class="display">Solicitá una demo</h2><p>Todo lo que necesita un centro de servicios, en un solo lugar. Con el respaldo de BraVo.</p></div>
 <div class="botones"><a class="btn btn-blanco" href="{DEMO}">Solicitá una demo</a><a class="btn btn-linea-blanca" href="{WA}">Consultá por WhatsApp</a></div></div></section>
 <footer class="pie"><div class="wrap">
 <div class="pie-cols">
 <div><img src="{LOGO_ERP_B}" alt="APPro ERP" width="128" height="52" style="margin-bottom:14px"><p>Software de centros de servicio automotriz. Con el respaldo de BraVo Digital Solutions.</p><a href="mailto:contact@bravosm.com" style="margin-top:10px;font-weight:700">contact@bravosm.com</a></div>
-{col("Soluciones", [(h, t) for h, t, d in SOL] + [("soluciones.html", "Todas las soluciones"), ("scanner-de-neumaticos.html", "Scanner de llantas"), ("checklist.html", "Checklist digital")])}
+{col("Soluciones", [(h, t) for h, t, d, k in SOL] + [("soluciones.html", "Todas las soluciones")])}
 {col("Empresa", NAV + [("testimonios.html", "Testimonios"), ("bravo-academy.html", "BraVo Academy")])}
 {col("Clientes", [(SISTEMA, "Ingresar a APPro ERP"), ("videos-tutoriales.html", "Videos tutoriales"), ("actualizacion-appro-ia.html", "Actualización APPro IA"), (DEMO, "Solicitud de demo"), (WA, "WhatsApp")])}
 {col("Legales", [("aviso-legal.html", "Aviso legal"), ("descargo-de-responsabilidad.html", "Descargo de responsabilidad"), ("privacidad-ue.html", "Privacidad (UE)"), ("privacidad-uk.html", "Privacidad (UK)"), ("privacidad-br.html", "Privacidad (BR)"), ("cookies-ue.html", "Cookies (UE)"), ("cookies-uk.html", "Cookies (UK)"), ("cookies-br.html", "Cookies (BR)")])}

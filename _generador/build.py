@@ -27,11 +27,6 @@ for fn, v in ALL.items():
     with open(OUT + fn, "w") as f:
         f.write(lib2.page(fn, title, "\n".join(body), desc, lang, script))
 
-# appro.html se unificó en APPro ERP: queda una página mínima que redirige (GitHub Pages; en Vercel redirige vercel.json)
-open(OUT + "appro.html", "w").write('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>APPro ERP</title>'
-    '<meta name="robots" content="noindex"><link rel="canonical" href="https://autopartespro.com/appro-erp.html">'
-    '<meta http-equiv="refresh" content="0; url=appro-erp.html"></head><body><p><a href="appro-erp.html">APPro ERP</a></p></body></html>')
-
 rows = "\n".join(f"| {fn} | {v[0]} |" for fn, v in sorted(ALL.items()))
 open(OUT + "README.md", "w").write(f"""# Nuevo sitio APPro ERP
 

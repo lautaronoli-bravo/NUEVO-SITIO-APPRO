@@ -527,3 +527,12 @@ html[data-theme="dark"] .erp-partes .card.oscura{background:#0A2F4D}
 .btn-wa svg{width:22px;height:22px;flex:none}
 .btn-wa svg path{fill:#063A1E}
 @media (hover:hover) and (pointer:fine){.btn-wa:hover{background:#1EBE5A}}
+
+/* ===== Menú Soluciones: APPro ERP + sus funciones + producto aparte ===== */
+.sub-panel{min-width:290px}
+.sub-panel .sub-erp{font-size:1.05rem}
+.sub-rotulo{margin:6px 12px 2px;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rojo)}
+.sub-panel .sub-fn{padding-block:6px}
+.sub-panel .sub-fn small{display:none}
+.sub-panel .sub-ext{margin-top:6px;border-top:1px solid var(--linea);border-radius:0 0 8px 8px}
+@media (max-width:1180px){.cab .sub-rotulo{margin:10px 0 4px 14px}.cab .sub-panel .sub-ext{border-top:0}}

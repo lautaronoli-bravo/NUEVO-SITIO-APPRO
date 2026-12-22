@@ -59,6 +59,11 @@ CHECK_DIF = sec(dos(titulo("Diferencial en el patio", 'Con poco margen en el pro
          + '<div class="grilla g2" style="margin-top:28px">' + stat("+30%", "Facturación") + stat("+40%", "Cotizaciones post-check") + '</div>'
          + botones(btn("Conocé el checklist", "checklist.html", "linea")),
          img("img/app-checklist.jpg", "Checklist digital en la app de APPro ERP")), "gris")
+ERP_CLIENTES = sec(titulo("Clientes", 'Las redes líderes del sector <em>operan con APPro ERP</em>', centro=True)
+     + '<div class="marcas carrusel" data-sin-puntos>' + "".join(img(l, "Logo de cliente") for l in LOGOS) + '</div>'
+     + '<p class="rotulo" style="margin:40px 0 14px;text-align:center">Clientes corporativos</p>'
+     + '<ul class="proveedores">' + "".join(f"<li>{x}</li>" for x in ["Michelin", "Bridgestone", "Bosch Service", "Nexen", "Cooper Tires"]) + '</ul>')
+
 home = [
   hero("BraVo Digital Solutions", '<span class="pre">Gestión inteligente para centros de servicio automotriz</span>APPro <em>ERP</em>',
       "El sistema que cubre todo el flujo administrativo, financiero y comercial del posventa automotriz. Único en Latinoamérica.",
@@ -78,11 +83,8 @@ home = [
          img("2026/12/appro-webinar-app-celulares.webp", "App de APPro ERP en el celular"))
      + '<div class="telefonos carrusel angosto" style="margin-top:40px">' + "".join(img(f"2026/03/{n}-1.png", "Pantalla de la app APPro ERP") for n in [4, 5, 6, 1, 2, 3]) + '</div>', "gris"),
  ERP_FIDEL,
-  sec(titulo("Clientes", 'Las redes líderes del sector <em>operan con APPro ERP</em>', centro=True)
-     + '<div class="marcas carrusel" data-sin-puntos>' + "".join(img(l, "Logo de cliente") for l in LOGOS) + '</div>'
-     + '<p class="rotulo" style="margin:40px 0 14px;text-align:center">Clientes corporativos</p>'
-     + '<ul class="proveedores">' + "".join(f"<li>{x}</li>" for x in ["Michelin", "Bridgestone", "Bosch Service", "Nexen", "Cooper Tires"]) + '</ul>'),
-  sec(dos('<div class="card sombra" style="padding:32px"><p class="rotulo">Testimonio</p><h3 class="cond" style="font-size:2rem;margin:8px 0">Marsili aumentó sus ventas con mensajes de WhatsApp</h3><p>Descubrí cómo Marsili logró potenciar sus ventas al conectar estratégicamente con sus clientes a través de WhatsApp durante fechas comerciales importantes. Una estrategia sencilla, efectiva y escalable.</p>' + botones(btn("Ver testimonio", "casos-de-exito.html")) + '</div>', yt("sUBCGhfJHWw", "Caso Marsili")), "gris"),
+ ERP_CLIENTES,
+ sec(dos('<div class="card sombra" style="padding:32px"><p class="rotulo">Testimonio</p><h3 class="cond" style="font-size:2rem;margin:8px 0">Marsili aumentó sus ventas con mensajes de WhatsApp</h3><p>Descubrí cómo Marsili logró potenciar sus ventas al conectar estratégicamente con sus clientes a través de WhatsApp durante fechas comerciales importantes. Una estrategia sencilla, efectiva y escalable.</p>' + botones(btn("Ver testimonio", "casos-de-exito.html")) + '</div>', yt("sUBCGhfJHWw", "Caso Marsili")), "gris"),
  sec(titulo("Para quién", 'Recomendado para <em>gomerías, lubricentros, talleres y redes</em>')
      + grilla([card("Gomerías", "Escaneá los neumáticos de tus clientes para revisar el estado, emití informes detallados y alertas cuando tengan que hacer el cambio.", "2025/06/Diseno-sin-titulo-1.png", extra=botones(btn("Ver más", "software-para-gomerias.html", "linea"))),
                card("Lubricentros", "Hacé inspecciones en minutos, creá órdenes de servicio y avisale a tus clientes cuándo tienen que regresar.", "2025/06/Diseno-sin-titulo-2.png", extra=botones(btn("Ver más", "software-para-lubricentros.html", "linea"))),
@@ -93,7 +95,38 @@ home = [
 P["index.html"] = ("APPro ERP · Gestión inteligente para centros de servicio automotriz", home, "APPro ERP es el sistema que cubre todo el flujo administrativo, financiero y comercial del posventa automotriz. Único en Latinoamérica.")
 
 # ===================== APPRO =====================
-# appro.html: unificada en APPro ERP (build.py deja una página de redirección)
+
+
+# ===================== CRM Y FIDELIZACIÓN (función de APPro ERP) =====================
+P["appro.html"] = ("CRM y fidelización · APPro ERP", [
+ hero("APPro ERP · CRM y fidelización", '<span class="pre">El CRM de APPro ERP:</span>clientes que <em>vuelven</em>',
+      "Conocé a cada cliente y a su vehículo, cotizá por WhatsApp y automatizá el retorno al taller. El CRM y la fidelización vienen incluidos en APPro ERP.",
+      btn("Solicitá una demo", DEMO) + btn("Consultá por WhatsApp", WA, "linea"), img("2025/08/Diseno-sin-titulo-1.gif", "APPro ERP en acción")),
+ sec(grilla([linea("Clientes y vehículos", "Gestioná la información de tus clientes y sus vehículos en el mismo lugar."),
+             linea("Checklist con SophIA", "Realizá un checklist digital de manera rápida y efectiva con ayuda de SophIA, nuestra asistente de inteligencia artificial."),
+             linea("Recordatorios automáticos", "Automatizá procesos dentro de tu taller y enviá recordatorios automáticos a tus clientes para que sepan cuándo deben regresar.")]), "chica"),
+ sec(dos(titulo("Del ingreso a la firma", 'Poné la patente y <em>se completan solos los datos del cliente</em>') +
+         checks(["Registrá la información de tu cliente y su vehículo con inteligencia artificial.", "Realizá un checklist digital completo con la medición de neumáticos desde cualquier dispositivo móvil.", "Cotizá de manera automática con todos tus métodos de pago.", "Firmá de manera digital las cotizaciones emitidas."]) + '<div class="botones" style="margin-top:24px">' + btn("Solicitá más información", DEMO) + '</div>',
+         img("2025/08/INTELIGENCIA-ARTIFICIAL-1.gif", "SophIA en APPro ERP")), "gris"),
+ sec('<div class="telefonos carrusel angosto">' + "".join(img(f"img/{n}.jpg", a) for n, a in [("app-nueva-orden", "Nueva orden por patente"), ("app-checklist", "Checklist de inspección"), ("app-acciones", "Acciones de la orden"), ("app-firma", "Firma de conformidad")]) + '</div>'
+     + '<div class="dos" style="margin-top:56px"><div>' + img("img/cotizacion-formas-pago.jpg", "Cotización con precios por forma de pago", style="border-radius:12px;box-shadow:var(--sombra)") + '</div><div>' + img("img/precios-por-pago.jpg", "Precios por forma de pago", style="border-radius:12px;box-shadow:var(--sombra)") + '</div></div>'),
+ ERP_FIDEL,
+ ERP_PORTALES,
+ sec(dos(titulo("Retorno", 'APPro ERP te permite medir <em>el retorno</em> sobre la inversión publicitaria', "Con BMP medí tus campañas de Google, Meta y WhatsApp, y aumentá el ticket promedio y las cotizaciones con la herramienta de inspección más eficiente del mercado."),
+         img("2025/09/APPro-SEP25-Original.pptx.png", "Reporte de retorno en APPro ERP")), "azul"),
+ sec(titulo("Etapas", 'Una herramienta para <em>cada momento</em> del cliente')
+     + grilla([card_num("01", "Preventa y prospección", "Registrá la información de tus clientes en minutos y ofrecele un seguimiento comercial."),
+               card_num("02", "Atención en el centro de servicios", "Visualizá y organizá las tareas del centro de servicio con el mejor CRM automotriz."),
+               card_num("03", "Posventa", "Los clientes particulares o flotas podrán acceder al historial de mantenimiento de sus vehículos."),
+               card_num("04", "Reportes", "Reportes automáticos sobre tu negocio, en tiempo real, para tomar mejores decisiones.", True)], "carrusel")),
+ sec(titulo("Módulos", 'Más allá <em>del taller</em>')
+     + grilla([linea("Integraciones", "Integrable con ERP, Mercado Libre, Mercado Pago, Mailchimp, Survey Monkey y otras plataformas que permiten automatizar los procesos."),
+               linea("Marketing digital", "Aumentá las solicitudes de presupuesto y medí el retorno de inversión en marketing."),
+               linea("Gestión de citas", "Permití que tus clientes autogestionen turnos o que los empleados organicen la agenda de manera profesional."),
+               linea("CRM – Prospección", "El equipo comercial podrá gestionar las oportunidades de venta de manera organizada y podrá proyectar el cierre de negocios.")]), "gris"),
+ sec(titulo("Todo en un solo sistema", 'El CRM es parte de <em>APPro ERP</em>', "Taller, ventas, compras y finanzas conectados con tus clientes. Conocé todo lo que incluye.", centro=True)
+     + '<div class="botones" style="justify-content:center">' + btn("Conocé APPro ERP", "appro-erp.html") + btn("Solicitá una demo", DEMO, "linea") + '</div>'),
+], "CRM y fidelización de APPro ERP: clientes y vehículos, cotización por WhatsApp, recordatorios, campañas, encuestas NPS y Mi Garage.")
 
 P["bmp.html"] = ("BMP – Bravo Marketing Platform", [
  hero("BMP · Bravo Marketing Platform", '<span class="pre">Automatización inteligente</span>para fidelizar, <em>comunicar y crecer</em>',
@@ -193,6 +226,7 @@ P["appro-erp.html"] = ("APPro ERP", [
  sec('<p class="recomendado">Recomendado y desarrollado especialmente para <b>gomerías, lubricentros, talleres mecánicos y redes multisucursal</b>.</p>', "chica"),
  ERP_QUE,
  ERP_FRENTES,
+ ERP_CLIENTES,
 
 
 
@@ -237,8 +271,9 @@ P["appro-erp.html"] = ("APPro ERP", [
                card("Componentes de primer nivel", "APPro ERP se apoya en proveedores reconocidos para cada función."),
                card("Hosting incluido en el abono", "Bases de datos, certificados de seguridad y monitoreo de caídas, sin costo adicional.")], "g3")
      + '<p class="rotulo" style="margin:40px 0 14px;text-align:center">Proveedores con los que trabajamos</p>' + PROV, "gris"),
- sec(titulo("Planes · Argentina", 'Cada plan, <em>en dos partes</em>: software y soporte ERP', centro=True)
-     + ERP_PLANES, "gris", id_="planes"),
+ sec(titulo("Planes", 'Qué incluye <em>cada plan</em>', centro=True) + ERP_TABLA
+     + '<p class="erp-nota">Cada plan incluye todo lo del anterior. ERP Corporativo suma automatizaciones y personalizaciones a la medida de cada empresa, con alcance definido por contrato.</p>'
+     + '<div class="botones" style="justify-content:center;margin-top:24px">' + btn("Ver precios", "precios.html") + '</div>', "gris", id_="planes"),
  ERP_ACOMP,
  sec(titulo("Próximo paso", 'Llevemos tu centro de servicios <em>al siguiente nivel</em>', "Agendemos una demostración de APPro ERP con tus propios procesos.", centro=True)
      + botones(btn("Solicitá una demo", DEMO), btn("Consultá por WhatsApp", WA, "linea")), "gris"),
