@@ -7,7 +7,7 @@ Sitio estático (HTML + CSS, sin build). Se publica con GitHub Pages desde `main
 Las imágenes, fotos del equipo y videos del WordPress anterior están copiados en `img/wp/` (misma estructura de carpetas que `wp-content/`);
 las capturas de `img/` vienen de la carpeta de Drive de APPro ERP, con los datos de clientes difuminados.
 
-## Páginas (46)
+## Páginas (50)
 | Archivo | Título |
 |---|---|
 | actualizacion-appro-ia.html | Actualización a APPro IA 2.5 |
@@ -33,7 +33,9 @@ las capturas de `img/` vienen de la carpeta de Drive de APPro ERP, con los datos
 | cookies-br.html | Política de cookies (BR) |
 | cookies-ue.html | Política de cookies (UE) |
 | cookies-uk.html | Política de cookies (UK) |
+| cotizaciones-y-ordenes.html | Cotizaciones y órdenes de servicio |
 | descargo-de-responsabilidad.html | Descargo de responsabilidad |
+| facturacion-y-cuentas-corrientes.html | Facturación y cuentas corrientes |
 | gracias.html | Gracias por tu contacto |
 | index.html | APPro ERP · Gestión inteligente para centros de servicio automotriz |
 | lanzamiento-appro-2-6.html | APPro 2.6 — Lanzamiento para talleres |
@@ -54,7 +56,9 @@ las capturas de `img/` vienen de la carpeta de Drive de APPro ERP, con los datos
 | solicitud-de-demo.html | Solicitud de demo |
 | soluciones.html | Soluciones |
 | sophia.html | SophIA – IA automotriz |
+| stock-e-inventario.html | Stock e inventario |
 | testimonios.html | Testimonios |
+| turnos-recordatorios-y-reportes.html | Turnos, recordatorios y reportes |
 | videos-tutoriales.html | Videos tutoriales |
 
 ## Pendientes

@@ -35,6 +35,10 @@ RUEDA = '<svg class="rueda" viewBox="0 0 600 600" aria-hidden="true" fill="none"
 BOXES = "https://bravodigitalsolutions.net/bravo-boxes.html"
 # (enlace, nombre, descripción, tipo): "erp" = producto principal, "fn" = función de APPro ERP, "ext" = producto aparte (pestaña nueva)
 SOL = [("appro-erp.html", "APPro ERP", "Sistema integral para el posventa", "erp"),
+       ("cotizaciones-y-ordenes.html", "Cotizaciones y órdenes", "Opciones, formas de pago y WhatsApp", "fn"),
+       ("facturacion-y-cuentas-corrientes.html", "Facturación y cuentas corrientes", "Cobranzas, pagos y tesorería", "fn"),
+       ("stock-e-inventario.html", "Stock e inventario", "Por sucursal y depósito, con compras con IA", "fn"),
+       ("turnos-recordatorios-y-reportes.html", "Turnos, recordatorios y reportes", "Agenda, avisos e indicadores", "fn"),
        ("appro.html", "CRM y fidelización", "Clientes, WhatsApp y retorno", "fn"),
        ("bmp.html", "Marketing BMP", "Campañas automatizadas", "fn"),
        ("checklist.html", "Checklist digital", "Inspección con fotos e IA", "fn"),

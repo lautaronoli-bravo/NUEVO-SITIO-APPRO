@@ -87,7 +87,7 @@ RESULTADOS = sec(titulo("Resultados", 'Lo que cambia en tu taller con <em>APPro 
     + _tab_panel("cot", "Cotizaciones", '<em>+40%</em> de cotizaciones post-check',
                  "Presupuestos rápidos, claros y profesionales. Tu cliente recibe la opción, sus servicios y todas las formas de pago por WhatsApp.",
                  ["Un solo presupuesto con productos, servicios y cada forma de pago", "Del presupuesto a la orden de servicio en un clic", "Medís la conversión: presupuestado, vendido y % de venta"],
-                 ("appro-erp.html", "Conocé APPro ERP"), "img/erp-precios-pago.jpg", "Precios de una opción de la cotización de APPro ERP según cada forma de pago")
+                 ("cotizaciones-y-ordenes.html", "Conocé cotizaciones y órdenes"), "img/erp-precios-pago.jpg", "Precios de una opción de la cotización de APPro ERP según cada forma de pago")
     + _tab_panel("vuelven", "Clientes que vuelven", 'Marketing, WhatsApp oficial y <em>clientes que vuelven</em>',
                  "Recordatorios y campañas automáticas para que cada cliente vuelva al taller cuando le toca.",
                  ['<a href="appro.html">WhatsApp API oficial de Meta</a>: chat integrado y envíos masivos con plantillas aprobadas', '<a href="bmp.html">Marketing BMP</a>: campañas por servicio, vehículo y fecha de compra', "Encuestas NPS y recompensas para activar el retorno"],
@@ -96,7 +96,7 @@ RESULTADOS = sec(titulo("Resultados", 'Lo que cambia en tu taller con <em>APPro 
     + _tab_panel("control", "Control gerencial", 'Informes y auditoría para <em>dirigir el negocio</em>',
                  "Indicadores online de retorno, recurrencia y checklist, por sucursal y por empresa.",
                  ["Ventas, deudores, antigüedad, retenciones y Libro IVA", "Tabla dinámica con 21 dimensiones y 9 medidas", "Auditable: nada se borra, las correcciones son anulaciones con su motivo"],
-                 ("appro-erp.html", "Conocé APPro ERP"), "img/erp-ordenes-zoom.jpg", "Gestión de órdenes en APPro ERP: cada pedido con su estado, servicios y total",
+                 ("turnos-recordatorios-y-reportes.html", "Conocé los reportes"), "img/erp-ordenes-zoom.jpg", "Gestión de órdenes en APPro ERP: cada pedido con su estado, servicios y total",
                  datos=[("+77%", "en ventas post-check")])
     + _tab_panel("compras", "Compras y tesorería", 'Facturas de proveedores <em>cargadas con IA</em>',
                  "SophIA lee las facturas de proveedores desde una foto o PDF y propone la carga para revisar y aprobar.",

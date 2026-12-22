@@ -6,6 +6,7 @@ from pages_a import P as A
 from pages_b import P as B
 from pages_c import P as C
 from pages_d import P as D
+from pages_e import P as E
 import seo
 
 OUT = os.path.dirname(GEN) + "/"
@@ -20,7 +21,7 @@ shutil.copy(GEN + "/ui.js", OUT + "js/ui.js")
 shutil.copy(GEN + "/pais.js", OUT + "js/pais.js")
 shutil.copy(GEN + "/tracking.js", OUT + "js/tracking.js")
 
-ALL = {**A, **B, **C, **D}
+ALL = {**A, **B, **C, **D, **E}
 for fn, v in ALL.items():
     title, body = v[0], v[1]
     desc = seo.DESC.get(fn) or (v[2] if len(v) > 2 and v[2] else "APPro ERP de BraVo · CRM automotriz para centros de servicio.")

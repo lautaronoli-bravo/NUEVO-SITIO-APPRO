@@ -18,6 +18,7 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 - `pages_a.py` — inicio, appro, bmp, scanpro, appro-erp, sophia (incluye la sección animada "Cómo funciona" con el celular).
 - `pages_b.py` — precios (pestañas ar/mx/br/latam), casos de éxito, quiénes somos, partner, blog y notas, demo, gracias, login.
 - `pages_c.py` — testimonios, tutoriales, scanner, checklist, soluciones, lanzamientos, academy y páginas legales.
+- `pages_e.py` — etapa 2, páginas por función con la misma estructura (`pagina()`): cotizaciones-y-ordenes, facturacion-y-cuentas-corrientes, stock-e-inventario y turnos-recordatorios-y-reportes. Van en el menú Producto (`SOL`) y se enlazan entre sí y desde las pestañas del inicio. Sin precios ni contabilidad; textos y cifras de la presentación.
 - `content/` — textos legales y las 11 notas del blog.
 - `site.css` — sistema de diseño (tokens tomados de la landing webinar-neumaticos): `--azul #002B49`, `--azul-2 #0A3A5E`, `--rojo #E31B23`, `--rojo-2 #C3141B`, `--ink #0C2236`, `--texto #33475B`, `--slate #64748B`, `--linea #DCE3EB`, `--gris-1/2/3`. Títulos Barlow Condensed 800 itálica mayúscula; cuerpo Manrope. Menú hamburguesa por debajo de 1180px.
 - `motion.css` / `motion.js` — motion "motorsport": barra tacómetro, revelados `[data-r]`, rueda del hero, contadores, sección "Cómo funciona" con scroll (desktop) y autoplay (mobile). Respeta `prefers-reduced-motion`.
