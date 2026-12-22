@@ -133,11 +133,11 @@ PRES = [("Eduardo Minardi", "Reino Unido", "Ejecutivo con más de 35 años de de
         ("Martín Sacristán", "Argentina", "Operador de centro de servicio automotriz e implementador de CRM.", "2021/07/1551470983126.jpeg"),
         ("Constanza Spinzanti", "Argentina", "Experta en contact center de neumáticos.", "2021/08/coni.png"),
         ("Emilio Diaz", "Argentina", "Experto en contact center de neumáticos.", "2021/07/WhatsApp-Image-2021-07-13-at-17.09.52.jpeg")]
-AWA = "https://api.whatsapp.com/send?phone=541140297293"
+AWA = "https://wa.me/5491141889097"
 P["bravo-academy.html"] = ("BraVo Academy", [
  hero("BraVo Academy", '<span class="pre">El curso de estrategia comercial</span>más completo para la industria <em>del neumático</em>',
       "Cursos de clases semanales. En este curso aprenderás todo lo que necesitás para llevar a tu negocio al próximo nivel: 5 clases de 2 horas, dictadas por expertos en el rubro de neumáticos y digital. Inicio próxima edición: 11 de agosto de 2021.",
-      btn("Inscribirse", "https://bit.ly/BraVoAcademyARG") + btn("Consultas en línea", "https://wa.me/541140297293", "linea"),
+      btn("Inscribirse", "https://bit.ly/BraVoAcademyARG") + btn("Consultas en línea", "https://wa.me/5491141889097", "linea"),
       img("2021/07/New_Website_Blue_Mockup_Instagram_-_Laptop__1_-removebg-preview-480x480-1.png", "BraVo Academy"),
       extra='<p style="margin-top:14px">Introducción y cierre brindados por Eduardo Minardi (Ex Executive Officer Bridgestone Japan, Chairman Americas, USA, Chairman EMEA) y Matías Borges (Ex Sales and Marketing Executive in Bridgestone LATAM).</p>'),
  sec(dos(titulo("¡Llegó el momento de dar el gran salto!", '¡Llegó el momento de <em>dar el gran salto</em>!', "A lo largo de este curso aprenderás a gestionar las ventas y el marketing de tu centro de servicios de manera integral: marketing digital, contenidos, pauta publicitaria, e-commerce, digitalización, gestión del cambio, data analytics y muchas cosas más.")

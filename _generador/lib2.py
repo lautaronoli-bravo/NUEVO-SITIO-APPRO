@@ -6,7 +6,7 @@ WP = "img/wp/uploads/"
 LOGO = WP + "2026/11/image-2.webp"  # isotipo APPro ERP: ícono de la pestaña y mockups
 LOGO_ERP = "img/logo-appro-erp.svg"  # logo APPro ERP para fondo claro
 LOGO_ERP_B = "img/logo-appro-erp-blanco.svg"  # para fondo oscuro
-WA = "https://wa.link/67c1vc"
+WA = "https://wa.me/5491141889097"
 PLAY = "https://play.google.com/store/apps/details?id=com.bravo.appro_app"
 DEMO = "solicitud-de-demo.html"
 CAL = "https://calendly.com/mariela-bravosm"
