@@ -38,6 +38,8 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 - **Header ≤1180px**: logo + botón "Demo" + hamburguesa. El menú abre a pantalla completa; tema e idioma van en la franja de abajo del menú.
 - **WhatsApp**: botón flotante en escritorio (no va en el header); en el celular, barra de acción fija (Demo + WhatsApp). No aparece en demo, gracias y login (`SIN_BARRA` en `lib2.py`).
 - **Hero**: bajadas de más de `LARGA` caracteres se cortan a 3 líneas con "Leer más". La imagen del hero carga sin `lazy`.
+- **Collage** (`collage()` en lib2.py): ventana de escritorio + celular que van pasando capturas, solo CSS; se usa en Precios ("Así se ve APPro ERP"). Capturas de escritorio en `img/erp-*.jpg` (nombres y patentes difuminados).
+- **Logos de clientes**: `img/clientes/*.png`, recortados de la lámina "Clientes" de la presentación (49 redes + 6 corporativos); lista en `CLIENTES_RED` y `CLIENTES_CORP` (pages_a.py). Si llegan los logos oficiales a color de las marcas corporativas, reemplazar esos PNG.
 - **Carruseles**: agregar la clase `carrusel` a una `grilla(...)` (o a `.telefonos`/`.marcas`) la vuelve carrusel con `scroll-snap` solo en mobile. Modificadores: `angosto` (tarjetas al 62%), `data-sin-puntos`, `data-contador` ("Plan 1 de 4").
 - **Precios**: pestañas de región en `.tabs-fijas` (sticky, en la sección `#planes`); en mobile el plan Popular va primero.
 - `img()` pone `width/height` a todas las imágenes locales (`img/`, incluidas las de `img/wp/`).

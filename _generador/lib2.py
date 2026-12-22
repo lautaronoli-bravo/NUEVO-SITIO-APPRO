@@ -9,6 +9,16 @@ LOGO_ERP_B = "img/logo-appro-erp-blanco.svg"  # para fondo oscuro
 WA = "https://wa.me/5491141889097"
 PLAY = "https://play.google.com/store/apps/details?id=com.bravo.appro_app"
 PLAY_ICO = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d=\"M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z\"/></svg>'
+def collage(escritorio, celular, etiqueta):
+    """Collage animado: ventana de escritorio y celular que van pasando capturas (CSS, sin JS)."""
+    def capas(items, clase):
+        n = len(items)
+        return "".join(f'<div class="cl-capa" style="--i:{k};--n:{n}">{img(src, alt)}</div>' for k, (src, alt) in enumerate(items))
+    return (f'<div class="collage" role="img" aria-label="{etiqueta}">'
+            f'<div class="cl-pc"><div class="cl-barra"><i></i><i></i><i></i></div><div class="cl-pantalla">{capas(escritorio, "pc")}</div></div>'
+            f'<div class="cl-cel"><div class="cl-pantalla">{capas(celular, "cel")}</div></div>'
+            '<span class="cl-chip cl-chip-1">Órdenes en tiempo real</span><span class="cl-chip cl-chip-2">App para el técnico</span></div>')
+
 def play_badge(nota=True):
     """Botón Google Play y aclaración de que la app es para clientes con plan."""
     b = f'<a class="badge-play" href="{PLAY}" target="_blank" rel="noopener">{PLAY_ICO}<span><small>Disponible en</small>Google Play</span></a>'

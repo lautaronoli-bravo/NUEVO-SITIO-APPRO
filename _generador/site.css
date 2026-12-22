@@ -658,3 +658,39 @@ html[data-theme="dark"] .telefonos figcaption{color:#E6EEF5}
 .badge-play small{font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .nota-app{margin:12px 0 0;max-width:440px;font-size:.88rem;color:var(--slate)}
 html[data-theme="dark"] .nota-app{color:#A9BBCB}
+
+/* Collage animado "Así se ve APPro ERP" */
+.collage{position:relative;padding:18px 70px 50px 0;isolation:isolate}
+.collage::before{content:"";position:absolute;inset:8% 10% 0 6%;z-index:-1;border-radius:32px;background:radial-gradient(circle at 30% 30%,rgba(227,27,35,.16),transparent 60%),radial-gradient(circle at 80% 70%,rgba(0,43,73,.18),transparent 60%);filter:blur(8px)}
+.cl-pc{border-radius:14px;background:#fff;box-shadow:0 30px 60px -20px rgba(0,43,73,.35),0 0 0 1px var(--linea);overflow:hidden;transform:perspective(1400px) rotateY(-6deg) rotateX(2deg);transition:transform .6s}
+.collage:hover .cl-pc{transform:none}
+.cl-barra{display:flex;gap:6px;padding:9px 12px;background:var(--gris-1,#F4F6F9);border-bottom:1px solid var(--linea)}
+.cl-barra i{width:9px;height:9px;border-radius:50%;background:#DCE3EB}
+.cl-barra i:first-child{background:#FF5F57}.cl-barra i:nth-child(2){background:#FEBC2E}.cl-barra i:nth-child(3){background:#28C840}
+.cl-pantalla{position:relative;overflow:hidden}
+.cl-pc .cl-pantalla{aspect-ratio:16/10}
+.cl-capa{position:absolute;inset:0;opacity:0;animation:cl-pasa calc(var(--n)*3.2s) infinite;animation-delay:calc(var(--i)*3.2s)}
+.cl-capa:first-child{opacity:1}
+.cl-capa img{width:100%;height:100%;object-fit:cover;object-position:top left;max-width:none!important;border-radius:0!important;box-shadow:none!important}
+@keyframes cl-pasa{0%{opacity:0;transform:scale(1.04)}6%{opacity:1;transform:scale(1)}28%{opacity:1}34%{opacity:0}100%{opacity:0}}
+.cl-cel{position:absolute;right:0;bottom:0;width:30%;min-width:120px;padding:7px;border-radius:26px;background:#0C2236;box-shadow:0 24px 50px -14px rgba(0,0,0,.45);animation:cl-flota 6s ease-in-out infinite}
+.cl-cel .cl-pantalla{aspect-ratio:738/1422;border-radius:20px}
+.cl-cel .cl-capa{animation-duration:calc(var(--n)*4s);animation-delay:calc(var(--i)*4s)}
+@keyframes cl-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.cl-chip{position:absolute;z-index:2;padding:8px 14px;border-radius:999px;background:#fff;color:var(--azul);font-weight:800;font-size:.8rem;box-shadow:0 10px 24px -8px rgba(0,43,73,.35);white-space:nowrap}
+.cl-chip::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--rojo);vertical-align:1px}
+.cl-chip-1{top:0;left:-14px}
+.cl-chip-2{bottom:12px;right:calc(30% + 10px)}
+html[data-theme="dark"] .cl-pc{background:#122536;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px #24405A}
+html[data-theme="dark"] .cl-barra{background:#0E1E2C;border-color:#24405A}
+html[data-theme="dark"] .cl-chip{background:#122536;color:#E8EEF4}
+@media (max-width:760px){.collage{padding:14px 40px 40px 0}.cl-chip-1{left:0}.cl-chip{font-size:.72rem;padding:6px 10px}}
+@media (prefers-reduced-motion:reduce){.cl-capa,.cl-cel{animation:none}.cl-capa:not(:first-child){display:none}.cl-pc{transform:none}}
+
+/* Logos de clientes (lámina "Clientes" de la presentación) */
+.marcas-deck{gap:26px 40px}
+.marcas-deck img{height:44px;max-width:150px;filter:none;opacity:.9}
+.marcas-corp{gap:22px 48px}
+.marcas-corp img{height:40px;max-width:150px;filter:none;opacity:1}
+html[data-theme="dark"] .marcas-deck img,html[data-theme="dark"] .marcas-corp img{filter:invert(.92);opacity:.9}
+@media (max-width:760px){.marcas-deck.carrusel img{height:36px;max-width:100%}.marcas-corp{gap:16px 26px}.marcas-corp img{height:30px}}

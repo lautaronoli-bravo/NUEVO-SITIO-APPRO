@@ -59,10 +59,12 @@ CHECK_DIF = sec(dos(titulo("Diferencial en el patio", 'Con poco margen en el pro
          + '<div class="grilla g2" style="margin-top:28px">' + stat("+30%", "Facturación") + stat("+40%", "Cotizaciones post-check") + '</div>'
          + botones(btn("Conocé el checklist", "checklist.html", "linea")),
          img("img/app-checklist.jpg", "Checklist digital en la app de APPro ERP")), "gris")
+CLIENTES_RED = [('tedesco', 'Tedesco Neumáticos'), ('milla', 'Milla'), ('buen-puerto', 'Buen Puerto'), ('paul', 'Neumáticos Paul'), ('calzetta', 'Calzetta Neumáticos'), ('la-esquina', 'La Esquina del Neumático'), ('clebox', 'CleBox'), ('jrp', 'JRP Motors'), ('marsili', 'Marsili Neumáticos'), ('morina', 'Morina'), ('cumbre', 'Cumbre Neumáticos'), ('berelejis', 'Berelejis Neumáticos'), ('alin', 'Al&In'), ('los-mendocinos', 'Elásticos Los Mendocinos'), ('barein', 'Barein'), ('montero', 'Montero Neumáticos'), ('monutti', 'Mecánica Monutti'), ('martinez', 'Martínez Neumáticos'), ('delmenico', 'Delmenico Neumáticos'), ('corven-lanz', "Corven L'Anz"), ('fazio', 'Fazio'), ('gd', 'GD'), ('cyl', 'CyL Neumáticos'), ('litoral', 'Litoral Neumáticos'), ('cornaglia', 'Cornaglia'), ('ferreira', 'Neumáticos Ferreira'), ('rocca', 'Neumáticos Rocca'), ('gv-frenos', 'GV Frenos'), ('forlin', 'Forlin Neumáticos'), ('neumamundo', 'Neumamundo'), ('petrolauquen', 'Petrolauquen'), ('gomeria-central', 'Gomería Central'), ('rb', 'RB Neumáticos'), ('coscolla', 'Neumáticos Coscollá'), ('ater-check', 'Ater Check'), ('pons', 'Neumáticos Pons'), ('der-gummi', 'Der Gummi'), ('la-tuerca', 'La Tuerca Neumáticos'), ('neumarenas', 'Neumarenas'), ('il-cavallino', 'Il Cavallino Wheels'), ('larocca', 'Larocca'), ('austral', 'Austral Gomas'), ('atruck', 'Atruck'), ('antartida', 'Neumáticos Antártida Argentina'), ('auto-equipe', 'Auto Equipe'), ('ferez', 'Ferez'), ('dobboletta', 'Dobboletta Neumáticos'), ('service-point', 'Service Point'), ('giambruni', 'Neumáticos Giambruni')]
+CLIENTES_CORP = [('michelin', 'Michelin'), ('bridgestone', 'Bridgestone'), ('auto-tyre', 'Auto Tyre'), ('bosch-service', 'Bosch Service'), ('nexen', 'Nexen'), ('cooper-tires', 'Cooper Tires')]
 ERP_CLIENTES = sec(titulo("Clientes", 'Las redes líderes del sector <em>operan con APPro ERP</em>', centro=True)
-     + '<div class="marcas carrusel" data-sin-puntos>' + "".join(img(l, "Logo de cliente") for l in LOGOS) + '</div>'
-     + '<p class="rotulo" style="margin:40px 0 14px;text-align:center">Clientes corporativos</p>'
-     + '<ul class="proveedores">' + "".join(f"<li>{x}</li>" for x in ["Michelin", "Bridgestone", "Bosch Service", "Nexen", "Cooper Tires"]) + '</ul>')
+     + '<div class="marcas marcas-deck carrusel" data-sin-puntos>' + "".join(img(f"img/clientes/{a}.png", n) for a, n in CLIENTES_RED) + '</div>'
+     + '<p class="rotulo" style="margin:40px 0 18px;text-align:center">Clientes corporativos</p>'
+     + '<div class="marcas marcas-corp">' + "".join(img(f"img/clientes/{a}.png", n) for a, n in CLIENTES_CORP) + '</div>')
 
 # ---------- Inicio: pestañas por resultado (estilo AutoLeap). Cifras y capturas de la presentación APPro ERP ----------
 def _tab_panel(k, rot, h3, texto, items, enlace, imagen, alt, datos=(), cel=False):
@@ -85,7 +87,7 @@ RESULTADOS = sec(titulo("Resultados", 'Lo que cambia en tu taller con <em>APPro 
     + _tab_panel("cot", "Cotizaciones", '<em>+40%</em> de cotizaciones post-check',
                  "Presupuestos rápidos, claros y profesionales. Tu cliente recibe la opción, sus servicios y todas las formas de pago por WhatsApp.",
                  ["Un solo presupuesto con productos, servicios y cada forma de pago", "Del presupuesto a la orden de servicio en un clic", "Medís la conversión: presupuestado, vendido y % de venta"],
-                 ("appro-erp.html", "Conocé APPro ERP"), "img/tab-cotizaciones.jpg", "Cotización de APPro ERP con productos, servicios y formas de pago")
+                 ("appro-erp.html", "Conocé APPro ERP"), "img/erp-precios-pago.jpg", "Precios de una opción de la cotización de APPro ERP según cada forma de pago")
     + _tab_panel("vuelven", "Clientes que vuelven", 'Marketing, WhatsApp oficial y <em>clientes que vuelven</em>',
                  "Recordatorios y campañas automáticas para que cada cliente vuelva al taller cuando le toca.",
                  ['<a href="appro.html">WhatsApp API oficial de Meta</a>: chat integrado y envíos masivos con plantillas aprobadas', '<a href="bmp.html">Marketing BMP</a>: campañas por servicio, vehículo y fecha de compra', "Encuestas NPS y recompensas para activar el retorno"],
@@ -94,7 +96,7 @@ RESULTADOS = sec(titulo("Resultados", 'Lo que cambia en tu taller con <em>APPro 
     + _tab_panel("control", "Control gerencial", 'Informes y auditoría para <em>dirigir el negocio</em>',
                  "Indicadores online de retorno, recurrencia y checklist, por sucursal y por empresa.",
                  ["Ventas, deudores, antigüedad, retenciones y Libro IVA", "Tabla dinámica con 21 dimensiones y 9 medidas", "Auditable: nada se borra, las correcciones son anulaciones con su motivo"],
-                 ("appro-erp.html", "Conocé APPro ERP"), "img/tab-reportes.jpg", "Tablero de ventas de APPro ERP: sucursales, órdenes y ventas por día",
+                 ("appro-erp.html", "Conocé APPro ERP"), "img/erp-ordenes-zoom.jpg", "Gestión de órdenes en APPro ERP: cada pedido con su estado, servicios y total",
                  datos=[("+77%", "en ventas post-check")])
     + _tab_panel("compras", "Compras y tesorería", 'Facturas de proveedores <em>cargadas con IA</em>',
                  "SophIA lee las facturas de proveedores desde una foto o PDF y propone la carga para revisar y aprobar.",
@@ -278,12 +280,18 @@ ERP_PLANES = (
 P["appro-erp.html"] = ("APPro ERP", [
  hero("APPro ERP", '<span class="pre">Administrá, operá, vendé y fidelizá</span>desde <em>una sola plataforma</em>',
       "APPro ERP es la solución integral de BraVo Digital Solutions para el posventa automotriz: cuentas corrientes, stock, compras, tesorería e informes, conectados con la recepción del taller y con tus clientes. Más de 12 años de experiencia en el rubro.",
-      btn("Solicitá una demo", DEMO) + btn("Ver precios", "precios.html", "linea"), mp4("2025/07/VID-20250730-WA0061.mp4")),
+      btn("Solicitá una demo", DEMO) + btn("Ver precios", "precios.html", "linea"), yt_portada("JvsWRG2dGlY", "APPro ERP en acción", "2025/07/conPlay-scaled.png", "APPro ERP en computadora: reproducir video")),
  sec(grilla([stat("+12", "Años de experiencia vertical"), stat("+800", "Centros de servicio operando"), stat("9", "Países de América Latina y España"),
              stat("+30%", "Incremento de ticket promedio"), stat("+2M", "Órdenes de servicio generadas"), stat("+1,3M", "Clientes creados")], "g3"), "chica"),
  sec('<p class="recomendado">Recomendado y desarrollado especialmente para <b>gomerías, lubricentros, talleres mecánicos y redes multisucursal</b>.</p>', "chica"),
  ERP_QUE,
  ERP_FRENTES,
+ sec(dos(titulo("Órdenes", 'Todas tus órdenes, <em>de un vistazo</em>', "Cada pedido en una tarjeta: vehículo, cliente, servicios, total y estado, de la orden de servicio a la facturación. Filtrá por estado, vendedor, técnico o fecha, y exportá a Excel.")
+         + botones(btn("Solicitá una demo", DEMO)),
+         img("img/erp-ordenes-zoom.jpg", "Gestión de órdenes en APPro ERP: cada pedido con su estado, servicios y total")), "gris"),
+ sec(dos(titulo("Cotizaciones", 'Cotizaciones con opciones <em>y formas de pago</em>', "Armá varias opciones en la misma cotización, por ejemplo dos marcas de neumáticos, y sumá los servicios una sola vez. APPro ERP calcula el total de cada opción según la forma de pago: tarjeta, cuotas, transferencia o efectivo.")
+         + checks(["Bloques de opciones con sus servicios comunes", "Recargos y descuentos por forma de pago, calculados solos", "Se envía al cliente por WhatsApp para que elija"]),
+         img("img/erp-precios-pago.jpg", "Precios de una opción de la cotización de APPro ERP según cada forma de pago"), inv=True)),
  ERP_CLIENTES,
 
 
