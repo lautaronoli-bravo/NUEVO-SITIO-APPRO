@@ -727,3 +727,12 @@ html[data-theme="dark"] .otros-paises h3{color:#E8EEF4}
 html[data-theme="dark"] .fn-ad .antes{background:var(--gris-1)}
 html[data-theme="dark"] .fn-otra{color:#fff}
 .card.oscura .lista-check li{color:#fff}
+
+/* Precios: Software y Soporte ERP más chicas y separadas de los planes */
+.erp-partes{max-width:880px;margin:48px auto 8px;gap:16px}
+.erp-partes .card{padding:20px 24px}
+.erp-partes .card h3{font-size:1.3rem;margin-bottom:2px}
+.erp-partes .card p{font-size:.85rem;margin-bottom:8px}
+.erp-partes .lista-check{font-size:.85rem;gap:4px}
+.erp-partes .lista-check li{gap:8px;margin-bottom:4px}
+.erp-partes .lista-check li::before{width:11px;height:6px;margin-top:6px}
