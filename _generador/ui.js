@@ -10,6 +10,20 @@
 
   /* ---------- menú a pantalla completa ---------- */
   var toggle = document.getElementById('nav'), sub = document.querySelector('.menu .sub');
+  var subs = document.querySelectorAll('.menu details.sub');
+  /* un solo desplegable abierto a la vez; en escritorio se cierran al tocar afuera */
+  subs.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open && !tablet.matches) subs.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (tablet.matches) return;
+    subs.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') subs.forEach(function (d) { if (d.open && !tablet.matches) { d.open = false; d.querySelector('summary').focus(); } });
+  });
   if (toggle) {
     toggle.addEventListener('change', function () {
       if (toggle.checked && tablet.matches && sub) sub.open = true;
@@ -19,6 +33,17 @@
     });
     escuchar(tablet, function (e) { if (!e.matches) { toggle.checked = false; if (sub) sub.open = false; } });
   }
+
+  /* ---------- video con portada: el iframe de YouTube se carga al hacer clic ---------- */
+  document.querySelectorAll('.yt-portada').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = document.createElement('div'); d.className = 'video';
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0';
+      f.title = b.getAttribute('data-titulo'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      d.appendChild(f); b.replaceWith(d); f.focus();
+    });
+  });
 
   /* ---------- "Leer más" en la bajada del hero ---------- */
   document.querySelectorAll('.leer-mas').forEach(function (b) {

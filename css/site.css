@@ -539,3 +539,27 @@ html[data-theme="dark"] .erp-partes .card.oscura{background:#0A2F4D}
 .pila{display:grid;gap:16px}
 .card .cimg.contain[src^="img/red-"],.card .cimg.contain[src^="img/mayoristas"]{background:#F8FAFC;aspect-ratio:auto;max-height:none}
 html[data-theme="dark"] .pila .card,html[data-theme="dark"] img[src$="areas-taller.jpg"],html[data-theme="dark"] .card .cimg.contain[src^="img/red-"],html[data-theme="dark"] .card .cimg.contain[src^="img/mayoristas"]{border-radius:12px}
+
+/* Header estilo AutoLeap/Shopmonkey: Producto, Tipos de taller, Precios, Recursos + WhatsApp y demo fijos */
+.sub-panel .sub-fn small{display:block!important}
+.sub-panel .sub-fn{padding-block:8px}
+.sub-con-desc{min-width:300px}
+.cab-wa{display:none}
+@media (min-width:1181px){
+.cab .menu .btn-demo{display:inline-flex!important;min-height:44px;padding:10px 16px;font-size:.9rem;white-space:nowrap}
+.demo-flotante{display:none!important}
+.cab-wa{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:9px 14px!important;border-radius:999px;background:#25D366;color:#fff!important;font-weight:800;font-size:.88rem;text-decoration:none;white-space:nowrap}
+.cab-wa:hover{background:#1EBE5A}
+.cab-wa svg{width:18px;height:18px;flex:none}
+.sub-panel{max-height:calc(100vh - 110px);overflow:auto}
+}
+@media (min-width:1181px) and (max-width:1400px){.cab-wa span{display:none}.cab-wa{padding:9px 12px!important}}
+@media (min-width:1181px){.menu>a.cab-wa{background:#25D366!important;color:#fff!important;padding:9px 14px!important}.menu>a.cab-wa:hover{background:#1EBE5A!important}.cab .logo{flex:none}.cab .logo img{width:auto}}
+@media (min-width:1181px) and (max-width:1400px){.menu>a.cab-wa{padding:9px 12px!important}}
+.yt-portada{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:var(--r-m);position:relative}
+.yt-portada img{display:block;width:100%;height:auto;transition:transform .25s}
+.yt-portada:hover img{transform:scale(1.015)}
+.yt-portada:focus-visible{outline:3px solid var(--rojo);outline-offset:4px}
+.hero-media .video{border-radius:var(--r-m);overflow:hidden}
+@media (min-width:1181px){.menu>a.cab-wa{width:44px;height:44px;padding:0!important;justify-content:center}.menu>a.cab-wa span{display:none}.menu>a.cab-wa svg{width:22px;height:22px}
+.menu>a:not(.btn):not(.cab-wa),.menu>details.sub>summary{padding:9px 12px!important}}

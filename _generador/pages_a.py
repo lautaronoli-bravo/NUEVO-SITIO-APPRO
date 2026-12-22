@@ -68,7 +68,7 @@ home = [
   hero("BraVo Digital Solutions", '<span class="pre">Gestión inteligente para centros de servicio automotriz</span>APPro <em>ERP</em>',
       "El sistema que cubre todo el flujo administrativo, financiero y comercial del posventa automotriz. Único en Latinoamérica.",
       btn("Solicitá una demo", DEMO) + btn("Consultá por WhatsApp", WA, "linea"),
-      img("2025/07/conPlay-scaled.png", "APPro ERP en computadora y celular")),
+      yt_portada("JvsWRG2dGlY", "APPro ERP en acción", "2025/07/conPlay-scaled.png", "APPro ERP en computadora: reproducir video")),
   '<div class="franja"><div class="wrap"><p class="rotulo">Trabajamos con</p>' + PROV + '</div></div>',
   sec(grilla([stat("+12", "Años de experiencia vertical"), stat("+800", "Centros de servicio operando"), stat("9", "Países de América Latina y España"),
              stat("+30%", "Incremento de ticket promedio"), stat("+2M", "Órdenes de servicio generadas"), stat("+1,3M", "Clientes creados")], "g3"), "chica"),

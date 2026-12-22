@@ -25,6 +25,19 @@ SOL = [("appro-erp.html", "APPro ERP", "Sistema integral para el posventa", "erp
        ("sophia.html", "SophIA", "La inteligencia artificial del taller", "fn"),
        (BOXES, "BraVo Boxes", "Producto aparte: datos convertidos en decisiones", "ext")]
 NAV = [("precios.html", "Precios"), ("casos-de-exito.html", "Casos de éxito"), ("quienes-somos.html", "Quiénes somos"), ("partner.html", "Partner"), ("blog.html", "Blog")]
+TIPOS = [("software-para-talleres-mecanicos.html", "Talleres mecánicos", "Órdenes, checklist y repuestos"),
+         ("software-para-gomerias.html", "Gomerías", "Neumáticos, stock y scanner"),
+         ("software-para-lubricentros.html", "Lubricentros", "Servicios rápidos y recordatorios"),
+         ("software-para-redes-de-servicio.html", "Redes multisucursal", "Todas las sucursales en una pantalla"),
+         ("software-para-concesionarias.html", "Concesionarias", "Posventa y fidelización")]
+RECURSOS = [("casos-de-exito.html", "Casos de éxito", "Resultados de centros que usan APPro ERP"),
+            ("testimonios.html", "Testimonios", "Lo que dicen nuestros clientes"),
+            ("blog.html", "Blog", "Novedades y buenas prácticas"),
+            ("videos-tutoriales.html", "Videos tutoriales", "Aprendé a usar cada función"),
+            ("bravo-academy.html", "BraVo Academy", "Capacitación para tu equipo"),
+            ("actualizacion-appro-ia.html", "Actualización APPro IA", "Lo nuevo del sistema"),
+            ("quienes-somos.html", "Quiénes somos", "BraVo Digital Solutions"),
+            ("partner.html", "Partner", "Sumate como socio comercial")]
 
 
 def wp(p):
@@ -47,7 +60,12 @@ def header(active):
         return f'<a class="sub-{k}" href="{h}"{ext}{cur}>{t}{" ↗" if k == "ext" else ""}<small>{d}</small></a>'
     sub = (_it(*SOL[0]) + '<p class="sub-rotulo">Funciones de APPro ERP</p>'
            + "".join(_it(*x) for x in SOL if x[3] == "fn") + "".join(_it(*x) for x in SOL if x[3] == "ext"))
-    nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV)
+    def _menu(titulo, items, rotulo=None):
+        act = ' class="activo"' if active in [x[0] for x in items] else ""
+        cuerpo = "".join(_it(h, t, d, "fn") for h, t, d in items)
+        return f'<details class="sub"><summary{act}>{titulo}</summary><div class="sub-panel sub-con-desc">{cuerpo}</div></details>'
+    nav = (_menu("Tipos de taller", TIPOS) + f'<a href="precios.html"{" aria-current=\"page\"" if active == "precios.html" else ""}>Precios</a>'
+           + _menu("Recursos", RECURSOS))
     return f'''<a class="salto" href="#contenido">Ir al contenido</a>
 <header class="cab"><div class="wrap">
 <a class="logo" href="index.html" aria-label="APPro ERP, inicio"><img class="logo-claro" src="{LOGO_ERP}" alt="APPro ERP" width="108" height="44"><img class="logo-oscuro" src="{LOGO_ERP_B}" alt="" width="108" height="44" style="display:none"></a>
@@ -55,9 +73,10 @@ def header(active):
 <input type="checkbox" id="nav" class="nav-toggle" aria-label="Abrir menú">
 <label for="nav" class="burger" aria-hidden="true"><svg class="ico-abrir" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico-cerrar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></label>
 <nav class="menu" aria-label="Principal">
-<details class="sub"><summary{' class="activo"' if sol_act else ''}>Soluciones</summary><div class="sub-panel">{sub}</div></details>
+<details class="sub"><summary{' class="activo"' if sol_act else ''}>Producto</summary><div class="sub-panel">{sub}</div></details>
 {nav}
 <a class="btn btn-sistema" href="{SISTEMA}" target="_blank" rel="noopener">Ingresar a APPro ERP <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+<a class="cab-wa" href="{WA}" aria-label="Escribinos por WhatsApp">{WA_ICO}<span>WhatsApp</span></a>
 <a class="btn btn-rojo btn-demo" href="{DEMO}">Solicitá una demo</a>
 </nav>
 <button type="button" class="tema" aria-label="Modo oscuro" aria-pressed="false" title="Modo oscuro"><svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -243,6 +262,12 @@ def dos(a, b, inv=False):
 
 def yt(vid, title="Video"):
     return f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{_h.escape(title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
+
+
+def yt_portada(vid, title, imagen, alt):
+    """Imagen con botón de play; el reproductor de YouTube se carga recién al hacer clic."""
+    return (f'<button type="button" class="yt-portada" data-yt="{vid}" data-titulo="{_h.escape(title)}" aria-label="Reproducir video: {_h.escape(title)}">'
+            f'{img(imagen, alt)}</button>')
 
 
 def mp4(src, poster=None):
