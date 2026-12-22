@@ -121,17 +121,17 @@
     },
     {
       "source": "/scanpro{/}?",
-      "destination": "/scanpro.html",
+      "destination": "/appro-erp.html",
       "permanent": true
     },
     {
       "source": "/scanpro-new{/}?",
-      "destination": "/scanpro.html",
+      "destination": "/appro-erp.html",
       "permanent": true
     },
     {
       "source": "/scanner-de-neumaticos{/}?",
-      "destination": "/scanner-de-neumaticos.html",
+      "destination": "/appro-erp.html",
       "permanent": true
     },
     {
@@ -181,7 +181,7 @@
     },
     {
       "source": "/scanpro-registro{/}?",
-      "destination": "/scanpro.html",
+      "destination": "/appro-erp.html",
       "permanent": true
     },
     {
