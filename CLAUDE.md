@@ -51,7 +51,8 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 - `_generador/tracking.js` (se copia a `js/tracking.js`): aviso de cookies propio (ES/PT) y carga de etiquetas **solo con consentimiento**, guardado en `localStorage` (`appro-consent`). "Configurar cookies" en el pie lo reabre (`[data-cookies]`).
 - Estadísticas: Hotjar 2519760, Yandex Metrica 83423674 y Google Tag Manager (consent mode `analytics_storage`). Marketing: Meta Pixel 1760549641174044, Perfit y GTM (`ad_storage`). GTM: los tres contenedores del WordPress (GTM-PF42HH75, GTM-P3DXNCNZ, GTM-KPT3RRB).
 - La verificación de dominio de Meta va en el `<head>` de todas las páginas. El Universal Analytics viejo (UA-205254467-1) no se pasó: Google ya no lo procesa.
-- Conversions API de Meta (eventos desde el servidor) no está: necesitaría una función de Vercel con el token en una variable de entorno.
+- **Conversions API de Meta**: función de Vercel `api/meta-evento.js` (Node.js 20, sin dependencias; Vercel no ejecuta .NET). Eventos `PageView`, `Contact` (clic en WhatsApp) y `Lead` (demo o Calendly), solo con consentimiento de Marketing. El navegador manda el mismo `event_id` al Pixel y a la función, y Meta deduplica. A Meta van: evento, event_id, URL, hora, IP, navegador y cookies `_fbp`/`_fbc`; nunca nombre, email ni teléfono. Solo acepta esos tres eventos y orígenes autopartespro.com o *.vercel.app. Variables en Vercel: `META_CAPI_TOKEN` (obligatoria, secreta), `META_TEST_EVENT_CODE`, `META_PIXEL_ID`, `META_GRAPH_VERSION` (por defecto v24.0). Sin token responde 503 y el Pixel sigue funcionando solo. En GitHub Pages no existe.
+- "Trabajamos con": logos en `img/socios/` (AWS, Microsoft, Odoo, Meta, Claude), armados desde los paquetes `simple-icons`, `devicon` y `@lobehub/icons-static-svg`.
 
 ## Pendiente
 1. Formularios con destino propio (CRM o API de la compañía) si se quiere volver a captar datos en la web. Hoy se contacta por Calendly o WhatsApp.

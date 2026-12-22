@@ -73,11 +73,36 @@
         script('https://connect.facebook.net/en_US/fbevents.js');
       })(window);
       window.fbq('init', IDS.metaPixel);
-      window.fbq('track', 'PageView');
+      evento('PageView');
       /* Perfit (suscripción por email) */
       script(IDS.perfit);
     }
   }
+
+  /* ---------- eventos de Meta: Pixel (navegador) + Conversions API (servidor, /api/meta-evento) ----------
+     Los dos llevan el mismo event_id y Meta los cuenta una sola vez. Solo con consentimiento de Marketing.
+     La función de Vercel solo existe en autopartespro.com y en los deploys de Vercel (no en GitHub Pages). */
+  var CAPI = /(^|\.)autopartespro\.com$|\.vercel\.app$/.test(location.hostname);
+  function cookie(n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : undefined; }
+  function idEvento() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2); }
+  function evento(nombre) {
+    var c = leer(); if (!c || !c.mkt) return;
+    var id = idEvento();
+    if (window.fbq) window.fbq('track', nombre, {}, { eventID: id });
+    if (!CAPI || !window.fetch) return;
+    try {
+      fetch('/api/meta-evento', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ event_name: nombre, event_id: id, event_source_url: location.href.split('#')[0], fbp: cookie('_fbp'), fbc: cookie('_fbc') }) })
+        .catch(function () {});
+    } catch (e) {}
+  }
+  /* Contact: botones de WhatsApp · Lead: solicitud de demo y agenda de Calendly */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href');
+    if (/wa\.me\/|api\.whatsapp\.com|wa\.link\//.test(h)) evento('Contact');
+    else if (/solicitud-de-demo\.html|calendly\.com\//.test(h)) evento('Lead');
+  }, true);
 
   /* ---------- aviso ---------- */
   var caja;

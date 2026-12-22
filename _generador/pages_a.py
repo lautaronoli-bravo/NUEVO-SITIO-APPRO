@@ -3,7 +3,7 @@ from lib2 import *
 P = {}
 
 # ===================== HOME =====================
-PROV = '<ul class="proveedores">' + "".join(f"<li>{x}</li>" for x in ["AWS", "Microsoft", "Odoo", "MailChimp", "Meta", "Anyline", "Claude"]) + '</ul>'
+PROV = '<ul class="proveedores proveedores-logos">' + "".join(f'<li>{img(f"img/socios/{a}.svg", n)}</li>' for a, n in [("aws", "AWS"), ("microsoft", "Microsoft"), ("odoo", "Odoo"), ("meta", "Meta"), ("claude", "Claude")]) + '</ul>'
 BP = '<div class="barra-pasos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
 PROCESO = f'''<section class="sec gris proceso" aria-labelledby="proc-t"><div class="wrap">
 <div>{titulo("Cómo funciona", 'Del ingreso al <em>próximo turno</em>', "Así trabaja un centro de servicios con APPro ERP, de la recepción del vehículo al recordatorio del próximo servicio.").replace('<h2 class="display">', '<h2 class="display" id="proc-t">')}
