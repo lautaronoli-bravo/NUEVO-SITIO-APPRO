@@ -1,7 +1,7 @@
 import sys, os, json
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "content"))
 from lib2 import *
-from pages_a import ERP_PLANES, ERP_PLANES_MX, ERP_PLANES_LATAM
+from pages_a import COLLAGE_ERP, ERP_PLANES, ERP_PLANES_MX, ERP_PLANES_LATAM
 from posts1 import POSTS1
 from posts2 import POSTS2
 from posts3 import POSTS3
@@ -62,9 +62,7 @@ P["precios.html"] = ("Precios", [
  sec('<div class="tabs-fijas">' + tabs + '</div>' + panels + '<p class="peque" style="margin-top:28px">Los precios varían por regiones debido a las diferentes integraciones con fuentes de datos locales y normativas de uso de datos.</p>', "gris", id_="planes"),
  sec(dos(titulo("El sistema", 'Así se ve <em>APPro ERP</em>', "Órdenes, cotizaciones, cobros y clientes en la misma plataforma, en todos los planes. Te lo mostramos en una demo con los datos de tu taller.")
          + botones(btn("Solicitá una demo", DEMO), btn("Conocé APPro ERP", "appro-erp.html", "linea")),
-         collage([("img/erp-ordenes-zoom.jpg", "Gestión de órdenes en APPro ERP"), ("img/erp-precios-pago.jpg", "Precios de la cotización según la forma de pago"), ("img/tab-reportes.jpg", "Tablero de ventas de APPro ERP"), ("img/tab-fidelizacion.jpg", "Fidelización de clientes en APPro ERP")],
-                 [("img/app-checklist.jpg", "Checklist en la app"), ("img/app-acciones.jpg", "Acciones de la orden en la app"), ("img/app-firma.jpg", "Firma del cliente en la app")],
-                 "Capturas de APPro ERP en la computadora y en la app del celular")), "gris"),
+         COLLAGE_ERP), "gris"),
 ], "Planes APPro ERP para Argentina (Digital+, Smart, Vision y Corporativo) y planes Digital, Smart y Vision para México y Brasil.", TAB_JS)
 
 # ===================== CASOS =====================

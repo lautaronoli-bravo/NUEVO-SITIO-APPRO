@@ -59,6 +59,12 @@ CHECK_DIF = sec(dos(titulo("Diferencial en el patio", 'Con poco margen en el pro
          + '<div class="grilla g2" style="margin-top:28px">' + stat("+30%", "Facturación") + stat("+40%", "Cotizaciones post-check") + '</div>'
          + botones(btn("Conocé el checklist", "checklist.html", "linea")),
          img("img/app-checklist.jpg", "Checklist digital en la app de APPro ERP")), "gris")
+# Collage animado con pantallas de APPro ERP web y de la app: hero del inicio y "Así se ve APPro ERP" en Precios.
+COLLAGE_ERP = collage([("img/erp-ordenes-zoom.jpg", "Gestión de órdenes en APPro ERP"), ("img/erp-precios-pago.jpg", "Precios de la cotización según la forma de pago"),
+                       ("img/tab-cotizaciones.jpg", "Cotización de APPro ERP con una opción, sus servicios y todas las formas de pago"), ("img/tab-compras.jpg", "Carga de comprobantes de compra en APPro ERP")],
+                      [("img/app-checklist.jpg", "Checklist en la app"), ("img/app-acciones.jpg", "Acciones de la orden en la app"), ("img/app-firma.jpg", "Firma del cliente en la app")],
+                      "Capturas de APPro ERP en la computadora y en la app del celular")
+
 CLIENTES_RED = [('tedesco', 'Tedesco Neumáticos'), ('milla', 'Milla'), ('buen-puerto', 'Buen Puerto'), ('paul', 'Neumáticos Paul'), ('calzetta', 'Calzetta Neumáticos'), ('la-esquina', 'La Esquina del Neumático'), ('clebox', 'CleBox'), ('jrp', 'JRP Motors'), ('marsili', 'Marsili Neumáticos'), ('morina', 'Morina'), ('cumbre', 'Cumbre Neumáticos'), ('berelejis', 'Berelejis Neumáticos'), ('alin', 'Al&In'), ('los-mendocinos', 'Elásticos Los Mendocinos'), ('barein', 'Barein'), ('montero', 'Montero Neumáticos'), ('monutti', 'Mecánica Monutti'), ('martinez', 'Martínez Neumáticos'), ('delmenico', 'Delmenico Neumáticos'), ('corven-lanz', "Corven L'Anz"), ('fazio', 'Fazio'), ('gd', 'GD'), ('cyl', 'CyL Neumáticos'), ('litoral', 'Litoral Neumáticos'), ('cornaglia', 'Cornaglia'), ('ferreira', 'Neumáticos Ferreira'), ('rocca', 'Neumáticos Rocca'), ('gv-frenos', 'GV Frenos'), ('forlin', 'Forlin Neumáticos'), ('neumamundo', 'Neumamundo'), ('petrolauquen', 'Petrolauquen'), ('gomeria-central', 'Gomería Central'), ('rb', 'RB Neumáticos'), ('coscolla', 'Neumáticos Coscollá'), ('ater-check', 'Ater Check'), ('pons', 'Neumáticos Pons'), ('der-gummi', 'Der Gummi'), ('la-tuerca', 'La Tuerca Neumáticos'), ('neumarenas', 'Neumarenas'), ('il-cavallino', 'Il Cavallino Wheels'), ('larocca', 'Larocca'), ('austral', 'Austral Gomas'), ('atruck', 'Atruck'), ('antartida', 'Neumáticos Antártida Argentina'), ('auto-equipe', 'Auto Equipe'), ('ferez', 'Ferez'), ('dobboletta', 'Dobboletta Neumáticos'), ('service-point', 'Service Point'), ('giambruni', 'Neumáticos Giambruni')]
 CLIENTES_MX = [('polyllantas', 'Polyllantas'), ('tanajara', 'Auto Partes Tanajara'), ('pongollantas', 'Pongollantas'), ('goller', 'Goller'), ('astrollantas', 'Astrollantas'), ('hiperllantas-bajio', 'Hiperllantas Bajío'),
                ('tersa', 'Tersa Llantas & Car Service'), ('55-drp', '55 DRP'), ('dyna-mate', 'Dyna-Mate centros de servicio'), ('grupo-bavi', 'Grupo Bavi'), ('najar', 'Najar Auto Service'), ('autocentro-guzman', 'Autocentro Guzmán'),
@@ -149,7 +155,7 @@ home = [
   hero("BraVo Digital Solutions", '<span class="pre">Gestión inteligente para centros de servicio automotriz</span>APPro <em>ERP</em>',
       "El sistema que cubre todo el flujo administrativo, financiero y comercial del posventa automotriz. Único en Latinoamérica.",
       btn("Solicitá una demo", DEMO) + btn("Consultá por WhatsApp", WA, "linea"),
-      img("img/hero-bmp.jpg", "Marketing Platform BMP de APPro ERP: campañas por WhatsApp con mensajes enviados y retorno en ventas")),
+      COLLAGE_ERP),
   '<div class="franja"><div class="wrap"><p class="rotulo">Trabajamos con</p>' + PROV + '</div></div>',
   sec(grilla([stat("+12", "Años de experiencia vertical"), stat("+800", "Centros de servicio operando"), stat("9", "Países de América Latina"),
              stat("+30%", "Incremento de ticket promedio"), stat("+2M", "Órdenes de servicio generadas"), stat("+1,3M", "Clientes creados")], "g3"), "chica"),

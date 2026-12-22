@@ -63,7 +63,7 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 ## Tarjeta al compartir (Open Graph)
 - `page()` (lib2.py) pone og:title, og:description, og:url, og:image (`img/og-es.jpg`, 1200×630) y `summary_large_image`. En `pt/`, `apply.py` los pasa a portugués: título traducido, descripción de `DESC_PT` (seo.py), `img/og-pt.jpg`, `og:locale` pt_BR.
 - `SITE_URL` (lib2.py) es la dirección pública para las URLs absolutas: hoy GitHub Pages; **al pasar el DNS, cambiarla a https://autopartespro.com** y volver a construir.
-- Inicio: el hero muestra la captura de BMP (`img/hero-bmp.jpg`) en español y portugués; el video queda en la página APPro ERP.
+- Inicio: el hero muestra el collage animado `COLLAGE_ERP` (pages_a.py), el mismo de Precios: pantallas de APPro ERP web y de la app. El video queda en la página APPro ERP.
 
 ## Versión por país
 - `_generador/pais.js` (se copia a `js/pais.js`): grupos `ar`, `mx`, `br` y `latam` (cualquier otro país). Detección: función de Vercel `api/pais.js` (devuelve solo el código del encabezado `x-vercel-ip-country`, sin registrar nada); en GitHub Pages o si falla, zona horaria e idioma del navegador. Se guarda solo el código en `localStorage` (`appro-pais`).
