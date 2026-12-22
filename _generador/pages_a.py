@@ -40,8 +40,8 @@ PROCESO = f'''<section class="sec gris proceso" aria-labelledby="proc-t"><div cl
 </div></section>'''
 LOGOS = ["2023/09/logo_00%02d_Capa-%d.jpg" % (n, n + 1) for n in [12, 11, 10, 9, 7, 2, 1, 0, 24, 23, 21, 20, 19, 18, 17, 16, 15]]
 home = [
- hero("", '<span class="pre">Gestión inteligente para</span>centros de servicio <em>automotriz</em>',
-      "APPro es una plataforma integral para centros de servicio que permite a propietarios, gerentes y técnicos gestionar todas sus operaciones desde un solo lugar, optimizando procesos, mejorando la productividad y facilitando la administración comercial con herramientas avanzadas y fáciles de usar.",
+ hero("BraVo Digital Solutions", '<span class="pre">Gestión inteligente para centros de servicio automotriz</span>APPro <em>ERP</em>',
+      "El sistema que cubre todo el flujo administrativo, financiero y comercial del posventa automotriz. Único en Latinoamérica.",
       btn("Solicitá una demo", DEMO) + btn("Consultá por WhatsApp", WA, "linea"),
       img("2025/07/conPlay-scaled.png", "APPro en computadora y celular")),
  '<div class="franja"><div class="wrap"><p class="rotulo">Trabajamos con</p>' + PROV + '</div></div>',
@@ -75,7 +75,7 @@ home = [
      + '<p class="rotulo" style="margin:40px 0 14px;text-align:center">Clientes corporativos</p>'
      + '<ul class="proveedores">' + "".join(f"<li>{x}</li>" for x in ["Michelin", "Bridgestone", "Bosch Service", "Nexen", "Cooper Tires"]) + '</ul>'),
 ]
-P["index.html"] = ("APPro de BraVo · Gestión inteligente para centros de servicio automotriz", home, "APPro es una plataforma integral para centros de servicio automotriz: órdenes, cotizaciones, checklist, marketing y ERP en un solo lugar.")
+P["index.html"] = ("APPro ERP · Gestión inteligente para centros de servicio automotriz", home, "APPro ERP es el sistema que cubre todo el flujo administrativo, financiero y comercial del posventa automotriz. Único en Latinoamérica.")
 
 # ===================== APPRO =====================
 P["appro.html"] = ("APPro – CRM para centros de servicio", [

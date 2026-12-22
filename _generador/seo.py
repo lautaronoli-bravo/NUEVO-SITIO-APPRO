@@ -1,7 +1,7 @@
 # SEO por página (auditoría GEO/SEO/CRO, dic 2026). Descripciones de 140-160 caracteres.
 # Solo afirman funciones que ya aparecen en el sitio.
 DESC = {
- "index.html": "APPro es el software para centros de servicio automotriz: órdenes, cotizaciones, checklist digital, WhatsApp y ERP en un solo sistema. Pedí tu demo.",
+ "index.html": "APPro ERP: el sistema que cubre todo el flujo administrativo, financiero y comercial del posventa automotriz. Órdenes, cotizaciones, checklist, WhatsApp y más. Pedí tu demo.",
  "appro.html": "APPro digitaliza la recepción, el checklist, las cotizaciones y la posventa de tu taller. Conocé el sistema en una demo gratis.",
  "appro-erp.html": "APPro ERP: facturación, stock, cuentas corrientes, compras y posventa en un solo sistema para centros de servicio automotriz. Pedí una demo.",
  "scanpro.html": "ScanPro: escáner de neumáticos desde el celular para diagnosticar el desgaste y avisar al cliente. Conocé cómo funciona en una demo.",

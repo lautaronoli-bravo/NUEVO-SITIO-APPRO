@@ -152,9 +152,9 @@ P["gracias.html"] = ("Gracias por tu contacto", [
  hero("Registro recibido", '<span class="pre">Gracias por</span>tu <em>contacto</em>', "Te compartimos la demo de prueba gratis por 30 días. Los datos de acceso te llegan por email.",
       btn("Solicitar reunión", CAL) + btn("Escribinos por WhatsApp", "https://wa.me/541140297293", "linea"), solo=True,
       extra='<p style="margin-top:14px">Para solicitar una reunión con un comercial, hacé clic en el botón y elegí día y horario. También podés escribirnos a <a href="mailto:autopartespro@bravosm.com">autopartespro@bravosm.com</a>.</p>'),
- sec(dos(titulo("Videos", 'Mirá las funcionalidades <em>del sistema</em>', "Podés ver algunos videos de las funcionalidades del sistema en nuestro canal de YouTube.") + botones(btn("Ingresar a APPro", "login.html", "linea"), btn("Ver tutoriales", "videos-tutoriales.html", "linea")), yt("wPipWvVlAp4", "APPro")), "gris"),
+ sec(dos(titulo("Videos", 'Mirá las funcionalidades <em>del sistema</em>', "Podés ver algunos videos de las funcionalidades del sistema en nuestro canal de YouTube.") + botones(btn("Ingresar a APPro ERP", "login.html", "linea"), btn("Ver tutoriales", "videos-tutoriales.html", "linea")), yt("wPipWvVlAp4", "APPro")), "gris"),
 ], "Gracias por tu contacto.")
 
-P["login.html"] = ("Ingresar a APPro", [
- hero("Clientes", '<span class="pre">Ingresar a</span><em>APPro</em>', "Accedé al CRM de APPro con tu usuario y contraseña.", btn("Ingresar a APPro", SISTEMA) + btn("Ver tutoriales", "videos-tutoriales.html", "linea"), solo=True),
-], "Ingresá a APPro.")
+P["login.html"] = ("Ingresar a APPro ERP", [
+ hero("Clientes", '<span class="pre">Ingresar a</span>APPro <em>ERP</em>', "Accedé a APPro ERP con tu usuario y contraseña.", btn("Ingresar a APPro ERP", SISTEMA) + btn("Ver tutoriales", "videos-tutoriales.html", "linea"), solo=True),
+], "Ingresá a APPro ERP.")

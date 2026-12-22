@@ -43,6 +43,7 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 - `img()` pone `width/height` a todas las imágenes locales (`img/`, incluidas las de `img/wp/`).
 - **Contacto**: no hay formularios. `contacto()` (lib2.py) arma un recuadro con "Agendá" (Calendly, `CAL`) y WhatsApp (`WA`); se usa en demo, partner, scanner y el webinar 2.6.
 - **Redirecciones**: `vercel.json` lleva las 75 URLs del WordPress anterior (páginas, notas del blog, categorías, etiquetas y `/wp-content/...`) a las páginas nuevas. Si se agrega o renombra una página, revisar ahí.
+- **Logo**: `img/logo-appro-erp.svg` (fondo claro) y `img/logo-appro-erp-blanco.svg` (fondo oscuro: modo oscuro y pie). Es una reconstrucción vectorial; si llega el original del diseñador, reemplazar esos dos archivos. El ícono de la pestaña sigue siendo el isotipo APPro (`LOGO`).
 - Modo oscuro: `html[data-theme="dark"]` en `site.css`, botón `.tema`, preferencia en `localStorage`.
 
 ## Pendiente

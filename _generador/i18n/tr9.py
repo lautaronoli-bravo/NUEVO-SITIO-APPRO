@@ -74,4 +74,11 @@ T = {
     1815: "Fale com a gente pelo WhatsApp ou agende uma reunião e mostramos o scanner funcionando.",
     1816: "Fale com a gente pelo WhatsApp e enviamos o acesso privado e os lembretes do evento.",
     1817: "Você também pode escrever para",
+    1818: "APPro ERP · Gestão inteligente para centros de serviço automotivo | APPro da BraVo",
+    1819: "Acesse o APPro ERP com seu usuário e senha.",
+    1820: "BraVo Digital Solutions",
+    1821: "O sistema que cobre todo o fluxo administrativo, financeiro e comercial do pós-venda automotivo. Único na América Latina.",
+    1822: "Gestão inteligente para centros de serviço automotivo",
+    1823: "Entrar no APPro ERP",
+    1824: "Entrar no APPro ERP | APPro da BraVo",
 }
