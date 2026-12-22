@@ -130,7 +130,7 @@ home = [
       btn("Solicitá una demo", DEMO) + btn("Consultá por WhatsApp", WA, "linea"),
       yt_portada("ItEV2EPsJEM", "APPro ERP en acción", "2025/07/conPlay-scaled.png", "APPro ERP en computadora: reproducir video")),
   '<div class="franja"><div class="wrap"><p class="rotulo">Trabajamos con</p>' + PROV + '</div></div>',
-  sec(grilla([stat("+12", "Años de experiencia vertical"), stat("+800", "Centros de servicio operando"), stat("9", "Países de América Latina y España"),
+  sec(grilla([stat("+12", "Años de experiencia vertical"), stat("+800", "Centros de servicio operando"), stat("8", "Países de América Latina"),
              stat("+30%", "Incremento de ticket promedio"), stat("+2M", "Órdenes de servicio generadas"), stat("+1,3M", "Clientes creados")], "g3"), "chica"),
  sec('<p class="recomendado">Recomendado y desarrollado especialmente para <b>gomerías, lubricentros, talleres mecánicos y redes multisucursal</b>.</p>'
      + '<div class="botones" style="justify-content:center;margin-top:24px">' + btn("Conocé APPro ERP", "appro-erp.html") + btn("Ver precios", "precios.html", "linea") + '</div>', "chica"),

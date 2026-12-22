@@ -227,4 +227,6 @@ T = {
     839: "País",
     1967: "Outro país",
     1968: "Seu país",
+    1969: "Países da América Latina",
+    1970: "O APPro ERP opera em 8 países da América Latina. Os planos e preços se ajustam a cada mercado pelas integrações locais (faturamento, meios de pagamento e WhatsApp). Escreva para nós e enviamos a proposta para o seu país.",
 }

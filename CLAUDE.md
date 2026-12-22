@@ -16,7 +16,7 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 ## Estructura de `_generador/`
 - `lib2.py` — layout y componentes: `header()`, `footer()`, `page()`, `hero()`, `sec()`, `titulo()`, `btn()`, `card()`, `grilla()`, `faq()`, `form()`, etc. Constantes: `SISTEMA` (https://approcrm.com/), `DEMO`, `WA`, banderas `FLAG_ES`/`FLAG_BR`, SVG `RUEDA`.
 - `pages_a.py` — inicio, appro, bmp, scanpro, appro-erp, sophia (incluye la sección animada "Cómo funciona" con el celular).
-- `pages_b.py` — precios (pestañas ar/mx/es/br/latam), casos de éxito, quiénes somos, partner, blog y notas, demo, gracias, login.
+- `pages_b.py` — precios (pestañas ar/mx/br/latam), casos de éxito, quiénes somos, partner, blog y notas, demo, gracias, login.
 - `pages_c.py` — testimonios, tutoriales, scanner, checklist, soluciones, lanzamientos, academy y páginas legales.
 - `content/` — textos legales y las 11 notas del blog.
 - `site.css` — sistema de diseño (tokens tomados de la landing webinar-neumaticos): `--azul #002B49`, `--azul-2 #0A3A5E`, `--rojo #E31B23`, `--rojo-2 #C3141B`, `--ink #0C2236`, `--texto #33475B`, `--slate #64748B`, `--linea #DCE3EB`, `--gris-1/2/3`. Títulos Barlow Condensed 800 itálica mayúscula; cuerpo Manrope. Menú hamburguesa por debajo de 1180px.

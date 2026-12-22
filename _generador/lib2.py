@@ -307,7 +307,7 @@ def field(label, kind="text", req=True, ph="", options=None):
     s = " *" if req else ""
     r = " required" if req else ""
     if kind == "select":
-        opts = options or ["Argentina", "México", "Brasil", "Chile", "Uruguay", "Paraguay", "Perú", "Colombia", "Ecuador", "Bolivia", "Costa Rica", "Panamá", "España", "Otro"]
+        opts = options or ["Argentina", "México", "Brasil", "Chile", "Uruguay", "Paraguay", "Perú", "Colombia", "Ecuador", "Bolivia", "Costa Rica", "Panamá", "Otro"]
         c = f'<select{r}><option value="">Seleccioná una opción</option>' + "".join(f"<option>{o}</option>" for o in opts) + '</select>'
     elif kind == "textarea":
         c = f'<textarea{r}></textarea>'
