@@ -36,8 +36,9 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 - Antes de un cambio grande: resumir el diseño y esperar confirmación.
 
 ## Mobile (≤760px) y modo oscuro: hechos
-- **Header ≤1180px**: logo + botón "Demo" + hamburguesa. El menú abre a pantalla completa; tema e idioma van en la franja de abajo del menú.
-- **WhatsApp**: botón flotante en escritorio (no va en el header); en el celular, barra de acción fija (Demo + WhatsApp). No aparece en demo, gracias y login (`SIN_BARRA` en `lib2.py`).
+- **Header ≤1180px**: logo + botón "Demo" con borde (no relleno: un solo botón rojo por pantalla) + hamburguesa. El menú abre a pantalla completa; tema e idioma van en la franja de abajo del menú.
+- **WhatsApp**: botón redondo flotante (`.wa`) en escritorio y celular. Sin botón de demo flotante ni barra fija de abajo (se sacaron por agresivas).
+- **Hero en celular (<960px)**: texto, después la imagen o collage y abajo los botones (`order` en site.css).
 - **Hero**: bajadas de más de `LARGA` caracteres se cortan a 3 líneas con "Leer más". La imagen del hero carga sin `lazy`.
 - **Collage** (`collage()` en lib2.py): ventana de escritorio + celular que van pasando capturas, solo CSS; se usa en Precios ("Así se ve APPro ERP"). Capturas de escritorio en `img/erp-*.jpg` (nombres y patentes difuminados).
 - **Logos de clientes**: `img/clientes/*.png`, recortados de la lámina "Clientes" de la presentación (49 redes + 6 corporativos); lista en `CLIENTES_RED` y `CLIENTES_CORP` (pages_a.py). Los 24 de México (`CLIENTES_MX`) y los corporativos a color salen de la lámina 4 de la presentación de México; llevan `data-pais="mx"` y `pais.js` los pone primero para visitantes de México. Si llegan los logos oficiales a color de las marcas corporativas, reemplazar esos PNG.

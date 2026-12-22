@@ -743,4 +743,18 @@ html[data-theme="dark"] .marcas-deck img,html[data-theme="dark"] .marcas-corp im
 .marcas-mas{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:1.4rem;color:var(--slate);white-space:nowrap}
 .erp-precios .erp-mas{display:block;font-size:.72rem;font-weight:600;color:var(--slate);text-decoration:none;line-height:1.2;margin-top:2px}
 
-html[data-theme="dark"] 
+/* Mobile menos agresivo: un solo botón rojo por pantalla */
+@media (max-width:1180px){
+  .cab .cab-demo{background:transparent;color:var(--rojo);border:1.5px solid var(--rojo);box-shadow:none;min-height:40px;padding:6px 14px;font-size:.85rem}
+  .cab .cab-demo:hover{background:var(--rojo);color:#fff}
+  html[data-theme="dark"] .cab .cab-demo{color:#fff;border-color:rgba(255,255,255,.55)}
+}
+@media (max-width:959px){
+  /* hero: texto, después la imagen y abajo los botones */
+  .hero .wrap{gap:0}
+  .hero .wrap>div:first-child{display:contents}
+  .hero .wrap>div:first-child>*{order:0}
+  .hero .hero-media{order:1;margin-top:24px}
+  .hero .wrap>div:first-child>.botones{order:2;margin-top:24px}
+  .hero .wrap>div:first-child>.leer-mas{order:0}
+}

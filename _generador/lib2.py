@@ -142,9 +142,7 @@ SITE_URL = "https://lautaronoli-bravo.github.io/NUEVO-SITIO-APPRO"
 
 def page(fn, title, body, desc="APPro ERP de BraVo · CRM automotriz para centros de servicio.", lang="es", script=""):
     ROBOTS_TAG = '<meta name="robots" content="noindex,follow">' if fn in _NOINDEX else ""
-    DEMO_FLOT = '' if fn in SIN_BARRA else (f'<a class="demo-flotante" href="{DEMO}">Solicitá una demo</a>'
-                 f'<div class="barra-accion" role="region" aria-label="Acciones rápidas"><a class="btn btn-rojo" href="{DEMO}">Solicitá una demo</a>'
-                 f'<a class="btn btn-wa" href="{WA}" aria-label="Escribinos por WhatsApp">{WA_ICO}<span>WhatsApp</span></a></div>')
+    DEMO_FLOT = ''  # sin botón de demo flotante ni barra fija: el WhatsApp flotante (.wa) queda en todas las pantallas
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
