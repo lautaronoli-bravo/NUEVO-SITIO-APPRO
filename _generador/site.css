@@ -743,8 +743,6 @@ html[data-theme="dark"] .marcas-deck img,html[data-theme="dark"] .marcas-corp im
 .marcas-mas{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:1.4rem;color:var(--slate);white-space:nowrap}
 .erp-precios .erp-mas{display:block;font-size:.72rem;font-weight:600;color:var(--slate);text-decoration:none;line-height:1.2;margin-top:2px}
 
-/* Inicio: en español la captura de BMP; en portugués sigue el video */
-html[lang="pt-BR"] .solo-es{display:none}
-html:not([lang="pt-BR"]) .solo-pt{display:none}
-.hero-media .solo-es img{box-shadow:none;border-radius:0;mix-blend-mode:multiply}
-html[data-theme="dark"] .hero-media .solo-es img{mix-blend-mode:normal;border-radius:var(--r-l)}
+/* Inicio: captura de BMP en el hero */
+.hero-media img[src$="hero-bmp.jpg"]{box-shadow:none;border-radius:0;mix-blend-mode:multiply}
+html[data-theme="dark"] .hero-media img[src$="hero-bmp.jpg"]{mix-blend-mode:normal;border-radius:var(--r-l)}

@@ -430,4 +430,5 @@ T = {
     2169: "+ Suporte ERP a orçar",
     2170: "borracharias, lojas de pneus, centros automotivos, troca de óleo, oficinas mecânicas e redes com várias filiais",
     2171: "borracharias, lojas de pneus, centros automotivos, troca de óleo, oficinas e redes",
+    2172: "Marketing Platform BMP do APPro ERP: campanhas pelo WhatsApp com mensagens enviadas e retorno em vendas",
 }
