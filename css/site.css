@@ -704,3 +704,15 @@ html[data-theme="dark"] .otros-paises h3{color:#E8EEF4}
 .pie-pais{display:inline-flex;align-items:center;gap:8px;font-size:.88rem}
 .pie-pais select{font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;cursor:pointer}
 .pie-pais select option{color:#0C2236}
+
+/* Inicio: tarjeta de BraVo Boxes */
+.boxes-card{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding:44px;border-radius:28px;background:#042A4E;color:#D6E0EE;border-top:8px solid #E21F26}
+.boxes-card .rotulo{color:#FF5A5F}
+.boxes-card h2{color:#fff;font-size:clamp(2rem,4vw,3rem);margin:8px 0 14px;line-height:1}
+.boxes-card h2 em{color:#FF5A5F}
+.boxes-mods{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:12px}
+.boxes-mods li{padding-left:16px;border-left:3px solid #E21F26;line-height:1.4}
+.boxes-mods b{display:block;color:#fff}
+.boxes-fig{margin:0}
+.boxes-fig img{width:100%;height:auto;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+@media (max-width:900px){.boxes-card{grid-template-columns:1fr;padding:28px 22px;gap:24px}}

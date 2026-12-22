@@ -124,6 +124,20 @@ APP_PANTALLAS = [("home", "App de APPro ERP: inicio con órdenes, catálogos, cl
                  ("checklist", "App de APPro ERP: checklist de alineación y balanceo"),
                  ("multimedia", "App de APPro ERP: videos y audios de la orden"),
                  ("firma", "App de APPro ERP: firma de conformidad del cliente")]
+# ---------- Inicio: tarjeta de BraVo Boxes (producto aparte). Contenido de su landing; abre en pestaña nueva. Sin precios. ----------
+BOXES_CARD = sec('<div class="boxes-card">'
+    + '<div class="boxes-txt"><p class="rotulo">BraVo Boxes · IA aplicada a la posventa</p>'
+    + '<h2 class="cond">Tu organización, <em>optimizada con IA</em></h2>'
+    + '<p>Una capa de inteligencia sobre tu sistema de gestión: si usás APPro ERP, Boxes lee lo que ya cargás y cada noche te deja los números al día.</p>'
+    + '<ul class="boxes-mods">'
+    + '<li><b>Gestión</b>Tu negocio, medido cada mañana: ventas, ticket, descuentos, stock y retorno de clientes.</li>'
+    + '<li><b>PricePro</b>El precio justo, producto por producto, frente a tu competencia.</li>'
+    + '<li><b>Mercado</b>Qué pasa afuera de tu taller: quién está más barato y dónde estás vos.</li>'
+    + '<li><b>SophIA</b>Preguntale a tu negocio y te responde con tus propios números.</li></ul>'
+    + f'<a class="btn btn-rojo" href="{BOXES}" target="_blank" rel="noopener">Conocé BraVo Boxes <span aria-hidden="true">↗</span></a></div>'
+    + '<figure class="boxes-fig">' + img("img/boxes-gestion.jpg", "Módulo Gestión de BraVo Boxes: indicadores del negocio por sucursal") + '</figure>'
+    + '</div>')
+
 home = [
   hero("BraVo Digital Solutions", '<span class="pre">Gestión inteligente para centros de servicio automotriz</span>APPro <em>ERP</em>',
       "El sistema que cubre todo el flujo administrativo, financiero y comercial del posventa automotriz. Único en Latinoamérica.",
@@ -151,6 +165,7 @@ home = [
                card("Talleres mecánicos", "Creá historiales de vehículo y chequeos digitales integrales, y enviá recordatorios automáticos a tus clientes.", "2025/06/Diseno-sin-titulo-3.png", extra=botones(btn("Ver más", "software-para-talleres-mecanicos.html", "linea"))),
                card("Redes multisucursal", "De un taller a una red: casa central con la visión de toda la red, sucursales sobre la misma plataforma y depósitos con mercadería en movimiento.", "2025/06/Diseno-sin-titulo-4.png", extra=botones(btn("Ver más", "software-para-redes-de-servicio.html", "linea")))], "carrusel"), "gris"),
  ERP_ACOMP,
+ BOXES_CARD,
 ]
 P["index.html"] = ("APPro ERP · Gestión inteligente para centros de servicio automotriz", home, "APPro ERP es el sistema que cubre todo el flujo administrativo, financiero y comercial del posventa automotriz. Único en Latinoamérica.")
 

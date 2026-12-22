@@ -239,4 +239,13 @@ T = {
     1978: "Suporte ERP com 2 horas de suporte. Executivo dedicado, consultoria e indicadores, otimização de processos e melhoria contínua.",
     1979: "Suporte ERP com 2 horas de suporte. Tudo do Smart, mais suporte prioritário e capacitação personalizada.",
     1980: "Usuários ilimitados em todos os planos. Todos os valores são mensais por filial, em pesos mexicanos (M$N) mais impostos, exceto a implantação, que é um pagamento único em pesos mexicanos mais impostos. Personalizações ou alterações: $1,000 M$N mais impostos por hora de desenvolvimento.",
+    1981: "BraVo Boxes · IA aplicada ao pós-venda",
+    1982: "Conheça o BraVo Boxes",
+    1983: "O preço certo, produto por produto, diante da sua concorrência.",
+    1984: "Pergunte ao seu negócio e ele responde com os seus próprios números.",
+    1985: "O que acontece fora da sua oficina: quem está mais barato e onde você está.",
+    1986: "Seu negócio, medido toda manhã: vendas, ticket, descontos, estoque e retorno de clientes.",
+    1987: "Sua organização,",
+    1988: "otimizada com IA",
+    1989: "Uma camada de inteligência sobre o seu sistema de gestão: se você usa o APPro ERP, o Boxes lê o que você já cadastra e toda noite deixa os números em dia.",
 }
