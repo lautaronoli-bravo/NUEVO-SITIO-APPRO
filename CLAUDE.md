@@ -75,7 +75,7 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 - CRM y BMP: una sola página `appro.html` ("CRM, marketing y fidelización BMP"), con la sección de BMP en `#bmp`; `bmp.html` ya no existe y redirige ahí (vercel.json).
 - Scanner de neumáticos (`scanner-de-neumaticos.html`, `scanpro.html`): oculto, sin menú ni enlaces y con noindex (`NOINDEX` en seo.py).
 - Sin página: BraVo Academy y Actualización APPro IA (redirigen a videos tutoriales y APPro ERP). Las landings `software-para-*` existen pero no se enlazan (sin menú "Tipos de taller"). Quiénes somos sin Partners.
-- Logos de clientes: todos en gris; al final del carrusel, "Y más...". Rio Claro (`data-pais="br"`).
+- Logos de clientes: todos en gris, en una marquesina de 3 filas que pasan solas en loop infinito (`marquesina_clientes()` en pages_a.py; se frena al pasar el mouse; con movimiento reducido queda fija con scroll). `pais.js` reparte los del país al principio de cada fila. Rio Claro (`data-pais="br"`).
 - BraVo Academy ya no tiene página: `/bravo-academy` redirige a videos-tutoriales (vercel.json).
 - Selector "País" en el pie para cambiarlo a mano. Videos por idioma: `VIDEO_PT` en `i18n/apply.py`.
 

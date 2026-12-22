@@ -1,3 +1,4 @@
+import re
 from lib2 import *
 
 P = {}
@@ -82,11 +83,23 @@ CLIENTES_MX = [('polyllantas', 'Polyllantas'), ('tanajara', 'Auto Partes Tanajar
                ('llantas-dlago', "Llantas D'Lago"), ('piasa', 'Piasa'), ('eurollantas', 'Eurollantas'), ('servicio-1', 'Cliente de APPro ERP en México'), ('urbe', 'Urbe Speed TuneUp'), ('arizonacars', "Arizona Car's"),
                ('transberra', 'Transberra'), ('llansuser', 'Llansuser Servicio Total'), ('normallantas', 'Normallantas'), ('el-dorado', 'El Dorado'), ('agencia-llantera', 'Agencia Llantera'), ('marcas', 'Marcas Centro de Servicio Automotriz')]
 CLIENTES_CORP = [('michelin', 'Michelin'), ('bridgestone', 'Bridgestone'), ('auto-tyre', 'Auto Tyre'), ('bosch-service', 'Bosch Service'), ('nexen', 'Nexen'), ('cooper-tires', 'Cooper Tires')]
+def marquesina_clientes(filas=3):
+    """Logos de clientes en 3 filas que pasan solas, en loop infinito (alternan dirección).
+    Cada fila tiene dos grupos iguales; el segundo (aria-hidden) completa el loop. pais.js pone primero los del país."""
+    logos = ([img(f"img/clientes/{a}.png", n) for a, n in CLIENTES_RED]
+             + [img(f"img/clientes/{a}.png", n).replace("<img ", '<img data-pais="mx" ', 1) for a, n in CLIENTES_MX]
+             + [img("img/clientes/rio-claro.png", "Rio Claro Pneus").replace("<img ", '<img data-pais="br" ', 1)])
+    html = '<div class="marcas-deck marquesina">'
+    for f in range(filas):
+        grupo = "".join(logos[f::filas])
+        copia = re.sub(r' alt="[^"]*"', ' alt=""', grupo)
+        html += (f'<div class="mq-fila"><div class="mq-pista" style="--n:{len(logos[f::filas])}">'
+                 f'<div class="mq-grupo">{grupo}</div><div class="mq-grupo" aria-hidden="true">{copia}</div></div></div>')
+    return html + '</div>'
+
+
 ERP_CLIENTES = sec(titulo("Clientes", 'Las redes líderes del sector <em>operan con APPro ERP</em>', centro=True)
-     + '<div class="marcas marcas-deck carrusel" data-sin-puntos>' + "".join(img(f"img/clientes/{a}.png", n) for a, n in CLIENTES_RED)
-     + "".join(img(f"img/clientes/{a}.png", n).replace("<img ", '<img data-pais="mx" ', 1) for a, n in CLIENTES_MX)
-     + img("img/clientes/rio-claro.png", "Rio Claro Pneus").replace("<img ", '<img data-pais="br" ', 1)
-     + '<span class="marcas-mas">Y más...</span></div>'
+     + marquesina_clientes()
      + '<p class="rotulo" style="margin:40px 0 18px;text-align:center">Clientes corporativos</p>'
      + '<div class="marcas marcas-corp">' + "".join(img(f"img/clientes/{a}.png", n) for a, n in CLIENTES_CORP) + '</div>')
 

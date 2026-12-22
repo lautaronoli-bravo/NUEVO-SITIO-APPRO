@@ -69,10 +69,19 @@
     }
 
     // Logos de clientes: los del país pasan al principio.
-    var logos = document.querySelectorAll('.marcas-deck img[data-pais="' + pais + '"]');
-    if (logos.length) {
-      var caja = logos[0].parentNode, ini = caja.firstChild;
-      Array.prototype.forEach.call(logos, function (l) { caja.insertBefore(l, ini); });
+    // En la marquesina (3 filas) se reparten al principio de cada fila y se rehace la copia del loop.
+    var filas = document.querySelectorAll('.marquesina .mq-pista');
+    var logos = document.querySelectorAll('.marquesina .mq-grupo:not([aria-hidden]) img[data-pais="' + pais + '"]');
+    if (filas.length && logos.length) {
+      var grupos = Array.prototype.map.call(filas, function (f) { return f.querySelector('.mq-grupo'); });
+      var anclas = grupos.map(function (g) { return g.firstChild; });
+      Array.prototype.forEach.call(logos, function (l, i) { var k = i % grupos.length; grupos[k].insertBefore(l, anclas[k]); });
+      Array.prototype.forEach.call(filas, function (f, k) {
+        var copia = grupos[k].cloneNode(true); copia.setAttribute('aria-hidden', 'true');
+        Array.prototype.forEach.call(copia.querySelectorAll('img'), function (im) { im.alt = ''; });
+        f.replaceChild(copia, f.querySelector('.mq-grupo[aria-hidden]'));
+        f.style.setProperty('--n', grupos[k].children.length);
+      });
     }
 
     var sel = document.querySelector('[data-pais-sel]'); if (sel) sel.value = pais;
