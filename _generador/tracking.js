@@ -82,7 +82,7 @@
       if (reels.length) {
         reels.forEach(function (el) {
           var u = el.getAttribute('data-ig');
-          el.innerHTML = '<blockquote class="instagram-media" data-instgrm-permalink="' + u + '?utm_source=ig_embed" data-instgrm-version="14"><a href="' + u + '" target="_blank" rel="noopener">Instagram</a></blockquote>';
+          el.innerHTML = '<blockquote class="instagram-media" data-instgrm-permalink="' + u + '?utm_source=ig_embed" data-instgrm-version="14" style="width:100%;max-width:540px;min-width:280px;margin:0 auto"><a href="' + u + '" target="_blank" rel="noopener">Instagram</a></blockquote>';
         });
         script('https://www.instagram.com/embed.js');
       }
@@ -91,8 +91,8 @@
       document.querySelectorAll('.li-post[data-li]').forEach(function (el) {
         var urn = el.getAttribute('data-li');
         if (!/^urn:li:(activity|share|ugcPost):[0-9]+$/.test(urn)) return;
-        /* El iframe va dentro de un marco con su propio scroll, que arranca abajo: así se ve el video
-           y el texto de la publicación queda arriba, a un scroll (LinkedIn no deja moverse adentro del iframe). */
+        /* El iframe va dentro de un marco fijo (sin scroll) posicionado en el video:
+           el texto de la publicación queda oculto arriba (LinkedIn no deja moverse adentro del iframe). */
         el.innerHTML = '<div class="li-marco"><iframe src="https://www.linkedin.com/embed/feed/update/' + urn + '" title="LinkedIn" allowfullscreen></iframe></div>';
         var m = el.firstChild, f = m.firstChild;
         /* data-medidas "ancho:alto:inicioVideo,…": el iframe toma el alto real del post y el marco muestra
@@ -104,7 +104,7 @@
             while (i < med.length - 2 && w > med[i + 1][0]) i++;
             var a = med[i], b = med[i + 1] || a, t = b[0] === a[0] ? 0 : Math.max(0, Math.min(1, (w - a[0]) / (b[0] - a[0])));
             var alto = Math.round(a[1] + (b[1] - a[1]) * t), video = Math.round(a[2] + (b[2] - a[2]) * t);
-            f.style.height = (alto + 20) + 'px'; m.style.height = (alto + 20 - video + 12) + 'px';
+            f.style.height = (alto + 20) + 'px'; m.style.height = (alto + 20 - video - 2) + 'px';
           }
           m.scrollTop = m.scrollHeight;
         }

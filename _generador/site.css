@@ -927,11 +927,13 @@ html[data-theme="dark"] .res-ant{background:transparent;color:#fff}
 .eventos .card{display:flex;flex-direction:column}
 .eventos h3{margin:4px 0 10px}
 .eventos .botones{margin:6px 0 18px}
-.eventos .ig-reel{margin-top:auto}
-.eventos .li-post{margin:auto 0 0;width:100%;max-width:none}
+.eventos .card>p:not(.rotulo){min-height:3.2em}
+.eventos .ig-reel{margin:0;width:100%;max-width:none}
+.eventos .ig-reel .instagram-media,.eventos .ig-reel iframe{width:100%!important;max-width:100%!important}
+.eventos .li-post{margin:0;width:100%;max-width:none}
 
 /* LinkedIn: marco con scroll propio que arranca abajo (en el video) */
-.li-marco{height:640px;overflow-y:auto;border-radius:var(--r-m);background:#fff;box-shadow:inset 0 0 0 1px var(--linea);overscroll-behavior:contain}
+.li-marco{height:640px;overflow:hidden;border-radius:var(--r-m);background:#fff;box-shadow:inset 0 0 0 1px var(--linea);overscroll-behavior:contain}
 .li-post .li-marco iframe{height:1100px;border-radius:0}
 .eventos .li-marco{height:520px}
 @media (max-width:760px){.li-marco{height:560px}.eventos .li-marco{height:480px}}
