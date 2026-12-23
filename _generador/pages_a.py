@@ -207,15 +207,18 @@ EVENTOS_BR = sec(titulo("Novedades · Eventos", 'Estuvimos en <em>Expobor, Pirel
       + '<p>En Latin Tyre Expo presentamos el e-commerce integrado con SpiritShop, especialista en el sector automotriz, para vender también por internet.</p>'
       + botones(btn("Leer la nota", "blog-appro-erp-y-spiritshop.html", "linea") + f'<a class="btn btn-linea" href="{SPIRIT}" target="_blank" rel="noopener">SpiritShop ↗</a>')
       + ig_reel(IG_SPIRIT) + '</div></div>'
-      # 1° Encuentro Nacional del Neumático (Argentina): tarjeta fina con la nota.
+, "gris solo-pt")
+
+# Encuentro Nacional del Neumático: tarjeta fina, solo en el blog en portugués (debajo de EVENTOS_BR).
+ENCUENTRO_FINA = (''
       + '<a class="caso-fina evento-fina" href="blog-appro-erp-en-el-encuentro-nacional-del-neumatico.html">'
       + img("img/blog-pt/encuentro-neumatico.jpg", "1° Encuentro Nacional del Neumático", "caso-fina-foto")
       + '<div class="caso-fina-txt"><p class="rotulo">' + FLAG_AR + ' Argentina · Octubre 2026</p>'
       + '<h3>1° Encuentro Nacional del Neumático</h3>'
       + '<p>Invitados por FAN, UCON y ARAN, Matías Borges habló de cómo proteger la rentabilidad en una economía abierta y digitalizada.</p></div>'
-      + '<span class="caso-fina-ir">Leer la nota →</span></a>', "gris solo-pt")
+      + '<span class="caso-fina-ir">Leer la nota →</span></a>')
 
-# Solo español (solo-es): Latin Tyre Expo y Pirelli Conecta, arriba de las notas en blog.html (las dos notas están en español).
+# Solo español (solo-es): eventos arriba de las notas en blog.html (Latin Tyre, Encuentro del Neumático y Pirelli Conecta).
 EVENTOS_ES = sec(titulo("Novedades · Eventos", 'Estuvimos en <em>Latin Tyre Expo, el Encuentro del Neumático y Pirelli Conecta</em>', centro=True)
       + '<div class="grilla g3 eventos">'
       + '<div class="card"><p class="rotulo">Panamá · Julio 2026</p><h3>Latin Tyre &amp; Auto Parts Expo</h3>'
@@ -230,6 +233,13 @@ EVENTOS_ES = sec(titulo("Novedades · Eventos", 'Estuvimos en <em>Latin Tyre Exp
       + '<p>Palestra de Ricardo Drygala y Matias Borges sobre los servicios de APPro ERP y un stand con nuestros productos.</p>'
       + botones(btn("Leer la nota", "blog-appro-erp-en-pirelli-conecta.html", "linea") + '<a class="btn btn-linea" href="https://www.pirelliconecta.com.br" target="_blank" rel="noopener">Pirelli Conecta ↗</a>')
       + ig_reel() + '</div></div>', "solo-es")
+
+# Inicio en español (solo-es): Latin Tyre Expo y Pirelli Conecta. El Encuentro del Neumático va solo en el blog.
+def _sin_encuentro(x):
+    i = x.index('<div class="card"><p class="rotulo">Córdoba · Octubre 2026</p>')
+    j = x.index('<div class="card"><p class="rotulo">Brasil · Abril 2026</p>', i)
+    return x[:i] + x[j:]
+EVENTOS_ES_INICIO = _sin_encuentro(EVENTOS_ES).replace('grilla g3 eventos', 'grilla g2 eventos').replace('Latin Tyre Expo, el Encuentro del Neumático y Pirelli Conecta', 'Latin Tyre Expo y Pirelli Conecta').replace('"sec solo-es"', '"sec gris solo-es"')
 
 # Solo Brasil (solo-pt): tarjeta fina del caso Rio Claro, arriba de "Así se ve".
 RIO_CLARO_FINA = sec('<a class="caso-fina" href="casos-de-exito.html">'
@@ -262,17 +272,8 @@ home = [
          '<div class="app-tarjeta">' + img("img/app-checklist.jpg", "Checklist de APPro ERP en la app: alineación y balanceo con OK, preventivo o cambio") + '</div>')
      + '<div class="telefonos carrusel angosto" style="margin-top:40px">' + "".join(img(f"img/app-{a}.jpg", t) for a, t in APP_PANTALLAS) + '</div>', "gris"),
  RESULTADOS,
-  # Solo español (solo-es): Latin Tyre Expo y el 1° Encuentro Nacional del Neumático (FAN, UCON y ARAN), con sus videos.
-  sec(titulo("Novedades · Eventos", 'Estuvimos en <em>Latin Tyre Expo y el Encuentro Nacional del Neumático</em>', centro=True)
-      + '<div class="grilla g2 eventos">'
-      + '<div class="card"><p class="rotulo">Panamá · Julio 2026</p><h3>Latin Tyre &amp; Auto Parts Expo</h3>'
-      + '<p>Stand propio en la exposición más grande de autopartes, lubricantes y neumáticos de América Latina.</p>'
-      + botones(btn("Leer la nota", "blog-appro-erp-en-latin-tyre-expo.html", "linea") + f'<a class="btn btn-linea" href="{LTE}" target="_blank" rel="noopener">Latin Tyre Expo ↗</a>')
-      + ig_reel(IG_LTE) + '</div>'
-      + '<div class="card"><p class="rotulo">Córdoba · Octubre 2026</p><h3>1° Encuentro Nacional del Neumático</h3>'
-      + '<p>Invitados por FAN, UCON y ARAN, Matías Borges habló de cómo proteger la rentabilidad en una economía abierta y digitalizada.</p>'
-      + botones(btn("Leer la nota", "blog-appro-erp-en-el-encuentro-nacional-del-neumatico.html", "linea") + '<a class="btn btn-linea" href="https://ucon.com.ar" target="_blank" rel="noopener">UCON ↗</a>')
-      + ig_reel(IG_UCON) + '</div></div>', "gris solo-es"),
+  # Solo español (solo-es): Latin Tyre Expo, Encuentro Nacional del Neumático y Pirelli Conecta (lo mismo que el blog).
+  EVENTOS_ES_INICIO,
  IA_FIDEL,
  ERP_CLIENTES,
  sec(partner("mx", True) + partner("br", True), "chica"),
