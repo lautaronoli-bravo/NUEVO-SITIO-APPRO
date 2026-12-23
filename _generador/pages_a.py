@@ -106,21 +106,16 @@ ERP_CLIENTES = sec(titulo("Clientes", 'Las redes líderes del sector <em>operan 
 # ---------- Inicio: pestañas por resultado (estilo AutoLeap). Cifras y capturas de la presentación APPro ERP ----------
 def _tab_panel(k, rot, h3, texto, items, enlace, imagen, alt, datos=(), cel=False):
     d = "".join(f'<div class="res-dato"><b>{n}</b><span>{t}</span></div>' for n, t in datos)
-    return (f'<div class="res-panel" role="tabpanel" id="res-{k}" aria-labelledby="res-t-{k}"{"" if k == "fac" else " hidden"}>'
+    return (f'<div class="res-panel" role="tabpanel" id="res-{k}" aria-labelledby="res-t-{k}"{"" if k == RES[0][0] else " hidden"}>'
             f'<div><p class="rotulo">{rot}</p><h3 class="display res-h">{h3}</h3><p class="res-texto">{texto}</p>'
             + checks(items) + (f'<div class="res-datos">{d}</div>' if d else "")
             + f'<a class="res-link" href="{enlace[0]}">{enlace[1]} →</a></div>'
             f'<div class="res-media{" cel" if cel else ""}">{img(imagen, alt)}</div></div>')
 
-RES = [("fac", "Facturación"), ("cot", "Cotizaciones"), ("vuelven", "Clientes que vuelven"), ("control", "Control gerencial"), ("compras", "Compras y tesorería")]
+RES = [("cot", "Cotizaciones"), ("vuelven", "Clientes que vuelven"), ("control", "Control gerencial"), ("compras", "Compras y tesorería")]
 RESULTADOS = sec(titulo("Resultados", 'Lo que cambia en tu taller con <em>APPro ERP</em>', "Software de gestión pensado para ahorrar tiempo, vender más servicios y hacer crecer la rentabilidad de tu centro de servicio.", centro=True)
     + '<div class="resultados"><div class="tabs res-tabs" role="tablist" aria-label="Resultados de APPro ERP">'
-    + "".join(f'<button type="button" role="tab" id="res-t-{k}" aria-controls="res-{k}" aria-selected="{"true" if k == "fac" else "false"}"{"" if k == "fac" else " tabindex=\"-1\""}>{t}</button>' for k, t in RES) + '</div>'
-    + _tab_panel("fac", "Facturación", '<em>+30%</em> de facturación con el checklist',
-                 "Con poco margen en el producto, el checklist vende los servicios: fotos reales desde la fosa, analizadas por SophIA, con semáforo de prioridades.",
-                 ['<a href="checklist.html">Checklist digital</a> con fotos, videos y audios', 'Cambio urgente, preventivo o todo en orden, con el próximo servicio programado',
-                  'El scanner mide el desgaste de neumáticos y envía el resultado por WhatsApp'],
-                 ("checklist.html", "Conocé el checklist digital"), "img/app-checklist.jpg", "Checklist de APPro ERP en la app: alineación y balanceo con OK, preventivo o cambio", cel=True)
+    + "".join(f'<button type="button" role="tab" id="res-t-{k}" aria-controls="res-{k}" aria-selected="{"true" if k == RES[0][0] else "false"}"{"" if k == RES[0][0] else " tabindex=\"-1\""}>{t}</button>' for k, t in RES) + '</div>'
     + _tab_panel("cot", "Cotizaciones", '<em>+40%</em> de cotizaciones post-check',
                  "Presupuestos rápidos, claros y profesionales. Tu cliente recibe la opción, sus servicios y todas las formas de pago por WhatsApp.",
                  ["Un solo presupuesto con productos, servicios y cada forma de pago", "Del presupuesto a la orden de servicio en un clic", "Medís la conversión: presupuestado, vendido y % de venta"],
@@ -214,8 +209,12 @@ home = [
           + botones(btn("Leer la nota", "blog-appro-erp-en-latin-tyre-expo.html", "linea") + f'<a class="btn btn-linea" href="{LTE}" target="_blank" rel="noopener">Latin Tyre Expo ↗</a>'),
           ig_reel(IG_LTE)), "gris"),
  ERP_SOPHIA,
-  sec(dos(titulo("App APPro ERP", 'Ahora disponible <em>en Play Store</em>', "Órdenes, checklist, escaneo de neumáticos, firma y multimedia desde el celular del técnico.") + play_badge(),
-         '<div class="app-tarjeta">' + img("img/app-detalle.jpg", "App de APPro ERP: detalle de la orden con vehículo, cliente y acciones") + '</div>')
+  sec(dos(titulo("App APPro ERP", 'Ahora disponible <em>en Play Store</em>', "Órdenes, checklist, escaneo de neumáticos, firma y multimedia desde el celular del técnico.")
+         + '<div class="res-datos"><div class="res-dato"><b>+30%</b><span>de facturación con el checklist</span></div></div>'
+         + checks(['<a href="checklist.html">Checklist digital</a> con fotos, videos y audios', 'Cambio urgente, preventivo o todo en orden, con el próximo servicio programado',
+                   'El scanner mide el desgaste de neumáticos y envía el resultado por WhatsApp'])
+         + play_badge(),
+         '<div class="app-tarjeta">' + img("img/app-checklist.jpg", "Checklist de APPro ERP en la app: alineación y balanceo con OK, preventivo o cambio") + '</div>')
      + '<div class="telefonos carrusel angosto" style="margin-top:40px">' + "".join(img(f"img/app-{a}.jpg", t) for a, t in APP_PANTALLAS) + '</div>', "gris"),
  ERP_FIDEL,
  ERP_CLIENTES,

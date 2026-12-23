@@ -70,6 +70,7 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 - Nota solo Brasil `blog-appro-erp-en-expobor` (`NOTA_EXPOBOR`, Expobor 2026, datos de expobor.com.br, portada `img/blog-pt/expobor.jpg`, noindex en español) con el video de LinkedIn `LI_EXPOBOR`: `li_post(urn)` (lib2.py) y `tracking.js` ponen el iframe oficial de LinkedIn solo con consentimiento de Marketing.
 - Clase `solo-es`: `apply.py` saca ese contenido en `pt/` (hoy sin uso).
 - Asociaciones (`ASOCIACIONES` y `asociaciones()` en lib2.py): APPro ERP es miembro de UCON (Argentina), ANDELLAC (México) y ASSOBAN (Brasil). Logos de sus sitios en `img/socios/` (en blanco en el pie, "Miembro de"; en gris en la tarjeta `ASOC_CARD` del inicio, anteúltima, antes de BraVo Boxes) y nota `blog-appro-erp-en-las-asociaciones-del-sector` (`NOTA_ASOC`, portadas `img/notas/asociaciones.jpg` y `img/blog-pt/asociaciones.jpg`).
+- Inicio, sección Play Store: incluye el "+30% de facturación con el checklist" (antes era la primera pestaña de Resultados, que ahora arranca en Cotizaciones), con la captura del checklist en `.app-tarjeta` (marco de celular). Logo de ASSOBAN sin la textura de neumático (`img/socios/assoban.png`).
 - Inicio: hero estilo AutoLeap (`HERO_FOTO` en pages_a.py): foto de taller `img/hero-taller.jpg` (provista por BraVo) con dos tarjetas flotantes de datos inventados. Debajo de "Trabajamos con", la sección "Así se ve APPro ERP" con el collage (`asi_se_ve()`, la misma de Precios). El video queda en la página APPro ERP.
 
 ## Versión por país
