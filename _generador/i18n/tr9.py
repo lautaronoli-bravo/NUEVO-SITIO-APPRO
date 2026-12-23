@@ -693,4 +693,8 @@ T = {
     2424: "APPro ERP + SpiritShop",
     2425: "Na Latin Tyre Expo apresentamos o e-commerce integrado com a SpiritShop, especialista no setor automotivo, para vender também pela internet.",
     2426: "SpiritShop na Latin Tyre Expo",
+    2427: "Latin Tyre Expo e no Encontro Nacional do Pneu",
+    2428: "Córdoba · Outubro 2026",
+    2429: "1º Encontro Nacional do Pneu",
+    2430: "A convite de FAN, UCON e ARAN, Matías Borges falou sobre como proteger a rentabilidade numa economia aberta e digitalizada.",
 }

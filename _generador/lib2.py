@@ -408,6 +408,7 @@ def markup(text):
 IG_APPRO_BR = "https://www.instagram.com/reel/DW9vYP0j8rg/"
 IG_LTE = "https://www.instagram.com/reel/DcBpUi-iMFd/"
 LTE = "https://www.latintyreautopartsexpo.com/"
+IG_UCON = "https://www.instagram.com/p/DfVKKw_HIIb/"
 LI_EXPOBOR = "urn:li:activity:7475888212511703040"
 EXPOBOR = "https://expobor.com.br/"
 IG_EXPOBOR_SIGA = "https://www.instagram.com/reel/DaEY3EZooQv/"

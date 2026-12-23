@@ -251,12 +251,17 @@ home = [
          '<div class="app-tarjeta">' + img("img/app-checklist.jpg", "Checklist de APPro ERP en la app: alineación y balanceo con OK, preventivo o cambio") + '</div>')
      + '<div class="telefonos carrusel angosto" style="margin-top:40px">' + "".join(img(f"img/app-{a}.jpg", t) for a, t in APP_PANTALLAS) + '</div>', "gris"),
  RESULTADOS,
-  # APPro ERP en Latin Tyre & Auto Parts Expo 2026 (español y portugués), con el reel.
-  sec(dos(titulo("Novedades · Eventos", 'Estuvimos <em>en Latin Tyre Expo</em>',
-                 "Participamos con stand propio de Latin Tyre & Auto Parts Expo 2026, en Panamá: la exposición más grande de autopartes, lubricantes y neumáticos de América Latina.")
-          + '<p class="logo-evento">' + img("img/socios/latin-tyre-expo.png", "Latin Tyre & Auto Parts Expo 2026") + '</p>'
-          + botones(btn("Leer la nota", "blog-appro-erp-en-latin-tyre-expo.html", "linea") + f'<a class="btn btn-linea" href="{LTE}" target="_blank" rel="noopener">Latin Tyre Expo ↗</a>'),
-          ig_reel(IG_LTE)), "gris solo-es"),
+  # Solo español (solo-es): Latin Tyre Expo y el 1° Encuentro Nacional del Neumático (FAN, UCON y ARAN), con sus videos.
+  sec(titulo("Novedades · Eventos", 'Estuvimos en <em>Latin Tyre Expo y el Encuentro Nacional del Neumático</em>', centro=True)
+      + '<div class="grilla g2 eventos">'
+      + '<div class="card"><p class="rotulo">Panamá · Julio 2026</p><h3>Latin Tyre &amp; Auto Parts Expo</h3>'
+      + '<p>Stand propio en la exposición más grande de autopartes, lubricantes y neumáticos de América Latina.</p>'
+      + botones(btn("Leer la nota", "blog-appro-erp-en-latin-tyre-expo.html", "linea") + f'<a class="btn btn-linea" href="{LTE}" target="_blank" rel="noopener">Latin Tyre Expo ↗</a>')
+      + ig_reel(IG_LTE) + '</div>'
+      + '<div class="card"><p class="rotulo">Córdoba · Octubre 2026</p><h3>1° Encuentro Nacional del Neumático</h3>'
+      + '<p>Invitados por FAN, UCON y ARAN, Matías Borges habló de cómo proteger la rentabilidad en una economía abierta y digitalizada.</p>'
+      + botones(btn("Leer la nota", "blog-appro-erp-en-las-asociaciones-del-sector.html", "linea") + '<a class="btn btn-linea" href="https://ucon.com.ar" target="_blank" rel="noopener">UCON ↗</a>')
+      + ig_reel(IG_UCON) + '</div></div>', "gris solo-es"),
  IA_FIDEL,
  ERP_CLIENTES,
  sec(partner("mx", True) + partner("br", True), "chica"),
