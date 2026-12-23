@@ -61,7 +61,7 @@ CHECK_DIF = sec(dos(titulo("Diferencial en el patio", 'Con poco margen en el pro
          + botones(btn("Conocé el checklist", "checklist.html", "linea")),
          img("img/app-checklist.jpg", "Checklist digital en la app de APPro ERP")), "gris")
 # Collage animado con pantallas de APPro ERP web y de la app: hero del inicio y "Así se ve APPro ERP" en Precios.
-COLLAGE_ERP = collage([("img/erp-ordenes-zoom.jpg", "Gestión de órdenes en APPro ERP"), ("img/erp-precios-pago.jpg", "Precios de la cotización según la forma de pago"),
+COLLAGE_ERP = collage([("img/erp-ordenes-zoom.jpg", "Gestión de órdenes en APPro ERP"), ("img/tab-reportes.jpg", "Ventas por sucursal y por día en APPro ERP"),
                        ("img/tab-cotizaciones.jpg", "Cotización de APPro ERP con una opción, sus servicios y todas las formas de pago"), ("img/tab-compras.jpg", "Carga de comprobantes de compra en APPro ERP")],
                       [("img/app-checklist.jpg", "Checklist en la app"), ("img/app-acciones.jpg", "Acciones de la orden en la app"), ("img/app-firma.jpg", "Firma del cliente en la app")],
                       "Capturas de APPro ERP en la computadora y en la app del celular")
@@ -119,7 +119,7 @@ RESULTADOS = sec(titulo("Resultados", 'Lo que cambia en tu taller con <em>APPro 
     + _tab_panel("cot", "Cotizaciones", '<em>+40%</em> de cotizaciones post-check',
                  "Presupuestos rápidos, claros y profesionales. Tu cliente recibe la opción, sus servicios y todas las formas de pago por WhatsApp.",
                  ["Un solo presupuesto con productos, servicios y cada forma de pago", "Del presupuesto a la orden de servicio en un clic", "Medís la conversión: presupuestado, vendido y % de venta"],
-                 ("cotizaciones-y-ordenes.html", "Conocé cotizaciones y órdenes"), "img/erp-precios-pago.jpg", "Precios de una opción de la cotización de APPro ERP según cada forma de pago")
+                 ("cotizaciones-y-ordenes.html", "Conocé cotizaciones y órdenes"), "img/erp-ordenes-zoom.jpg", "Gestión de órdenes en APPro ERP: cada pedido con su estado, servicios y total")
     + _tab_panel("vuelven", "Clientes que vuelven", 'Marketing, WhatsApp oficial y <em>clientes que vuelven</em>',
                  "Recordatorios y campañas automáticas para que cada cliente vuelva al taller cuando le toca.",
                  ['<a href="appro.html">WhatsApp API oficial de Meta</a>: chat integrado y envíos masivos con plantillas aprobadas', '<a href="appro.html#bmp">Marketing BMP</a>: campañas por servicio, vehículo y fecha de compra', "Encuestas NPS y recompensas para activar el retorno"],
@@ -247,7 +247,7 @@ P["appro.html"] = ("CRM, marketing y fidelización BMP · APPro ERP", [
          checks(["Registrá la información de tu cliente y su vehículo con inteligencia artificial.", "Realizá un checklist digital completo con la medición de neumáticos desde cualquier dispositivo móvil.", "Cotizá de manera automática con todos tus métodos de pago.", "Firmá de manera digital las cotizaciones emitidas."]) + '<div class="botones" style="margin-top:24px">' + btn("Solicitá más información", DEMO) + '</div>',
          img("2025/08/INTELIGENCIA-ARTIFICIAL-1.gif", "SophIA en APPro ERP")), "gris"),
  sec('<div class="telefonos carrusel angosto">' + "".join(img(f"img/{n}.jpg", a) for n, a in [("app-nueva-orden", "Nueva orden por patente"), ("app-checklist", "Checklist de inspección"), ("app-acciones", "Acciones de la orden"), ("app-firma", "Firma de conformidad")]) + '</div>'
-     + '<div class="dos" style="margin-top:56px"><div>' + img("img/cotizacion-formas-pago.jpg", "Cotización con precios por forma de pago", style="border-radius:12px;box-shadow:var(--sombra)") + '</div><div>' + img("img/precios-por-pago.jpg", "Precios por forma de pago", style="border-radius:12px;box-shadow:var(--sombra)") + '</div></div>'),
+),
  ERP_FIDEL,
  ERP_PORTALES,
  sec(titulo("Marketing BMP", 'Medí el retorno de las campañas y comunicaciones <em>enviadas a tus clientes</em>', "Vos tenés la opción de definir qué alertas querés que se envíen por WhatsApp y cuáles por mail.", centro=True), "azul", id_="bmp"),
@@ -430,7 +430,7 @@ P["appro-erp.html"] = ("APPro ERP", [
          img("img/erp-ordenes-zoom.jpg", "Gestión de órdenes en APPro ERP: cada pedido con su estado, servicios y total")), "gris"),
  sec(dos(titulo("Cotizaciones", 'Cotizaciones con opciones <em>y formas de pago</em>', "Armá varias opciones en la misma cotización, por ejemplo dos marcas de neumáticos, y sumá los servicios una sola vez. APPro ERP calcula el total de cada opción según la forma de pago: tarjeta, cuotas, transferencia o efectivo.")
          + checks(["Bloques de opciones con sus servicios comunes", "Recargos y descuentos por forma de pago, calculados solos", "Se envía al cliente por WhatsApp para que elija"]),
-         img("img/erp-precios-pago.jpg", "Precios de una opción de la cotización de APPro ERP según cada forma de pago"), inv=True)),
+         img("img/tab-cotizaciones.jpg", "Cotización de APPro ERP con una opción, sus servicios y todas las formas de pago"), inv=True)),
 
 
 

@@ -60,7 +60,7 @@ pagina("cotizaciones-y-ordenes.html", "Cotizaciones y órdenes de servicio",
        "Cotizaciones con opciones y formas de pago, enviadas por WhatsApp, y órdenes de servicio en un clic con APPro ERP.",
        ("Cotizaciones y órdenes", '<span class="pre">Presupuestos rápidos, claros y</span><em>súper profesionales</em>',
         "Del presupuesto a la venta: sabé qué se cotiza, qué se vende y por qué no se vende el resto.",
-        "img/erp-precios-pago.jpg", "Precios de una opción de la cotización de APPro ERP según cada forma de pago"),
+        "img/erp-ordenes-zoom.jpg", "Gestión de órdenes en APPro ERP: cada pedido con su estado, servicios y total"),
        ["Presupuestos armados a mano o en planillas", "Cada forma de pago se calcula aparte", "El presupuesto se pasa a la orden volviendo a cargar todo", "No sabés cuántos presupuestos terminan en venta"],
        ["Productos y servicios en un solo presupuesto, con todas sus formas de pago", "Tu cliente lo recibe por WhatsApp", "Del presupuesto a la orden de servicio en un clic", "Medís la conversión: presupuestado, vendido y % de venta"],
        ("Cómo funciona", 'Del presupuesto <em>a la venta</em>', [
@@ -88,7 +88,7 @@ pagina("facturacion-y-cuentas-corrientes.html", "Facturación y cuentas corrient
        ["La orden de servicio pasa a la factura sin volver a cargar", "Cuenta corriente con saldo, cuotas, vencimientos y antigüedad de deuda", "Cobranzas y recibos con agenda de cobranza", "Cajas, bancos y conciliación en el mismo sistema"],
        ("Cómo funciona", 'Del mostrador <em>a la caja</em>', [
            ("Facturá desde la orden", "Facturación electrónica", "Lo que se hizo en el taller llega a la factura sin volver a cargarlo, con la numeración y los datos fiscales de cada sucursal.", "img/erp-ordenes-zoom.jpg", "Órdenes en APPro ERP con su estado y total"),
-           ("Cobrá y registrá", "Cobranzas y recibos", "Efectivo, transferencias y cheques, con retenciones, imputación parcial y agenda de cobranza.", "img/erp-precios-pago.jpg", "Formas de pago de una cotización de APPro ERP"),
+           ("Cobrá y registrá", "Cobranzas y recibos", "Efectivo, transferencias y cheques, con retenciones, imputación parcial y agenda de cobranza.", "img/tab-reportes.jpg", "Ventas por sucursal y por día en APPro ERP"),
            ("Pagá a proveedores", "Compras y tesorería", "Las facturas de proveedores se leen con IA desde una foto o PDF, y los pagos salen de cajas y bancos conciliados.", "img/tab-compras.jpg", "Carga de comprobantes de compra en APPro ERP")]),
        [("Cuenta corriente de clientes", "Extracto con saldo, cuotas y vencimientos, compensación y antigüedad de deuda."),
         ("Ficha única de cliente", "Condición fiscal, límite de crédito y plazo de pago en el mismo lugar."),

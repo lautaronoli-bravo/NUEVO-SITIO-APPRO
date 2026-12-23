@@ -647,4 +647,6 @@ T = {
     2382: "Em agosto de 2026, o APPro ERP esteve presente na Expobor 2026, a feira da indústria da borracha na América Latina.",
     2383: "· Agosto 2026",
     2384: "· Julho 2026",
+    2385: "Ordens no APPro ERP com seu status e total",
+    2386: "Vendas por filial e por dia no APPro ERP",
 }
