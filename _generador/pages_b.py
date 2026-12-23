@@ -1,7 +1,7 @@
 import sys, os, json
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "content"))
 from lib2 import *
-from pages_a import asi_se_ve, ERP_PLANES_BR, ERP_PLANES, ERP_PLANES_MX, ERP_PLANES_LATAM
+from pages_a import asi_se_ve, EVENTOS_BR, ERP_PLANES_BR, ERP_PLANES, ERP_PLANES_MX, ERP_PLANES_LATAM
 from posts1 import POSTS1
 from posts2 import POSTS2
 from posts3 import POSTS3
@@ -262,6 +262,7 @@ POSTS = [NOTA_ASOC, NOTA_SPIRIT, NOTA_BR, NOTA_EXPOBOR, NOTA_LTE, NOTA_PIRELLI] 
 cards = "".join(f'<a class="post-card{" solo-pt" if p.get("solo_pt") else ""}" href="blog-{p["slug"]}.html">{img(p["img"], p["title"])}<div><p class="rotulo">{p["date"]}</p><h3>{esc(p["title"])}</h3></div></a>' for p in POSTS)
 P["blog.html"] = ("Blog", [
  hero("Blog · Novedades", '<span class="pre">Novedades de</span><em>APPro ERP</em>', "Nuevas funcionalidades, lanzamientos y casos para sacarle más provecho a tu centro de servicios.", solo=True),
+ EVENTOS_BR.replace('"sec gris solo-pt"', '"sec solo-pt"'),
  sec(f'<div class="grilla g3">{cards}</div>', "gris"),
 ], "Novedades y nuevas funcionalidades de APPro ERP.")
 for p in POSTS:

@@ -928,3 +928,5 @@ html[data-theme="dark"] .res-ant{background:transparent;color:#fff}
 .eventos h3{margin:4px 0 10px}
 .eventos .botones{margin:6px 0 18px}
 .eventos .ig-reel{margin-top:auto}
+.eventos .li-post{margin-top:auto}
+.eventos .li-post iframe{height:560px}

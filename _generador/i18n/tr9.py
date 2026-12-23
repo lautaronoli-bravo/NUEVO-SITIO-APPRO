@@ -681,4 +681,8 @@ T = {
     2412: "Palestra de Ricardo Drygala e Matias Borges sobre os serviços do APPro ERP e um estande com nossos produtos.",
     2413: "Panamá · Julho 2026",
     2414: "Estande próprio na maior exposição de autopeças, lubrificantes e pneus da América Latina.",
+    2415: "Brasil · Agosto 2026",
+    2416: "Expobor 2026",
+    2417: "Expobor e na Pirelli Conecta",
+    2418: "Presentes na maior feira da indústria da borracha da América Latina: 9.500 visitantes e 200 marcas expositoras.",
 }

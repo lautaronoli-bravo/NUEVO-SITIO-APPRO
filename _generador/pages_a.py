@@ -192,23 +192,26 @@ BOXES_CARD = sec('<div class="boxes-card">'
     + '<figure class="boxes-fig">' + img("img/boxes-gestion.jpg", "Módulo Gestión de BraVo Boxes: indicadores del negocio por sucursal") + '</figure>'
     + '</div>')
 
+# Solo Brasil (solo-pt): Expobor (con el video de LinkedIn) y Pirelli Conecta (con el reel). Inicio y blog en pt/.
+EVENTOS_BR = sec(titulo("Novedades · Eventos", 'Estuvimos en <em>Expobor y Pirelli Conecta</em>', centro=True)
+      + '<div class="grilla g2 eventos">'
+      + '<div class="card"><p class="rotulo">Brasil · Agosto 2026</p><h3>Expobor 2026</h3>'
+      + '<p>Presentes en la mayor feria de la industria del caucho de América Latina: 9.500 visitantes y 200 marcas expositoras.</p>'
+      + botones(btn("Leer la nota", "blog-appro-erp-en-expobor.html", "linea") + f'<a class="btn btn-linea" href="{EXPOBOR}" target="_blank" rel="noopener">Expobor ↗</a>')
+      + li_post(LI_EXPOBOR) + '</div>'
+      + '<div class="card"><p class="rotulo">Brasil · Abril 2026</p><h3>Pirelli Conecta</h3>'
+      + '<p>Palestra de Ricardo Drygala y Matias Borges sobre los servicios de APPro ERP y un stand con nuestros productos.</p>'
+      + botones(btn("Leer la nota", "blog-appro-erp-en-pirelli-conecta.html", "linea") + '<a class="btn btn-linea" href="https://www.pirelliconecta.com.br" target="_blank" rel="noopener">Pirelli Conecta ↗</a>')
+      + ig_reel() + '</div></div>', "gris solo-pt")
+
 home = [
   hero("BraVo Digital Solutions", '<span class="pre">Gestión inteligente para centros de servicio automotriz</span>APPro <em>ERP</em>',
       "El sistema que cubre todo el flujo administrativo, financiero y comercial del posventa automotriz. Único en Latinoamérica.",
       btn("Solicitá una demo", DEMO) + btn("Consultá por WhatsApp", WA, "linea"),
       HERO_FOTO),
   '<div class="franja"><div class="wrap"><p class="rotulo">Trabajamos con</p>' + PROV + '</div></div>',
-  # Solo Brasil (solo-pt): Latin Tyre Expo y Pirelli Conecta juntos, en el lugar de Pirelli Conecta (tercera sección).
-  sec(titulo("Novedades · Eventos", 'Estuvimos en <em>Latin Tyre Expo y Pirelli Conecta</em>', centro=True)
-      + '<div class="grilla g2 eventos">'
-      + '<div class="card"><p class="rotulo">Panamá · Julio 2026</p><h3>Latin Tyre &amp; Auto Parts Expo</h3>'
-      + '<p>Stand propio en la exposición más grande de autopartes, lubricantes y neumáticos de América Latina.</p>'
-      + botones(btn("Leer la nota", "blog-appro-erp-en-latin-tyre-expo.html", "linea") + f'<a class="btn btn-linea" href="{LTE}" target="_blank" rel="noopener">Latin Tyre Expo ↗</a>')
-      + ig_reel(IG_LTE) + '</div>'
-      + '<div class="card"><p class="rotulo">Brasil · Abril 2026</p><h3>Pirelli Conecta</h3>'
-      + '<p>Palestra de Ricardo Drygala y Matias Borges sobre los servicios de APPro ERP y un stand con nuestros productos.</p>'
-      + botones(btn("Leer la nota", "blog-appro-erp-en-pirelli-conecta.html", "linea") + '<a class="btn btn-linea" href="https://www.pirelliconecta.com.br" target="_blank" rel="noopener">Pirelli Conecta ↗</a>')
-      + ig_reel() + '</div></div>', "gris solo-pt"),
+  # Solo Brasil (solo-pt): Expobor y Pirelli Conecta juntos (EVENTOS_BR en pages_a.py; también en el blog).
+  EVENTOS_BR,
   asi_se_ve(botones(btn("Conocé APPro ERP", "appro-erp.html", "linea"))),
   # Solo Brasil (solo-pt): APPro ERP + SpiritShop, con el reel.
   sec(dos(titulo("E-commerce · Brasil", 'E-commerce integrado <em>a tu negocio</em>',
