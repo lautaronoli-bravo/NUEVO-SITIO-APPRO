@@ -91,7 +91,12 @@
       document.querySelectorAll('.li-post[data-li]').forEach(function (el) {
         var urn = el.getAttribute('data-li');
         if (!/^urn:li:(activity|share|ugcPost):[0-9]+$/.test(urn)) return;
-        el.innerHTML = '<iframe src="https://www.linkedin.com/embed/feed/update/' + urn + '" title="LinkedIn" allowfullscreen loading="lazy"></iframe>';
+        /* El iframe va dentro de un marco con su propio scroll, que arranca abajo: así se ve el video
+           y el texto de la publicación queda arriba, a un scroll (LinkedIn no deja moverse adentro del iframe). */
+        el.innerHTML = '<div class="li-marco"><iframe src="https://www.linkedin.com/embed/feed/update/' + urn + '" title="LinkedIn" allowfullscreen></iframe></div>';
+        var m = el.firstChild, f = m.firstChild;
+        function abajo() { m.scrollTop = m.scrollHeight; }
+        abajo(); f.addEventListener('load', function () { abajo(); setTimeout(abajo, 600); });
       });
     }
   }

@@ -204,6 +204,18 @@ EVENTOS_BR = sec(titulo("Novedades · Eventos", 'Estuvimos en <em>Expobor y Pire
       + botones(btn("Leer la nota", "blog-appro-erp-en-pirelli-conecta.html", "linea") + '<a class="btn btn-linea" href="https://www.pirelliconecta.com.br" target="_blank" rel="noopener">Pirelli Conecta ↗</a>')
       + ig_reel() + '</div></div>', "gris solo-pt")
 
+# Solo español (solo-es): Latin Tyre Expo y Pirelli Conecta, arriba de las notas en blog.html (las dos notas están en español).
+EVENTOS_ES = sec(titulo("Novedades · Eventos", 'Estuvimos en <em>Latin Tyre Expo y Pirelli Conecta</em>', centro=True)
+      + '<div class="grilla g2 eventos">'
+      + '<div class="card"><p class="rotulo">Panamá · Julio 2026</p><h3>Latin Tyre &amp; Auto Parts Expo</h3>'
+      + '<p>Stand propio en la exposición más grande de autopartes, lubricantes y neumáticos de América Latina.</p>'
+      + botones(btn("Leer la nota", "blog-appro-erp-en-latin-tyre-expo.html", "linea") + f'<a class="btn btn-linea" href="{LTE}" target="_blank" rel="noopener">Latin Tyre Expo ↗</a>')
+      + ig_reel(IG_LTE) + '</div>'
+      + '<div class="card"><p class="rotulo">Brasil · Abril 2026</p><h3>Pirelli Conecta</h3>'
+      + '<p>Palestra de Ricardo Drygala y Matias Borges sobre los servicios de APPro ERP y un stand con nuestros productos.</p>'
+      + botones(btn("Leer la nota", "blog-appro-erp-en-pirelli-conecta.html", "linea") + '<a class="btn btn-linea" href="https://www.pirelliconecta.com.br" target="_blank" rel="noopener">Pirelli Conecta ↗</a>')
+      + ig_reel() + '</div></div>', "solo-es")
+
 home = [
   hero("BraVo Digital Solutions", '<span class="pre">Gestión inteligente para centros de servicio automotriz</span>APPro <em>ERP</em>',
       "El sistema que cubre todo el flujo administrativo, financiero y comercial del posventa automotriz. Único en Latinoamérica.",

@@ -929,4 +929,9 @@ html[data-theme="dark"] .res-ant{background:transparent;color:#fff}
 .eventos .botones{margin:6px 0 18px}
 .eventos .ig-reel{margin-top:auto}
 .eventos .li-post{margin-top:auto}
-.eventos .li-post iframe{height:560px}
+
+/* LinkedIn: marco con scroll propio que arranca abajo (en el video) */
+.li-marco{height:640px;overflow-y:auto;border-radius:var(--r-m);background:#fff;box-shadow:inset 0 0 0 1px var(--linea);overscroll-behavior:contain}
+.li-post .li-marco iframe{height:1100px;border-radius:0}
+.eventos .li-marco{height:520px}
+@media (max-width:760px){.li-marco{height:560px}.eventos .li-marco{height:480px}}
