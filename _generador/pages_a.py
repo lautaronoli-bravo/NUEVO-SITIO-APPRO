@@ -202,6 +202,12 @@ home = [
  ERP_QUE,
  ERP_FRENTES,
  PASOS,
+  # Solo en español (solo-es: apply.py la saca en pt/): APPro ERP en Latin Tyre & Auto Parts Expo 2026, con el reel.
+  sec(dos(titulo("Novedades · Eventos", 'APPro ERP en <em>Latin Tyre Expo</em>',
+                 "Participamos con stand propio de Latin Tyre & Auto Parts Expo 2026, en Panamá: la exposición más grande de autopartes, lubricantes y neumáticos de América Latina.")
+          + '<p class="logo-evento">' + img("img/socios/latin-tyre-expo.png", "Latin Tyre & Auto Parts Expo 2026") + '</p>'
+          + botones(btn("Leer la nota", "blog-appro-erp-en-latin-tyre-expo.html", "linea") + f'<a class="btn btn-linea" href="{LTE}" target="_blank" rel="noopener">Latin Tyre Expo ↗</a>'),
+          ig_reel(IG_LTE)), "gris solo-es"),
  ERP_SOPHIA,
   sec(dos(titulo("App APPro ERP", 'Ahora disponible <em>en Play Store</em>', "Órdenes, checklist, escaneo de neumáticos, firma y multimedia desde el celular del técnico.") + play_badge(),
          img("img/app-detalle.jpg", "App de APPro ERP: detalle de la orden con vehículo, cliente y acciones"))

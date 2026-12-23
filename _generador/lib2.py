@@ -398,6 +398,8 @@ def markup(text):
 # Reel de Instagram de APPro Brasil. tracking.js lo inserta solo con consentimiento de Marketing;
 # sin consentimiento queda esta tarjeta. Instagram no permite que el video arranque solo.
 IG_APPRO_BR = "https://www.instagram.com/reel/DW9vYP0j8rg/"
+IG_LTE = "https://www.instagram.com/reel/DcBpUi-iMFd/"
+LTE = "https://www.latintyreautopartsexpo.com/"
 IG_SPIRIT = "https://www.instagram.com/reel/DdcPVBnCYDI/"
 SPIRIT = "https://www.spiritshop.com.br/"
 def ig_reel(url=IG_APPRO_BR):

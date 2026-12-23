@@ -229,7 +229,16 @@ SpiritShop es la plataforma de e-commerce especialista en el sector automotriz d
 # El video
 Mirá cómo funciona APPro ERP con SpiritShop.""")
 
-POSTS = [NOTA_SPIRIT, NOTA_BR, NOTA_PIRELLI] + POSTS1 + POSTS2 + POSTS3
+NOTA_LTE = dict(slug="appro-erp-en-latin-tyre-expo", title="APPro ERP en Latin Tyre & Auto Parts Expo 2026", date="2026",
+      img="img/notas/latin-tyre-expo.jpg", ig=IG_LTE, link=("Latin Tyre Expo ↗", LTE), body="""APPro ERP participó con stand propio de Latin Tyre & Auto Parts Expo 2026, en el Panama Convention Center, en Panamá.
+# La expo
+Latin Tyre & Auto Parts Expo es la exposición más grande de autopartes, lubricantes y neumáticos de América Latina: reúne a más de 550 expositores internacionales y a compradores B2B de América Latina, Centroamérica y el Caribe.
+# El stand
+En el stand, el equipo mostró APPro ERP a centros de servicio, distribuidores y redes de la región.
+# El video
+Mirá cómo fue la participación de APPro ERP en la expo.""")
+
+POSTS = [NOTA_SPIRIT, NOTA_BR, NOTA_LTE, NOTA_PIRELLI] + POSTS1 + POSTS2 + POSTS3
 cards = "".join(f'<a class="post-card{" solo-pt" if p.get("solo_pt") else ""}" href="blog-{p["slug"]}.html">{img(p["img"], p["title"])}<div><p class="rotulo">{p["date"]}</p><h3>{esc(p["title"])}</h3></div></a>' for p in POSTS)
 P["blog.html"] = ("Blog", [
  hero("Blog · Novedades", '<span class="pre">Novedades de</span><em>APPro ERP</em>', "Nuevas funcionalidades, lanzamientos y casos para sacarle más provecho a tu centro de servicios.", solo=True),

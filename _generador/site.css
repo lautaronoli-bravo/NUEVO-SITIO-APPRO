@@ -860,3 +860,5 @@ html[data-theme="dark"] .ig-aviso{background:transparent}
 .logos-spirit img{height:40px;width:auto}
 .logos-spirit span{font:800 1.8rem/1 Manrope,sans-serif;color:var(--rojo)}
 html[data-theme="dark"] .logos-spirit img{filter:brightness(0) invert(1)}
+.logo-evento{margin:6px 0 18px}.logo-evento img{height:46px;width:auto}
+html[data-theme="dark"] .logo-evento img{background:#fff;padding:8px 12px;border-radius:10px;box-sizing:content-box}
