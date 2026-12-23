@@ -162,6 +162,11 @@ APP_PANTALLAS = [("home", "App de APPro ERP: inicio con órdenes, catálogos, cl
                  ("multimedia", "App de APPro ERP: videos y audios de la orden"),
                  ("firma", "App de APPro ERP: firma de conformidad del cliente")]
 # ---------- Inicio: tarjeta de BraVo Boxes (producto aparte). Contenido de su landing; abre en pestaña nueva. Sin precios. ----------
+ASOC_CARD = sec('<a class="asoc-card" href="blog-appro-erp-en-las-asociaciones-del-sector.html">'
+    '<div><p class="rotulo">Asociaciones del sector</p><h2 class="display">Miembros de <em>UCON, ANDELLAC y ASSOBAN</em></h2>'
+    '<p>Participamos activamente en las asociaciones de neumáticos de Argentina, México y Brasil.</p><span class="btn btn-linea">Leer la nota</span></div>'
+    + '<div class="asoc-logos">' + "".join(img(src, n + " · " + pais) for n, pais, u, src in ASOCIACIONES) + '</div></a>', "gris")
+
 BOXES_CARD = sec('<div class="boxes-card">'
     + '<div class="boxes-txt"><p class="rotulo">BraVo Boxes · IA aplicada a la posventa</p>'
     + '<h2 class="cond">Tu organización, <em>optimizada con IA</em></h2>'
@@ -181,11 +186,11 @@ home = [
       btn("Solicitá una demo", DEMO) + btn("Consultá por WhatsApp", WA, "linea"),
       HERO_FOTO),
   '<div class="franja"><div class="wrap"><p class="rotulo">Trabajamos con</p>' + PROV + '</div></div>',
-  # Novedad: APPro ERP en Pirelli Conecta (Brasil), con el reel de @appro_brasil.
+  # Novedad solo Brasil (solo-pt): APPro ERP en Pirelli Conecta, con el reel de @appro_brasil. La nota queda en los dos idiomas.
   sec(dos(titulo("Novedades · Brasil", 'APPro ERP <em>en Pirelli Conecta</em>',
-                 "Participamos de Pirelli Conecta con una palestra de Ricardy Drygala y Matias Borges sobre los servicios de APPro ERP, y un stand donde presentamos nuestros productos.")
+                 "Participamos de Pirelli Conecta con una palestra de Ricardo Drygala y Matias Borges sobre los servicios de APPro ERP, y un stand donde presentamos nuestros productos.")
           + botones(btn("Leer la nota", "blog-appro-erp-en-pirelli-conecta.html", "linea") + '<a class="btn btn-linea" href="https://www.pirelliconecta.com.br" target="_blank" rel="noopener">Pirelli Conecta ↗</a>'),
-          ig_reel()), "gris"),
+          ig_reel()), "gris solo-pt"),
   asi_se_ve(botones(btn("Conocé APPro ERP", "appro-erp.html", "linea"))),
   # Solo Brasil (solo-pt): APPro ERP + SpiritShop, con el reel.
   sec(dos(titulo("E-commerce · Brasil", 'E-commerce integrado <em>a tu negocio</em>',
@@ -202,12 +207,12 @@ home = [
  ERP_QUE,
  ERP_FRENTES,
  PASOS,
-  # Solo en español (solo-es: apply.py la saca en pt/): APPro ERP en Latin Tyre & Auto Parts Expo 2026, con el reel.
-  sec(dos(titulo("Novedades · Eventos", 'APPro ERP en <em>Latin Tyre Expo</em>',
+  # APPro ERP en Latin Tyre & Auto Parts Expo 2026 (español y portugués), con el reel.
+  sec(dos(titulo("Novedades · Eventos", 'APPro ERP <em>en Latin Tyre Expo</em>',
                  "Participamos con stand propio de Latin Tyre & Auto Parts Expo 2026, en Panamá: la exposición más grande de autopartes, lubricantes y neumáticos de América Latina.")
           + '<p class="logo-evento">' + img("img/socios/latin-tyre-expo.png", "Latin Tyre & Auto Parts Expo 2026") + '</p>'
           + botones(btn("Leer la nota", "blog-appro-erp-en-latin-tyre-expo.html", "linea") + f'<a class="btn btn-linea" href="{LTE}" target="_blank" rel="noopener">Latin Tyre Expo ↗</a>'),
-          ig_reel(IG_LTE)), "gris solo-es"),
+          ig_reel(IG_LTE)), "gris"),
  ERP_SOPHIA,
   sec(dos(titulo("App APPro ERP", 'Ahora disponible <em>en Play Store</em>', "Órdenes, checklist, escaneo de neumáticos, firma y multimedia desde el celular del técnico.") + play_badge(),
          img("img/app-detalle.jpg", "App de APPro ERP: detalle de la orden con vehículo, cliente y acciones"))
@@ -223,6 +228,7 @@ home = [
                card("Talleres mecánicos", "Creá historiales de vehículo y chequeos digitales integrales, y enviá recordatorios automáticos a tus clientes.", "2025/06/Diseno-sin-titulo-3.png"),
                card("Redes multisucursal", "De un taller a una red: casa central con la visión de toda la red, sucursales sobre la misma plataforma y depósitos con mercadería en movimiento.", "2025/06/Diseno-sin-titulo-4.png")], "carrusel"), "gris"),
  ERP_ACOMP,
+ ASOC_CARD,
  BOXES_CARD,
 ]
 P["index.html"] = ("APPro ERP · Gestión inteligente para centros de servicio automotriz", home, "APPro ERP es el sistema que cubre todo el flujo administrativo, financiero y comercial del posventa automotriz. Único en Latinoamérica.")

@@ -124,6 +124,13 @@ def avg_partner(solo_mx=False):
     return partner("mx", solo_mx)
 
 
+# Asociaciones del sector de las que APPro ERP es miembro (pie y nota del blog).
+ASOCIACIONES = [("UCON", "Argentina", "https://ucon.com.ar", "img/socios/ucon.png"),
+                ("ANDELLAC", "México", "https://andellac.com.mx", "img/socios/andellac.png"),
+                ("ASSOBAN", "Brasil", "https://assoban.com.br", "img/socios/assoban.png")]
+def asociaciones(cls="asoc"):
+    return f'<div class="{cls}">' + "".join(f'<a href="{u}" target="_blank" rel="noopener" title="{n} · {pais}">{img(src, n + " · " + pais)}</a>' for n, pais, u, src in ASOCIACIONES) + '</div>'
+
 def footer():
     col = lambda t, ls: f'<div><h4>{t}</h4>' + "".join(f'<a href="{h}"' + (' target="_blank" rel="noopener"' if h == BOXES else ' data-cookies' if h == "#cookies" else "") + f'>{x}</a>' for h, x in ls) + '</div>'
     return f'''<section class="cierre">{RUEDA.format(c="#fff")}<div class="wrap"><div><h2 class="display">Solicitá una demo</h2><p>Todo lo que necesita un centro de servicios, en un solo lugar. Con el respaldo de BraVo.</p></div>
@@ -136,6 +143,7 @@ def footer():
 {col("Clientes", [(SISTEMA, "Ingresar a APPro ERP"), (DEMO, "Solicitud de demo"), (WA, "WhatsApp")])}
 {col("Legales", [("aviso-legal.html", "Aviso legal"), ("descargo-de-responsabilidad.html", "Descargo de responsabilidad"), ("privacidad-ue.html", "Privacidad (UE)"), ("privacidad-uk.html", "Privacidad (UK)"), ("privacidad-br.html", "Privacidad (BR)"), ("cookies-ue.html", "Cookies (UE)"), ("cookies-uk.html", "Cookies (UK)"), ("cookies-br.html", "Cookies (BR)"), ("#cookies", "Configurar cookies")])}
 </div>
+<div class="pie-asoc"><p class="rotulo">Miembro de</p>{asociaciones()}</div>
 <div class="pie-base"><span>Software de centros de servicio automotriz · © 2026 APPro Soluciones Digitales.<span class="pie-avg" data-solo-pais="mx"> Partner de implementación en México (no exclusivo): Avanguardia Tech.</span><span class="pie-avg" data-solo-pais="br"> Partners en Brasil (no exclusivos): IT Brasil (implementación) y SIGA 2R (comercial y consultoría).</span></span><label class="pie-pais">País <select data-pais-sel aria-label="Tu país"><option value="ar">Argentina</option><option value="mx">México</option><option value="br">Brasil</option><option value="latam">Otro país</option></select></label><span><a href="https://www.facebook.com/autopartesproCRM" style="display:inline">Facebook</a> · <a href="https://www.instagram.com/autopartespro/" style="display:inline">Instagram</a></span></div>
 </div></footer>
 <a class="wa" href="{WA}" aria-label="Escribinos por WhatsApp">{WA_ICO}</a>'''
@@ -402,6 +410,7 @@ IG_LTE = "https://www.instagram.com/reel/DcBpUi-iMFd/"
 LTE = "https://www.latintyreautopartsexpo.com/"
 LI_EXPOBOR = "urn:li:activity:7475888212511703040"
 EXPOBOR = "https://expobor.com.br/"
+IG_EXPOBOR_SIGA = "https://www.instagram.com/reel/DaEY3EZooQv/"
 IG_SPIRIT = "https://www.instagram.com/reel/DdcPVBnCYDI/"
 SPIRIT = "https://www.spiritshop.com.br/"
 def ig_reel(url=IG_APPRO_BR):

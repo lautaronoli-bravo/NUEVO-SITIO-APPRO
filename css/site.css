@@ -864,3 +864,19 @@ html[data-theme="dark"] .logos-spirit img{filter:brightness(0) invert(1)}
 html[data-theme="dark"] .logo-evento img{background:#fff;padding:8px 12px;border-radius:10px;box-sizing:content-box}
 .li-post{max-width:540px;margin:24px auto 8px}
 .li-post iframe{display:block;width:100%;height:720px;border:0;border-radius:var(--r-m);background:#fff}
+
+/* Asociaciones del sector: pie, tarjeta del inicio */
+.pie-asoc{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:22px 0;border-top:1px solid rgba(255,255,255,.12);margin-top:28px}
+.pie-asoc .rotulo{color:rgba(255,255,255,.7);margin:0}
+.asoc{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+.asoc img{height:38px;width:auto;filter:brightness(0) invert(1);opacity:.8;transition:opacity .2s}
+.asoc a:hover img{opacity:1}
+.asoc-card{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;max-width:1080px;margin:0 auto;padding:40px;border-radius:24px;background:#fff;border:1px solid var(--linea);text-decoration:none;color:inherit;box-shadow:0 14px 40px rgba(0,43,73,.07);transition:transform .2s,box-shadow .2s}
+.asoc-card:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(0,43,73,.12)}
+.asoc-card h2{font-size:clamp(1.9rem,3.6vw,2.8rem)}
+.asoc-card .btn{margin-top:18px}
+.asoc-logos{display:flex;flex-direction:column;gap:22px;align-items:center}
+.asoc-logos img{height:50px;width:auto;filter:brightness(0);opacity:.6}
+html[data-theme="dark"] .asoc-card{background:transparent}
+html[data-theme="dark"] .asoc-logos img{filter:brightness(0) invert(1);opacity:.8}
+@media (max-width:760px){.asoc-card{grid-template-columns:1fr;padding:28px 22px;gap:26px}.asoc-logos{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:18px}.asoc-logos img{height:34px}.asoc img{height:30px}}

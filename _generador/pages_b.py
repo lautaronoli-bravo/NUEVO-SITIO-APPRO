@@ -207,7 +207,7 @@ NOTA_PIRELLI = dict(slug="appro-erp-en-pirelli-conecta", title="APPro ERP en Pir
       img="img/notas/pirelli-conecta.jpg", ig=IG_APPRO_BR, link=("Pirelli Conecta ↗", "https://www.pirelliconecta.com.br"), body="""APPro ERP participó de Pirelli Conecta, en Brasil, con una palestra y un stand propio.
 !img/notas/pirelli/equipo.jpg|El equipo de APPro ERP en Pirelli Conecta
 # La palestra
-Ricardy Drygala y Matias Borges presentaron los servicios de APPro ERP para los centros de servicio automotriz.
+Ricardo Drygala y Matias Borges presentaron los servicios de APPro ERP para los centros de servicio automotriz.
 !img/notas/pirelli/palestra.jpg|Palestra de APPro ERP en Pirelli Conecta
 !img/notas/pirelli/palestra-checklist.jpg|Presentación del checklist visual con inteligencia artificial
 # El stand
@@ -239,15 +239,26 @@ En el stand, el equipo mostró APPro ERP a centros de servicio, distribuidores y
 Mirá cómo fue la participación de APPro ERP en la expo.""")
 
 NOTA_EXPOBOR = dict(slug="appro-erp-en-expobor", title="APPro ERP en Expobor 2026", date="2026",
-      img="img/blog-pt/expobor.jpg", li=LI_EXPOBOR, solo_pt=True, link=("Expobor ↗", EXPOBOR), body="""APPro ERP estuvo presente en Expobor 2026, la feria de la industria del caucho en América Latina.
+      img="img/blog-pt/expobor.jpg", ig=IG_EXPOBOR_SIGA, li=LI_EXPOBOR, solo_pt=True, link=("Expobor ↗", EXPOBOR), body="""APPro ERP estuvo presente en Expobor 2026, la feria de la industria del caucho en América Latina.
 # La feria
 Expobor es la mayor feria del sector: reúne innovaciones tecnológicas, máquinas, insumos y tendencias de toda la cadena productiva del caucho. La edición 2026 tuvo 9.500 visitantes, 200 marcas expositoras, 20.000 m² de exposición, 34 países y 20 horas de contenido.
 # APPro ERP en Expobor
 Allí mostramos APPro ERP a los visitantes de la feria.
-# El video
-Mirá la presencia de APPro ERP en Expobor.""")
+# Los videos
+Mirá la presencia de APPro ERP en Expobor junto a SIGA 2R, partner comercial no exclusivo de APPro ERP en Brasil, y la publicación de LinkedIn.""")
 
-POSTS = [NOTA_SPIRIT, NOTA_BR, NOTA_EXPOBOR, NOTA_LTE, NOTA_PIRELLI] + POSTS1 + POSTS2 + POSTS3
+NOTA_ASOC = dict(slug="appro-erp-en-las-asociaciones-del-sector", title="APPro ERP, miembro de las asociaciones del sector del neumático", date="Diciembre 2026",
+      img="img/notas/asociaciones.jpg", body="""APPro ERP participa activamente en las asociaciones que reúnen a los centros de servicio y distribuidores de neumáticos de la región. Hoy es miembro de UCON en Argentina, ANDELLAC en México y ASSOBAN en Brasil.
+# UCON · Argentina
+La Unión Comerciantes en Neumáticos de la República Argentina es una asociación nacional sin fines de lucro que integra la Federación Argentina del Neumático (FAN). Representa y defiende al sector del neumático ante organismos públicos y privados, y acompaña a sus socios con asesoramiento comercial, administrativo y jurídico.
+# ANDELLAC · México
+La Asociación Nacional de Distribuidores de Llantas y Plantas Renovadoras reúne al gremio llantero de México: capacitación técnica y administrativa, eventos, juntas regionales y alianzas comerciales para que los distribuidores crezcan.
+# ASSOBAN · Brasil
+La Asociación Brasileña de las Distribuidoras Bridgestone Bandag representa a sus asociados, impulsa la mejora continua de las empresas del sector y trabaja para que el recauchutado de neumáticos siga siendo una actividad sustentable y rentable.
+# Por qué participamos
+Estar cerca de las asociaciones nos permite conocer de primera mano los desafíos de los centros de servicio, compartir lo que aprendemos con más de 800 centros que operan con APPro ERP y sumar herramientas de gestión e inteligencia artificial a la agenda del sector.""")
+
+POSTS = [NOTA_ASOC, NOTA_SPIRIT, NOTA_BR, NOTA_EXPOBOR, NOTA_LTE, NOTA_PIRELLI] + POSTS1 + POSTS2 + POSTS3
 cards = "".join(f'<a class="post-card{" solo-pt" if p.get("solo_pt") else ""}" href="blog-{p["slug"]}.html">{img(p["img"], p["title"])}<div><p class="rotulo">{p["date"]}</p><h3>{esc(p["title"])}</h3></div></a>' for p in POSTS)
 P["blog.html"] = ("Blog", [
  hero("Blog · Novedades", '<span class="pre">Novedades de</span><em>APPro ERP</em>', "Nuevas funcionalidades, lanzamientos y casos para sacarle más provecho a tu centro de servicios.", solo=True),
