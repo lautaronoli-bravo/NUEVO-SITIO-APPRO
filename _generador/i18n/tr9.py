@@ -534,4 +534,9 @@ T = {
     2271: "Mais serviços com o checklist digital, há mais de 5 anos.",
     2272: "Implantação bem-sucedida no prazo previsto.",
     1375: "Ver casos de sucesso",
+    2273: "Consultor de serviço mostrando um orçamento no celular a um cliente na oficina",
+    2274: "Checklist do APPro ERP no app: alinhamento e balanceamento com OK, preventivo ou troca",
+    2275: "Gestão de campanhas na Marketing Platform BMP",
+    2276: "Gestão de ordens no APPro ERP: da ordem de serviço ao faturamento",
+    2277: "Módulo Gestão do BraVo Boxes: indicadores do negócio por filial",
 }

@@ -119,13 +119,16 @@ for f in sorted(glob.glob(SITE + "*.html")):
                     prev.decompose()
                 v.decompose()
     # Capturas del sistema en portugués (img/pt/, con la red y los datos de clientes tapados) en lugar de las capturas en español.
-    CAP_PT = {"../img/erp-precios-pago.jpg": "orcamento-fotos.jpg", "../img/erp-ordenes-zoom.jpg": "erp-ordens.jpg", "../img/tab-compras.jpg": "faturas.jpg", "../img/tab-cotizaciones.jpg": "cotacoes.jpg"}
+    CAP_PT = {"../img/cotizacion-formas-pago.jpg": "cotacoes.jpg", "../img/precios-por-pago.jpg": "erp-ordens.jpg", "../img/areas-taller.jpg": "areas-taller.jpg", "../img/mayoristas.jpg": "mayoristas.jpg", "../img/red-talleres.jpg": "red-talleres.jpg", "../img/wp/uploads/2025/09/APPro-SEP25-Original.pptx.png": "ciclo-appro.png", "../img/wp/uploads/2025/08/INTELIGENCIA-ARTIFICIAL-4.png": "sophia-4.png", "../img/wp/uploads/2025/08/INTELIGENCIA-ARTIFICIAL-5.png": "sophia-5.png", "../img/wp/uploads/2025/08/INTELIGENCIA-ARTIFICIAL-6.png": "sophia-6.png", "../img/wp/uploads/2025/08/INTELIGENCIA-ARTIFICIAL-7.png": "sophia-7.png", "../img/wp/uploads/2025/08/INTELIGENCIA-ARTIFICIAL-8.png": "sophia-8.png", "../img/wp/uploads/2025/08/INTELIGENCIA-ARTIFICIAL-9.png": "sophia-9.png", "../img/erp-precios-pago.jpg": "orcamento-fotos.jpg", "../img/erp-ordenes-zoom.jpg": "erp-ordens.jpg", "../img/tab-compras.jpg": "faturas.jpg", "../img/tab-cotizaciones.jpg": "cotacoes.jpg"}
     for im in soup.find_all("img"):
         if im.get("src") in CAP_PT:
             from PIL import Image as _I
+            _orig = im["src"]
             n = "estoque.jpg" if (fn == "stock-e-inventario.html" and im["src"] == "../img/tab-compras.jpg") else CAP_PT[im["src"]]
             w, h = _I.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "img", "pt", n)).size
             im["src"] = "../img/pt/" + n; im["width"], im["height"] = str(w), str(h)
+            ALT_CAP = {"../img/tab-cotizaciones.jpg": "Orçamentos no APPro ERP", "../img/cotizacion-formas-pago.jpg": "Orçamentos no APPro ERP", "../img/precios-por-pago.jpg": "Gestão de ordens no APPro ERP", "../img/erp-precios-pago.jpg": "Orçamento com fotos no APPro ERP"}
+            if _orig in ALT_CAP: im["alt"] = ALT_CAP[_orig]
     # Inicio en portugués: la foto del taller lleva una bandera de Brasil en la pared.
     for im in soup.find_all("img", src="../img/hero-taller.jpg"):
         im["src"] = "../img/hero-taller-br.jpg"
