@@ -641,4 +641,10 @@ T = {
     2376: "Por que participamos",
     2377: "UCON, ANDELLAC e ASSOBAN",
     2378: "na Latin Tyre Expo",
+    2379: "Julho 2026",
+    2380: "Agosto 2026",
+    2381: "Em julho de 2026, o APPro ERP participou com estande próprio da Latin Tyre & Auto Parts Expo 2026, no Panama Convention Center, no Panamá.",
+    2382: "Em agosto de 2026, o APPro ERP esteve presente na Expobor 2026, a feira da indústria da borracha na América Latina.",
+    2383: "· Agosto 2026",
+    2384: "· Julho 2026",
 }

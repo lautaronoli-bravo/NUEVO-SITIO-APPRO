@@ -229,8 +229,8 @@ SpiritShop es la plataforma de e-commerce especialista en el sector automotriz d
 # El video
 Mirá cómo funciona APPro ERP con SpiritShop.""")
 
-NOTA_LTE = dict(slug="appro-erp-en-latin-tyre-expo", title="APPro ERP en Latin Tyre & Auto Parts Expo 2026", date="2026",
-      img="img/notas/latin-tyre-expo.jpg", ig=IG_LTE, link=("Latin Tyre Expo ↗", LTE), body="""APPro ERP participó con stand propio de Latin Tyre & Auto Parts Expo 2026, en el Panama Convention Center, en Panamá.
+NOTA_LTE = dict(slug="appro-erp-en-latin-tyre-expo", title="APPro ERP en Latin Tyre & Auto Parts Expo 2026", date="Julio 2026",
+      img="img/notas/latin-tyre-expo.jpg", ig=IG_LTE, link=("Latin Tyre Expo ↗", LTE), body="""En julio de 2026, APPro ERP participó con stand propio de Latin Tyre & Auto Parts Expo 2026, en el Panama Convention Center, en Panamá.
 # La expo
 Latin Tyre & Auto Parts Expo es la exposición más grande de autopartes, lubricantes y neumáticos de América Latina: reúne a más de 550 expositores internacionales y a compradores B2B de América Latina, Centroamérica y el Caribe.
 # El stand
@@ -238,8 +238,8 @@ En el stand, el equipo mostró APPro ERP a centros de servicio, distribuidores y
 # El video
 Mirá cómo fue la participación de APPro ERP en la expo.""")
 
-NOTA_EXPOBOR = dict(slug="appro-erp-en-expobor", title="APPro ERP en Expobor 2026", date="2026",
-      img="img/blog-pt/expobor.jpg", ig=IG_EXPOBOR_SIGA, li=LI_EXPOBOR, solo_pt=True, link=("Expobor ↗", EXPOBOR), body="""APPro ERP estuvo presente en Expobor 2026, la feria de la industria del caucho en América Latina.
+NOTA_EXPOBOR = dict(slug="appro-erp-en-expobor", title="APPro ERP en Expobor 2026", date="Agosto 2026",
+      img="img/blog-pt/expobor.jpg", ig=IG_EXPOBOR_SIGA, li=LI_EXPOBOR, solo_pt=True, link=("Expobor ↗", EXPOBOR), body="""En agosto de 2026, APPro ERP estuvo presente en Expobor 2026, la feria de la industria del caucho en América Latina.
 # La feria
 Expobor es la mayor feria del sector: reúne innovaciones tecnológicas, máquinas, insumos y tendencias de toda la cadena productiva del caucho. La edición 2026 tuvo 9.500 visitantes, 200 marcas expositoras, 20.000 m² de exposición, 34 países y 20 horas de contenido.
 # APPro ERP en Expobor
