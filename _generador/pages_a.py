@@ -216,15 +216,25 @@ EVENTOS_ES = sec(titulo("Novedades · Eventos", 'Estuvimos en <em>Latin Tyre Exp
       + botones(btn("Leer la nota", "blog-appro-erp-en-pirelli-conecta.html", "linea") + '<a class="btn btn-linea" href="https://www.pirelliconecta.com.br" target="_blank" rel="noopener">Pirelli Conecta ↗</a>')
       + ig_reel() + '</div></div>', "solo-es")
 
+# Solo Brasil (solo-pt): tarjeta fina del caso Rio Claro, arriba de "Así se ve".
+RIO_CLARO_FINA = sec('<a class="caso-fina" href="casos-de-exito.html">'
+      + img("img/casos/rio-claro-loja.jpg", "Tienda de Rio Claro Pneus en Betim, Brasil", "caso-fina-foto")
+      + '<div class="caso-fina-txt"><p class="rotulo">' + FLAG_BR + ' Caso de éxito · Brasil</p>'
+      + '<p class="caso-fina-logo"><img src="img/casos/rio-claro-logo.svg" alt="Rio Claro Pneus" width="1363" height="285" class="solo-claro" loading="lazy"><img src="img/casos/rio-claro-logo-blanco.svg" alt="Rio Claro Pneus" width="1363" height="285" class="solo-oscuro" loading="lazy"></p>'
+      + '<h3>Implementación exitosa en el tiempo previsto</h3>'
+      + '<p>Empezó por lo comercial y administrativo y hoy suma fidelización, marketing y datos con IA.</p></div>'
+      + '<span class="caso-fina-ir">Ver el caso →</span></a>', "chica solo-pt")
+
 home = [
   hero("BraVo Digital Solutions", '<span class="pre">Gestión inteligente para centros de servicio automotriz</span>APPro <em>ERP</em>',
       "El sistema que cubre todo el flujo administrativo, financiero y comercial del posventa automotriz. Único en Latinoamérica.",
       btn("Solicitá una demo", DEMO) + btn("Conocé APPro ERP", "appro-erp.html", "linea"),
       HERO_FOTO),
   '<div class="franja"><div class="wrap"><p class="rotulo">Trabajamos con</p>' + PROV + '</div></div>',
+  RIO_CLARO_FINA,
+  asi_se_ve(botones(btn("Conocé APPro ERP", "appro-erp.html", "linea"))),
   # Solo Brasil (solo-pt): Expobor y Pirelli Conecta juntos (EVENTOS_BR en pages_a.py; también en el blog).
   EVENTOS_BR,
-  asi_se_ve(botones(btn("Conocé APPro ERP", "appro-erp.html", "linea"))),
   # Solo Brasil (solo-pt): APPro ERP + SpiritShop, con el reel.
   sec(dos(titulo("E-commerce · Brasil", 'E-commerce integrado <em>a tu negocio</em>',
                  "APPro ERP + SpiritShop: la plataforma de e-commerce especialista en el sector automotriz desde 2015, para que tu centro de servicios venda también por internet.")

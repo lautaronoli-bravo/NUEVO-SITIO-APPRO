@@ -685,4 +685,7 @@ T = {
     2416: "Expobor 2026",
     2417: "Expobor e na Pirelli Conecta",
     2418: "Presentes na maior feira da indústria da borracha da América Latina: 9.500 visitantes e 200 marcas expositoras.",
+    2419: "Começou pelo comercial e administrativo e hoje soma fidelização, marketing e dados com IA.",
+    2420: "Implantação bem-sucedida no prazo previsto",
+    2421: "Ver o caso →",
 }
