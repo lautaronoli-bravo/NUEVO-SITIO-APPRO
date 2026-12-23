@@ -131,6 +131,10 @@ for f in sorted(glob.glob(SITE + "*.html")):
                 c["class"] = cl
                 d = c.find("div", class_="dos")
                 d["class"] = [x for x in d["class"] if x != "inv"] + (["inv"] if i % 2 else [])
+    # Tarjetas de casos del inicio: Rio Claro primero en portugués.
+    for g in soup.select(".caso-cards"):
+        rc = g.find("a", attrs={"data-caso": "rio-claro"})
+        if rc: g.insert(0, rc.extract())
     # Capturas del sistema en portugués (img/pt/, con la red y los datos de clientes tapados) en lugar de las capturas en español.
     CAP_PT = {"../img/app-home.jpg": "app-ordenes.jpg", "../img/app-multimedia.jpg": "app-acciones.jpg", "../img/app-nueva-orden.jpg": "app-productos.jpg", "../img/app-patente.jpg": "app-detalle.jpg", "../img/app-ordenes.jpg": "app-ordenes.jpg", "../img/app-acciones.jpg": "app-acciones.jpg", "../img/app-firma.jpg": "app-firma.jpg", "../img/app-productos.jpg": "app-productos.jpg", "../img/app-checklist.jpg": "app-checklist.jpg", "../img/app-detalle.jpg": "app-detalle.jpg", "../img/cotizacion-formas-pago.jpg": "cotacoes.jpg", "../img/precios-por-pago.jpg": "erp-ordens.jpg", "../img/areas-taller.jpg": "areas-taller.jpg", "../img/mayoristas.jpg": "mayoristas.jpg", "../img/red-talleres.jpg": "red-talleres.jpg", "../img/wp/uploads/2025/09/APPro-SEP25-Original.pptx.png": "ciclo-appro.png", "../img/wp/uploads/2025/08/INTELIGENCIA-ARTIFICIAL-4.png": "sophia-4.png", "../img/wp/uploads/2025/08/INTELIGENCIA-ARTIFICIAL-5.png": "sophia-5.png", "../img/wp/uploads/2025/08/INTELIGENCIA-ARTIFICIAL-6.png": "sophia-6.png", "../img/wp/uploads/2025/08/INTELIGENCIA-ARTIFICIAL-7.png": "sophia-7.png", "../img/wp/uploads/2025/08/INTELIGENCIA-ARTIFICIAL-8.png": "sophia-8.png", "../img/wp/uploads/2025/08/INTELIGENCIA-ARTIFICIAL-9.png": "sophia-9.png", "../img/erp-precios-pago.jpg": "orcamento-fotos.jpg", "../img/erp-ordenes-zoom.jpg": "erp-ordens.jpg", "../img/tab-compras.jpg": "faturas.jpg", "../img/tab-cotizaciones.jpg": "cotacoes.jpg"}
     for im in soup.find_all("img"):

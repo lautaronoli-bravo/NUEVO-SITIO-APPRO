@@ -556,4 +556,6 @@ T = {
     2292: "A Fazio, centro de serviços de pneus destacado pela qualidade do atendimento, foi pioneira em incorporar tecnologia com o APPro ERP nas áreas comercial, técnica e de marketing.",
     2293: "Centro de serviços Fazio na Argentina",
     2294: "Tersa Llantas, cliente da rede Michelin México",
+    2295: "Fazio",
+    2296: "Michelin México",
 }
