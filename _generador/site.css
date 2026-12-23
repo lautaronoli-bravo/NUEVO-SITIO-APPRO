@@ -902,3 +902,16 @@ html[data-theme="dark"] .app-tarjeta{background:#22384D}
 html[data-theme="dark"] .res-ant{background:transparent;color:#fff}
 @media (prefers-reduced-motion:reduce){.res-sig,.res-punto{transition:none}}
 @media (max-width:760px){.res-nav{gap:10px}.res-ant{width:44px;height:44px}.res-sig{padding:10px 14px;font-size:.9rem}.res-cuenta span{display:none}}
+
+/* Carruseles (mobile): la misma barra que Resultados */
+.carrusel-nav{display:none}
+@media (max-width:760px){
+  .carrusel-nav{display:flex;margin-top:18px;padding-top:16px}
+  .carrusel-nav .res-sig{max-width:62%}
+  .carrusel-nav .res-sig span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+  .carrusel-nav .res-punto{width:8px;height:8px}
+  .carrusel-nav .res-punto.on{width:22px}
+  .carrusel-nav .res-cuenta span{display:block;font-size:.72rem}
+  .gris .carrusel-nav .res-ant,.sec-gris .carrusel-nav .res-ant{background:#fff}
+  .oscuro .carrusel-nav,.azul .carrusel-nav{border-top-color:rgba(255,255,255,.2)}
+}
