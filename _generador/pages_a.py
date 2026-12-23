@@ -219,7 +219,7 @@ EVENTOS_ES = sec(titulo("Novedades · Eventos", 'Estuvimos en <em>Latin Tyre Exp
 home = [
   hero("BraVo Digital Solutions", '<span class="pre">Gestión inteligente para centros de servicio automotriz</span>APPro <em>ERP</em>',
       "El sistema que cubre todo el flujo administrativo, financiero y comercial del posventa automotriz. Único en Latinoamérica.",
-      btn("Solicitá una demo", DEMO) + btn("Consultá por WhatsApp", WA, "linea"),
+      btn("Solicitá una demo", DEMO) + btn("Conocé APPro ERP", "appro-erp.html", "linea"),
       HERO_FOTO),
   '<div class="franja"><div class="wrap"><p class="rotulo">Trabajamos con</p>' + PROV + '</div></div>',
   # Solo Brasil (solo-pt): Expobor y Pirelli Conecta juntos (EVENTOS_BR en pages_a.py; también en el blog).
