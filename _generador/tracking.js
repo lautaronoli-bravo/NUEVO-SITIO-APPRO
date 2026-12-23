@@ -86,6 +86,13 @@
         });
         script('https://www.instagram.com/embed.js');
       }
+      /* Publicaciones de LinkedIn (.li-post[data-li] con el urn de la actividad): iframe oficial de LinkedIn,
+         solo con consentimiento de Marketing. Solo se aceptan urn con el formato de LinkedIn. */
+      document.querySelectorAll('.li-post[data-li]').forEach(function (el) {
+        var urn = el.getAttribute('data-li');
+        if (!/^urn:li:(activity|share|ugcPost):[0-9]+$/.test(urn)) return;
+        el.innerHTML = '<iframe src="https://www.linkedin.com/embed/feed/update/' + urn + '" title="LinkedIn" allowfullscreen loading="lazy"></iframe>';
+      });
     }
   }
 

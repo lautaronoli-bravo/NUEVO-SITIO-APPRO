@@ -238,14 +238,23 @@ En el stand, el equipo mostró APPro ERP a centros de servicio, distribuidores y
 # El video
 Mirá cómo fue la participación de APPro ERP en la expo.""")
 
-POSTS = [NOTA_SPIRIT, NOTA_BR, NOTA_LTE, NOTA_PIRELLI] + POSTS1 + POSTS2 + POSTS3
+NOTA_EXPOBOR = dict(slug="appro-erp-en-expobor", title="APPro ERP en Expobor 2026", date="2026",
+      img="img/blog-pt/expobor.jpg", li=LI_EXPOBOR, solo_pt=True, link=("Expobor ↗", EXPOBOR), body="""APPro ERP estuvo presente en Expobor 2026, la feria de la industria del caucho en América Latina.
+# La feria
+Expobor es la mayor feria del sector: reúne innovaciones tecnológicas, máquinas, insumos y tendencias de toda la cadena productiva del caucho. La edición 2026 tuvo 9.500 visitantes, 200 marcas expositoras, 20.000 m² de exposición, 34 países y 20 horas de contenido.
+# APPro ERP en Expobor
+Allí mostramos APPro ERP a los visitantes de la feria.
+# El video
+Mirá la presencia de APPro ERP en Expobor.""")
+
+POSTS = [NOTA_SPIRIT, NOTA_BR, NOTA_EXPOBOR, NOTA_LTE, NOTA_PIRELLI] + POSTS1 + POSTS2 + POSTS3
 cards = "".join(f'<a class="post-card{" solo-pt" if p.get("solo_pt") else ""}" href="blog-{p["slug"]}.html">{img(p["img"], p["title"])}<div><p class="rotulo">{p["date"]}</p><h3>{esc(p["title"])}</h3></div></a>' for p in POSTS)
 P["blog.html"] = ("Blog", [
  hero("Blog · Novedades", '<span class="pre">Novedades de</span><em>APPro ERP</em>', "Nuevas funcionalidades, lanzamientos y casos para sacarle más provecho a tu centro de servicios.", solo=True),
  sec(f'<div class="grilla g3">{cards}</div>', "gris"),
 ], "Novedades y nuevas funcionalidades de APPro ERP.")
 for p in POSTS:
-    media = (yt(p["yt"], p["title"]) if p.get("yt") else "") + (ig_reel(p["ig"]) if p.get("ig") else "")
+    media = (yt(p["yt"], p["title"]) if p.get("yt") else "") + (ig_reel(p["ig"]) if p.get("ig") else "") + (li_post(p["li"]) if p.get("li") else "")
     extra = img(p["extra_img"], p["title"], "portada") if p.get("extra_img") else ""
     body = (f'<section class="sec"><div class="wrap"><article class="articulo"><p class="rotulo"><a href="blog.html" style="text-decoration:none">Blog</a> · {p["date"]}</p>'
             f'<h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">{esc(p["title"])}</h1>{img(p["img"], p["title"], "portada")}{markup(p["body"])}{extra}{media}'

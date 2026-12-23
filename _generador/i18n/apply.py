@@ -115,7 +115,7 @@ for f in sorted(glob.glob(SITE + "*.html")):
                 for a in ("srcset", "sizes"): im.attrs.pop(a, None)
             elif fn != "blog.html" and any(src.endswith(k) for k in BLOG_IMG_FUERA):
                 im.decompose()
-        if fn == "blog-appro-erp-y-spiritshop.html":  # nota solo para Brasil: se indexa en portugués
+        if fn in ("blog-appro-erp-y-spiritshop.html", "blog-appro-erp-en-expobor.html"):  # nota solo para Brasil: se indexa en portugués
             for m in soup.find_all("meta", attrs={"name": "robots"}): m.decompose()
         if fn == "blog-novedades-appro-erp-brasil.html":  # nota solo para Brasil: se indexa en portugués y conserva su video
             for m in soup.find_all("meta", attrs={"name": "robots"}): m.decompose()

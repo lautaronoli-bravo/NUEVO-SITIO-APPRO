@@ -400,10 +400,20 @@ def markup(text):
 IG_APPRO_BR = "https://www.instagram.com/reel/DW9vYP0j8rg/"
 IG_LTE = "https://www.instagram.com/reel/DcBpUi-iMFd/"
 LTE = "https://www.latintyreautopartsexpo.com/"
+LI_EXPOBOR = "urn:li:activity:7475888212511703040"
+EXPOBOR = "https://expobor.com.br/"
 IG_SPIRIT = "https://www.instagram.com/reel/DdcPVBnCYDI/"
 SPIRIT = "https://www.spiritshop.com.br/"
 def ig_reel(url=IG_APPRO_BR):
     return (f'<div class="ig-reel" data-ig="{url}"><div class="ig-aviso">'
             '<p>Video de Instagram. Para verlo acá, aceptá las cookies de Marketing.</p>'
             f'<div class="botones"><a class="btn btn-linea" href="{url}" target="_blank" rel="noopener">Ver en Instagram</a>'
+            '<button class="btn btn-linea" type="button" data-cookies>Configurar cookies</button></div></div></div>')
+
+def li_post(urn):
+    """Publicación de LinkedIn: tracking.js pone el iframe oficial solo con consentimiento de Marketing."""
+    url = "https://www.linkedin.com/feed/update/" + urn
+    return (f'<div class="li-post" data-li="{urn}"><div class="ig-aviso">'
+            '<p>Video de LinkedIn. Para verlo acá, aceptá las cookies de Marketing.</p>'
+            f'<div class="botones"><a class="btn btn-linea" href="{url}" target="_blank" rel="noopener">Ver en LinkedIn</a>'
             '<button class="btn btn-linea" type="button" data-cookies>Configurar cookies</button></div></div></div>')
