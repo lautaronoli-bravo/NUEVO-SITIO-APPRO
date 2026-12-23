@@ -840,3 +840,6 @@ html[data-theme="dark"] .caso-logo .logo-claro{background:#fff;padding:6px 10px;
 .caso-card{display:flex;flex-direction:column;padding:0;overflow:hidden;text-decoration:none;color:inherit}
 .caso-card img{width:100%;aspect-ratio:16/10;object-fit:cover;height:auto}
 .caso-card>div{padding:20px 22px 24px}.caso-card h3{margin:2px 0 6px}.caso-card .caso-pais{margin-bottom:10px}
+.caso-logo .logo-michelin{height:72px;width:auto;border-radius:14px}
+.caso-logo-txt{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-style:italic;font-size:2.2rem;letter-spacing:.04em;color:var(--azul)}
+html[data-theme="dark"] .caso-logo-txt{color:#fff}

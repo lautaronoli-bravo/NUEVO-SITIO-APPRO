@@ -91,11 +91,27 @@ CASO_POLYLLANTAS = caso(FLAG_MX, "México", "Caso de éxito", 'Polyllantas: más
     img("img/casos/polyllantas-sucursal.jpg", "Sucursal de Polyllantas en Azcapotzalco, Ciudad de México", "caso-foto"), "gris",
     logo='<p class="caso-logo">' + img("img/casos/polyllantas-logo.png", "Polyllantas Servicios", "logo-claro") + '</p>')
 
+# Logo de Fazio: de grupofazio.com.ar.
+FAZIO_LOGO = '<p class="caso-logo">' + img("img/casos/fazio-logo.png", "Fazio", "logo-claro") + '</p>'
+CASO_FAZIO = caso(FLAG_AR, "Argentina", "Caso de éxito", 'Fazio: tecnología para <em>la excelencia</em>',
+    "Fazio, centro de servicios de neumáticos destacado por la calidad de su atención, fue pionero en sumar tecnología con APPro ERP en el área comercial, en la técnica y en el marketing.",
+    ["Es un ejemplo de cómo buscar la optimización del negocio a través de la tecnología, sin dejar de lado la excelencia en la atención."],
+    ["Pionero en incorporar tecnología al taller.", "APPro ERP en el área comercial, técnica y de marketing.", "Atención de calidad como sello del negocio."],
+    img("img/casos/fazio-sucursal.jpg", "Centro de servicios Fazio en Argentina", "caso-foto"), "", True,
+    logo=FAZIO_LOGO)
+
+CASO_MICHELIN = caso(FLAG_MX, "México", "Caso de éxito", 'Michelin México: <em>Sistema Michelin CRM</em> para sus Car Center',
+    "Los Car Center de Michelin México usan el Sistema Michelin CRM, con la tecnología de APPro ERP, para fidelizar a sus clientes a través de la inspección profesional de los vehículos.",
+    ["Además de las herramientas de comunicación directa, la red empieza a usar fuertemente la app para el registro y diagnóstico detallado de cada vehículo, con fotos, videos y reportes profesionales para el cliente, acompañados de una estrategia de posventa. En la foto, Tersa Llantas, parte de la red de clientes de Michelin México."],
+    ["Fidelización con inspección profesional del vehículo.", "Diagnóstico en la app con fotos, videos y reportes.", "Estrategia de posventa y comunicación directa."],
+    img("img/casos/michelin-tersa.jpg", "Tersa Llantas, cliente de la red Michelin México", "caso-foto"), "gris",
+    logo='<p class="caso-logo">' + img("img/casos/michelin-logo.png", "Michelin", "logo-michelin") + '</p>')
+
 P["casos-de-exito.html"] = ("Casos de éxito", [
  hero("Casos de éxito", '<span class="pre">Historias reales de talleres</span>que <em>crecieron</em> con APPro ERP',
       "Conocé cómo estos negocios lograron aumentar su facturación, digitalizar y automatizar sus procesos, y fidelizar clientes.",
       btn("Solicitá una demo gratis", DEMO) + btn("Consultá por WhatsApp", WA, "linea"), solo=True),
- CASO_RIO_CLARO, CASO_MILLA, CASO_POLYLLANTAS,
+ CASO_RIO_CLARO, CASO_MILLA, CASO_POLYLLANTAS, CASO_FAZIO, CASO_MICHELIN,
  sec(grilla([stat("60%", "Incremento de facturación mensual"), stat("40%", "De los clientes que compraron vuelven"), stat("100%", "Aumento de cotizaciones")]), "azul"),
  sec(dos(titulo("Tu turno", '¿Querés ser nuestro <em>próximo caso de éxito</em>?') + botones(btn("Solicitá una demo gratis", DEMO), btn("Consultá por WhatsApp", WA, "linea")), img("2025/08/Diseno-sin-titulo-1.gif", "APPro ERP en acción"))),
 ], "Historias reales de talleres que crecieron con APPro ERP.")
