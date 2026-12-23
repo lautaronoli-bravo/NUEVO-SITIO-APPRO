@@ -828,3 +828,6 @@ html[data-theme="dark"] .avg-partner div>p:not(.rotulo):not(.avg-nota){color:#D6
 .erp-grilla-2{max-width:780px;margin-inline:auto}
 .solo-pt{display:none!important}
 .nota-img{margin:28px 0}.nota-img img{width:100%;height:auto;border-radius:14px;border:1px solid var(--linea);box-shadow:0 10px 30px rgba(0,43,73,.08)}
+.caso-logo{margin:0 0 18px}.caso-logo img{height:44px;width:auto}
+.caso-logo .solo-oscuro,html[data-theme="dark"] .caso-logo .solo-claro{display:none}html[data-theme="dark"] .caso-logo .solo-oscuro{display:inline}
+.caso-foto{width:100%;height:auto;border-radius:18px;box-shadow:0 18px 40px rgba(0,43,73,.14)}

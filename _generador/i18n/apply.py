@@ -85,6 +85,9 @@ for f in sorted(glob.glob(SITE + "*.html")):
         if b["data-yt"] in VIDEO_PT:
             b["data-yt"], b["data-titulo"] = VIDEO_PT[b["data-yt"]]
             b["aria-label"] = "Reproduzir vídeo: " + b["data-titulo"]
+    # Contenido solo para Brasil (clase solo-pt, oculto en español): se muestra en pt/.
+    for c in soup.select(".solo-pt"):
+        c["class"] = [k for k in c["class"] if k != "solo-pt"]
     # Blog en portugués: los videos y varias imágenes están en español. Se sacan los videos y las imágenes
     # con texto o pantallas en español se cambian por portadas traducidas (img/blog-pt/) o se sacan.
     if fn.startswith("blog"):
@@ -107,8 +110,6 @@ for f in sorted(glob.glob(SITE + "*.html")):
                 for a in ("srcset", "sizes"): im.attrs.pop(a, None)
             elif fn != "blog.html" and any(src.endswith(k) for k in BLOG_IMG_FUERA):
                 im.decompose()
-        for c in soup.select(".solo-pt"):
-            c["class"] = [k for k in c["class"] if k != "solo-pt"]
         if fn == "blog-novedades-appro-erp-brasil.html":  # nota solo para Brasil: se indexa en portugués y conserva su video
             for m in soup.find_all("meta", attrs={"name": "robots"}): m.decompose()
         elif fn != "blog.html":
