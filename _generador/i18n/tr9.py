@@ -711,4 +711,7 @@ T = {
     2442: "Outubro 2026",
     2443: "A palestra abordou um dos grandes desafios das empresas do setor: proteger a rentabilidade numa economia aberta e digitalizada.",
     2444: "· Outubro 2026",
+    2445: "Argentina · Outubro 2026",
+    2446: "Ler a matéria →",
+    2447: "Conecta",
 }

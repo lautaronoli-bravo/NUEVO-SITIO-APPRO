@@ -82,7 +82,7 @@ CLIENTES_MX = [('polyllantas', 'Polyllantas'), ('tanajara', 'Auto Partes Tanajar
                ('tersa', 'Tersa Llantas & Car Service'), ('55-drp', '55 DRP'), ('dyna-mate', 'Dyna-Mate centros de servicio'), ('grupo-bavi', 'Grupo Bavi'), ('najar', 'Najar Auto Service'), ('autocentro-guzman', 'Autocentro Guzmán'),
                ('llantas-dlago', "Llantas D'Lago"), ('piasa', 'Piasa'), ('eurollantas', 'Eurollantas'), ('servicio-1', 'Cliente de APPro ERP en México'), ('urbe', 'Urbe Speed TuneUp'), ('arizonacars', "Arizona Car's"),
                ('transberra', 'Transberra'), ('llansuser', 'Llansuser Servicio Total'), ('normallantas', 'Normallantas'), ('el-dorado', 'El Dorado'), ('agencia-llantera', 'Agencia Llantera'), ('marcas', 'Marcas Centro de Servicio Automotriz')]
-CLIENTES_CORP = [('michelin', 'Michelin'), ('bridgestone', 'Bridgestone'), ('auto-tyre', 'Auto Tyre'), ('bosch-service', 'Bosch Service'), ('nexen', 'Nexen'), ('cooper-tires', 'Cooper Tires')]
+CLIENTES_CORP = [('michelin', 'Michelin'), ('bridgestone', 'Bridgestone'), ('pirelli', 'Pirelli'), ('auto-tyre', 'Auto Tyre'), ('bosch-service', 'Bosch Service'), ('nexen', 'Nexen'), ('cooper-tires', 'Cooper Tires')]
 def marquesina_clientes(filas=3):
     """Logos de clientes en 3 filas que pasan solas, en loop infinito (alternan dirección).
     Cada fila tiene dos grupos iguales; el segundo (aria-hidden) completa el loop. pais.js pone primero los del país."""
@@ -199,14 +199,21 @@ EVENTOS_BR = sec(titulo("Novedades · Eventos", 'Estuvimos en <em>Expobor, Pirel
       + '<p>Presentes en la mayor feria de la industria del caucho de América Latina: 9.500 visitantes y 200 marcas expositoras.</p>'
       + botones(btn("Leer la nota", "blog-appro-erp-en-expobor.html", "linea") + f'<a class="btn btn-linea" href="{EXPOBOR}" target="_blank" rel="noopener">Expobor ↗</a>')
       + li_post(LI_EXPOBOR) + '</div>'
-      + '<div class="card"><p class="rotulo">Brasil · Abril 2026</p><h3>Pirelli Conecta</h3>'
+      + '<div class="card"><p class="rotulo">Brasil · Abril 2026</p><h3 class="h3-logo"><img src="img/socios/pirelli.png" alt="Pirelli" width="600" height="128" loading="lazy"> Conecta</h3>'
       + '<p>Palestra de Ricardo Drygala y Matias Borges sobre los servicios de APPro ERP y un stand con nuestros productos.</p>'
       + botones(btn("Leer la nota", "blog-appro-erp-en-pirelli-conecta.html", "linea") + '<a class="btn btn-linea" href="https://www.pirelliconecta.com.br" target="_blank" rel="noopener">Pirelli Conecta ↗</a>')
       + ig_reel() + '</div>'
       + '<div class="card"><p class="rotulo">Panamá · Julio 2026</p><h3>SpiritShop en Latin Tyre Expo</h3>'
       + '<p>En Latin Tyre Expo presentamos el e-commerce integrado con SpiritShop, especialista en el sector automotriz, para vender también por internet.</p>'
       + botones(btn("Leer la nota", "blog-appro-erp-y-spiritshop.html", "linea") + f'<a class="btn btn-linea" href="{SPIRIT}" target="_blank" rel="noopener">SpiritShop ↗</a>')
-      + ig_reel(IG_SPIRIT) + '</div></div>', "gris solo-pt")
+      + ig_reel(IG_SPIRIT) + '</div></div>'
+      # 1° Encuentro Nacional del Neumático (Argentina): tarjeta fina con la nota.
+      + '<a class="caso-fina evento-fina" href="blog-appro-erp-en-el-encuentro-nacional-del-neumatico.html">'
+      + img("img/blog-pt/encuentro-neumatico.jpg", "1° Encuentro Nacional del Neumático", "caso-fina-foto")
+      + '<div class="caso-fina-txt"><p class="rotulo">' + FLAG_AR + ' Argentina · Octubre 2026</p>'
+      + '<h3>1° Encuentro Nacional del Neumático</h3>'
+      + '<p>Invitados por FAN, UCON y ARAN, Matías Borges habló de cómo proteger la rentabilidad en una economía abierta y digitalizada.</p></div>'
+      + '<span class="caso-fina-ir">Leer la nota →</span></a>', "gris solo-pt")
 
 # Solo español (solo-es): Latin Tyre Expo y Pirelli Conecta, arriba de las notas en blog.html (las dos notas están en español).
 EVENTOS_ES = sec(titulo("Novedades · Eventos", 'Estuvimos en <em>Latin Tyre Expo, el Encuentro del Neumático y Pirelli Conecta</em>', centro=True)
@@ -219,7 +226,7 @@ EVENTOS_ES = sec(titulo("Novedades · Eventos", 'Estuvimos en <em>Latin Tyre Exp
       + '<p>Invitados por FAN, UCON y ARAN, Matías Borges habló de cómo proteger la rentabilidad en una economía abierta y digitalizada.</p>'
       + botones(btn("Leer la nota", "blog-appro-erp-en-el-encuentro-nacional-del-neumatico.html", "linea") + '<a class="btn btn-linea" href="https://ucon.com.ar" target="_blank" rel="noopener">UCON ↗</a>')
       + ig_reel(IG_UCON) + '</div>'
-      + '<div class="card"><p class="rotulo">Brasil · Abril 2026</p><h3>Pirelli Conecta</h3>'
+      + '<div class="card"><p class="rotulo">Brasil · Abril 2026</p><h3 class="h3-logo"><img src="img/socios/pirelli.png" alt="Pirelli" width="600" height="128" loading="lazy"> Conecta</h3>'
       + '<p>Palestra de Ricardo Drygala y Matias Borges sobre los servicios de APPro ERP y un stand con nuestros productos.</p>'
       + botones(btn("Leer la nota", "blog-appro-erp-en-pirelli-conecta.html", "linea") + '<a class="btn btn-linea" href="https://www.pirelliconecta.com.br" target="_blank" rel="noopener">Pirelli Conecta ↗</a>')
       + ig_reel() + '</div></div>', "solo-es")
