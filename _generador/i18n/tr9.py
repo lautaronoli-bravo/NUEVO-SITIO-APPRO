@@ -449,4 +449,7 @@ T = {
     2188: "Empresa com ampla trajetória no México em temas fiscais e contábeis, com anos de experiência apoiando empresas. É responsável pela implementação do APPro ERP no México e acompanha você nas questões fiscais e contábeis.",
     2189: "Usuários ilimitados em todos os planos. Todos os valores são mensais por filial, em pesos mexicanos (M$N) mais IVA, exceto a implementação, que é um pagamento único em pesos mexicanos mais IVA. A implementação do ERP Vision inclui contabilidade. Personalizações ou alterações: $1,000 M$N mais IVA por hora de desenvolvimento.",
     2190: "Parceiro de implementação no México: Avanguardia Tech.",
+    2191: "Parceiro de implementação no Brasil: IT Brasil.",
+    2192: "Empresa brasileira com 15 anos de história em soluções corporativas, ERP e Odoo, com metodologia própria de implantação. É responsável pela implantação do APPro ERP no Brasil e acompanha você no dia a dia.",
+    2193: "Parceiro de implantação no Brasil",
 }

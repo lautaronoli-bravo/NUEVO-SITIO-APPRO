@@ -44,7 +44,7 @@ def plan_html(name, price, per, intro, items, promo, impl, pop):
 
 tabs = '<div class="tabs" role="tablist" aria-label="Región">' + "".join(f'<button type="button" role="tab" data-tab="{k}" aria-selected="{"true" if k == "ar" else "false"}">{lab}</button>' for k, lab, _, _ in REG) + '</div>'
 panels = "".join(f'<div role="tabpanel" data-panel="{k}"{"" if k == "ar" else " hidden"}>' + (pls if isinstance(pls, str) else '<div class="grilla carrusel" data-contador style="margin-top:0">' + "".join(plan_html(*pl) for pl in pls) + '</div>')
-                 + "".join(f'<p class="peque" style="margin-top:14px">{n}</p>' for n in notes) + '</div>' for k, lab, pls, notes in REG)
+                 + "".join(f'<p class="peque" style="margin-top:14px">{n}</p>' for n in notes) + (partner("br") if k == "br" else "") + '</div>' for k, lab, pls, notes in REG)
 TAB_JS = '''<script>
 document.querySelectorAll('[data-tab]').forEach(function (b) {
   b.addEventListener('click', function () {
