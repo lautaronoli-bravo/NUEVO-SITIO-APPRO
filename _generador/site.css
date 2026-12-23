@@ -868,8 +868,8 @@ html[data-theme="dark"] .logo-evento img{background:#fff;padding:8px 12px;border
 /* Asociaciones del sector: pie, tarjeta del inicio */
 .pie-asoc{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:22px 0;border-top:1px solid rgba(255,255,255,.12);margin-top:28px}
 .pie-asoc .rotulo{color:rgba(255,255,255,.7);margin:0}
-.asoc{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
-.asoc img{height:38px;width:auto;filter:brightness(0) invert(1);opacity:.8;transition:opacity .2s}
+.asoc{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.asoc img{height:24px;width:auto;filter:brightness(0) invert(1);opacity:.8;transition:opacity .2s}
 .asoc a:hover img{opacity:1}
 .asoc-card{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;max-width:1080px;margin:0 auto;padding:40px;border-radius:24px;background:#fff;border:1px solid var(--linea);text-decoration:none;color:inherit;box-shadow:0 14px 40px rgba(0,43,73,.07);transition:transform .2s,box-shadow .2s}
 .asoc-card:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(0,43,73,.12)}
@@ -879,7 +879,7 @@ html[data-theme="dark"] .logo-evento img{background:#fff;padding:8px 12px;border
 .asoc-logos img{height:50px;width:auto;filter:brightness(0);opacity:.6}
 html[data-theme="dark"] .asoc-card{background:transparent}
 html[data-theme="dark"] .asoc-logos img{filter:brightness(0) invert(1);opacity:.8}
-@media (max-width:760px){.asoc-card{grid-template-columns:1fr;padding:28px 22px;gap:26px}.asoc-logos{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:18px}.asoc-logos img{height:34px}.asoc img{height:30px}}
+@media (max-width:760px){.asoc-card{grid-template-columns:1fr;padding:28px 22px;gap:26px}.asoc-logos{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:18px}.asoc-logos img{height:34px}.asoc img{height:20px}}
 
 /* Captura de la app (Play Store): celular chico y prolijo */
 .app-tarjeta{width:100%;max-width:280px;margin:0 auto;padding:10px;border-radius:38px;background:#0C2236;box-shadow:0 24px 60px rgba(0,43,73,.22)}
@@ -921,3 +921,10 @@ html[data-theme="dark"] .res-ant{background:transparent;color:#fff}
 .ia-fidel .card{display:flex;flex-direction:column}
 .ia-fidel .card .botones{margin-top:auto;padding-top:18px}
 .ia-fidel h3{margin:4px 0 14px}
+
+/* Brasil: dos eventos en una sección */
+.eventos{margin-top:36px;align-items:stretch}
+.eventos .card{display:flex;flex-direction:column}
+.eventos h3{margin:4px 0 10px}
+.eventos .botones{margin:6px 0 18px}
+.eventos .ig-reel{margin-top:auto}

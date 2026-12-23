@@ -198,11 +198,17 @@ home = [
       btn("Solicitá una demo", DEMO) + btn("Consultá por WhatsApp", WA, "linea"),
       HERO_FOTO),
   '<div class="franja"><div class="wrap"><p class="rotulo">Trabajamos con</p>' + PROV + '</div></div>',
-  # Novedad solo Brasil (solo-pt): APPro ERP en Pirelli Conecta, con el reel de @appro_brasil. La nota queda en los dos idiomas.
-  sec(dos(titulo("Novedades · Brasil", 'Estuvimos <em>en Pirelli Conecta</em>',
-                 "Participamos de Pirelli Conecta con una palestra de Ricardo Drygala y Matias Borges sobre los servicios de APPro ERP, y un stand donde presentamos nuestros productos.")
-          + botones(btn("Leer la nota", "blog-appro-erp-en-pirelli-conecta.html", "linea") + '<a class="btn btn-linea" href="https://www.pirelliconecta.com.br" target="_blank" rel="noopener">Pirelli Conecta ↗</a>'),
-          ig_reel()), "gris solo-pt"),
+  # Solo Brasil (solo-pt): Latin Tyre Expo y Pirelli Conecta juntos, en el lugar de Pirelli Conecta (tercera sección).
+  sec(titulo("Novedades · Eventos", 'Estuvimos en <em>Latin Tyre Expo y Pirelli Conecta</em>', centro=True)
+      + '<div class="grilla g2 eventos">'
+      + '<div class="card"><p class="rotulo">Panamá · Julio 2026</p><h3>Latin Tyre &amp; Auto Parts Expo</h3>'
+      + '<p>Stand propio en la exposición más grande de autopartes, lubricantes y neumáticos de América Latina.</p>'
+      + botones(btn("Leer la nota", "blog-appro-erp-en-latin-tyre-expo.html", "linea") + f'<a class="btn btn-linea" href="{LTE}" target="_blank" rel="noopener">Latin Tyre Expo ↗</a>')
+      + ig_reel(IG_LTE) + '</div>'
+      + '<div class="card"><p class="rotulo">Brasil · Abril 2026</p><h3>Pirelli Conecta</h3>'
+      + '<p>Palestra de Ricardo Drygala y Matias Borges sobre los servicios de APPro ERP y un stand con nuestros productos.</p>'
+      + botones(btn("Leer la nota", "blog-appro-erp-en-pirelli-conecta.html", "linea") + '<a class="btn btn-linea" href="https://www.pirelliconecta.com.br" target="_blank" rel="noopener">Pirelli Conecta ↗</a>')
+      + ig_reel() + '</div></div>', "gris solo-pt"),
   asi_se_ve(botones(btn("Conocé APPro ERP", "appro-erp.html", "linea"))),
   # Solo Brasil (solo-pt): APPro ERP + SpiritShop, con el reel.
   sec(dos(titulo("E-commerce · Brasil", 'E-commerce integrado <em>a tu negocio</em>',
@@ -228,7 +234,7 @@ home = [
                  "Participamos con stand propio de Latin Tyre & Auto Parts Expo 2026, en Panamá: la exposición más grande de autopartes, lubricantes y neumáticos de América Latina.")
           + '<p class="logo-evento">' + img("img/socios/latin-tyre-expo.png", "Latin Tyre & Auto Parts Expo 2026") + '</p>'
           + botones(btn("Leer la nota", "blog-appro-erp-en-latin-tyre-expo.html", "linea") + f'<a class="btn btn-linea" href="{LTE}" target="_blank" rel="noopener">Latin Tyre Expo ↗</a>'),
-          ig_reel(IG_LTE)), "gris"),
+          ig_reel(IG_LTE)), "gris solo-es"),
  IA_FIDEL,
  ERP_CLIENTES,
  sec(partner("mx", True) + partner("br", True), "chica"),

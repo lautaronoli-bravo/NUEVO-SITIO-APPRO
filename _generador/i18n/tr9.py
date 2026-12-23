@@ -674,4 +674,11 @@ T = {
     2135: "na sua oficina",
     2312: "na Pirelli Conecta",
     2378: "na Latin Tyre Expo",
+    2408: "Brasil · Abril 2026",
+    2409: "Estivemos na",
+    2410: "Latin Tyre & Auto Parts Expo",
+    2411: "Latin Tyre Expo e na Pirelli Conecta",
+    2412: "Palestra de Ricardo Drygala e Matias Borges sobre os serviços do APPro ERP e um estande com nossos produtos.",
+    2413: "Panamá · Julho 2026",
+    2414: "Estande próprio na maior exposição de autopeças, lubrificantes e pneus da América Latina.",
 }
