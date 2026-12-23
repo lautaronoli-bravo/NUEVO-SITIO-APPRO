@@ -886,3 +886,19 @@ html[data-theme="dark"] .asoc-logos img{filter:brightness(0) invert(1);opacity:.
 .app-tarjeta img{display:block;width:100%;height:auto;border-radius:28px;max-height:none}
 @media (max-width:960px){.app-tarjeta{max-width:230px}}
 html[data-theme="dark"] .app-tarjeta{background:#22384D}
+
+/* Resultados: barra para pasar a la tarjeta siguiente */
+.res-nav{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:6px;padding-top:22px;border-top:1px solid var(--linea)}
+.res-ant{width:52px;height:52px;flex:none;border-radius:50%;border:1.5px solid var(--linea);background:#fff;color:var(--azul);font-size:1.3rem;font-weight:800;cursor:pointer;transition:border-color .2s,color .2s}
+.res-ant:hover{border-color:var(--azul)}
+.res-cuenta{display:flex;flex-direction:column;align-items:center;gap:8px;font:700 .82rem/1 Manrope,sans-serif;color:var(--slate);letter-spacing:.04em}
+.res-puntos{display:flex;gap:8px}
+.res-punto{width:10px;height:10px;padding:0;border:0;border-radius:6px;background:var(--linea);cursor:pointer;transition:width .25s,background .25s}
+.res-punto.on{width:28px;background:var(--rojo)}
+.res-sig{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 22px;border:0;border-radius:14px;background:var(--azul);color:#fff;font:800 1rem/1.2 Manrope,sans-serif;text-align:left;cursor:pointer;box-shadow:0 10px 24px rgba(0,43,73,.18);transition:transform .2s,background .2s}
+.res-sig small{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75;font-weight:700}
+.res-sig b{color:#FF4B52;margin-left:4px}
+.res-sig:hover{transform:translateX(3px);background:var(--azul-2)}
+html[data-theme="dark"] .res-ant{background:transparent;color:#fff}
+@media (prefers-reduced-motion:reduce){.res-sig,.res-punto{transition:none}}
+@media (max-width:760px){.res-nav{gap:10px}.res-ant{width:44px;height:44px}.res-sig{padding:10px 14px;font-size:.9rem}.res-cuenta span{display:none}}

@@ -649,4 +649,9 @@ T = {
     2384: "· Julho 2026",
     2385: "Ordens no APPro ERP com seu status e total",
     2386: "Vendas por filial e por dia no APPro ERP",
+    2387: "Próximo",
+    2388: "Anterior: Orçamentos",
+    2389: "Anterior: Clientes que voltam",
+    2390: "Anterior: Controle gerencial",
+    2391: "Anterior: Compras e tesouraria",
 }

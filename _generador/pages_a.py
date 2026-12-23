@@ -110,7 +110,16 @@ def _tab_panel(k, rot, h3, texto, items, enlace, imagen, alt, datos=(), cel=Fals
             f'<div><p class="rotulo">{rot}</p><h3 class="display res-h">{h3}</h3><p class="res-texto">{texto}</p>'
             + checks(items) + (f'<div class="res-datos">{d}</div>' if d else "")
             + f'<a class="res-link" href="{enlace[0]}">{enlace[1]} →</a></div>'
-            f'<div class="res-media{" cel" if cel else ""}">{img(imagen, alt)}</div></div>')
+            f'<div class="res-media{" cel" if cel else ""}">{img(imagen, alt)}</div>{_res_nav(k)}</div>')
+
+def _res_nav(k):
+    """Barra para pasar a la tarjeta anterior o siguiente (ui.js la activa; con teclado y deslizando en el celular)."""
+    keys = [x for x, _ in RES]; i = keys.index(k); n = len(RES)
+    ant, sig = RES[(i - 1) % n], RES[(i + 1) % n]
+    puntos = "".join(f'<button type="button" class="res-punto{" on" if j == i else ""}" data-ir="{x}" aria-label="{t}"></button>' for j, (x, t) in enumerate(RES))
+    return (f'<div class="res-nav"><button type="button" class="res-ant" data-ir="{ant[0]}" aria-label="Anterior: {ant[1]}">←</button>'
+            f'<div class="res-cuenta"><span>{i + 1} de {n}</span><div class="res-puntos">{puntos}</div></div>'
+            f'<button type="button" class="res-sig" data-ir="{sig[0]}"><small>Siguiente</small><span>{sig[1]} <b>→</b></span></button></div>')
 
 RES = [("cot", "Cotizaciones"), ("vuelven", "Clientes que vuelven"), ("control", "Control gerencial"), ("compras", "Compras y tesorería")]
 RESULTADOS = sec(titulo("Resultados", 'Lo que cambia en tu taller con <em>APPro ERP</em>', "Software de gestión pensado para ahorrar tiempo, vender más servicios y hacer crecer la rentabilidad de tu centro de servicio.", centro=True)
@@ -198,6 +207,13 @@ home = [
              stat("+30%", "Incremento de ticket promedio"), stat("+2M", "Órdenes de servicio generadas"), stat("+1,3M", "Clientes creados")], "g3"), "chica"),
  sec('<p class="recomendado">Recomendado y desarrollado especialmente para <b>gomerías, llanteras, llanterías, servitecas, vulcanizadoras, lubricentros, talleres mecánicos y redes multisucursal</b>.</p>'
      + '<div class="botones" style="justify-content:center;margin-top:24px">' + btn("Conocé APPro ERP", "appro-erp.html") + btn("Ver precios", "precios.html", "linea") + '</div>', "chica"),
+  sec(dos(titulo("App APPro ERP", 'Ahora disponible <em>en Play Store</em>', "Órdenes, checklist, escaneo de neumáticos, firma y multimedia desde el celular del técnico.")
+         + '<div class="res-datos"><div class="res-dato"><b>+30%</b><span>de facturación con el checklist</span></div></div>'
+         + checks(['<a href="checklist.html">Checklist digital</a> con fotos, videos y audios', 'Cambio urgente, preventivo o todo en orden, con el próximo servicio programado',
+                   'El scanner mide el desgaste de neumáticos y envía el resultado por WhatsApp'])
+         + play_badge(),
+         '<div class="app-tarjeta">' + img("img/app-checklist.jpg", "Checklist de APPro ERP en la app: alineación y balanceo con OK, preventivo o cambio") + '</div>')
+     + '<div class="telefonos carrusel angosto" style="margin-top:40px">' + "".join(img(f"img/app-{a}.jpg", t) for a, t in APP_PANTALLAS) + '</div>', "gris"),
  RESULTADOS,
  ERP_QUE,
  ERP_FRENTES,
@@ -209,13 +225,6 @@ home = [
           + botones(btn("Leer la nota", "blog-appro-erp-en-latin-tyre-expo.html", "linea") + f'<a class="btn btn-linea" href="{LTE}" target="_blank" rel="noopener">Latin Tyre Expo ↗</a>'),
           ig_reel(IG_LTE)), "gris"),
  ERP_SOPHIA,
-  sec(dos(titulo("App APPro ERP", 'Ahora disponible <em>en Play Store</em>', "Órdenes, checklist, escaneo de neumáticos, firma y multimedia desde el celular del técnico.")
-         + '<div class="res-datos"><div class="res-dato"><b>+30%</b><span>de facturación con el checklist</span></div></div>'
-         + checks(['<a href="checklist.html">Checklist digital</a> con fotos, videos y audios', 'Cambio urgente, preventivo o todo en orden, con el próximo servicio programado',
-                   'El scanner mide el desgaste de neumáticos y envía el resultado por WhatsApp'])
-         + play_badge(),
-         '<div class="app-tarjeta">' + img("img/app-checklist.jpg", "Checklist de APPro ERP en la app: alineación y balanceo con OK, preventivo o cambio") + '</div>')
-     + '<div class="telefonos carrusel angosto" style="margin-top:40px">' + "".join(img(f"img/app-{a}.jpg", t) for a, t in APP_PANTALLAS) + '</div>', "gris"),
  ERP_FIDEL,
  ERP_CLIENTES,
  sec(partner("mx", True) + partner("br", True), "chica"),

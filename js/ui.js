@@ -56,6 +56,25 @@
       if (foco) t.focus();
       if (t.scrollIntoView && t.parentNode.scrollWidth > t.parentNode.clientWidth) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
     }
+    /* barra "anterior / siguiente" de cada tarjeta y deslizar con el dedo */
+    function ir(k, desde) {
+      var t = r.querySelector('#res-t-' + k); if (!t) return;
+      activar(t);
+      var top = r.getBoundingClientRect().top;
+      if (desde && top < 0) r.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+    r.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ir]'); if (b) ir(b.getAttribute('data-ir'), true);
+    });
+    var x0 = null, y0 = null;
+    r.addEventListener('touchstart', function (e) { if (!e.target.closest('.res-panel')) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    r.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      var i = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+      activar(tabs[(i + (dx < 0 ? 1 : -1) + tabs.length) % tabs.length]);
+    }, { passive: true });
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { activar(t); });
       t.addEventListener('keydown', function (e) {
