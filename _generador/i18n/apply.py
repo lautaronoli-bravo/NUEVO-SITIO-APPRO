@@ -119,7 +119,7 @@ for f in sorted(glob.glob(SITE + "*.html")):
                     prev.decompose()
                 v.decompose()
     # Capturas del sistema en portugués (img/pt/, con la red y los datos de clientes tapados) en lugar de las capturas en español.
-    CAP_PT = {"../img/erp-ordenes-zoom.jpg": "erp-ordens.jpg", "../img/tab-compras.jpg": "faturas.jpg", "../img/tab-cotizaciones.jpg": "cotacoes.jpg"}
+    CAP_PT = {"../img/erp-precios-pago.jpg": "orcamento-fotos.jpg", "../img/erp-ordenes-zoom.jpg": "erp-ordens.jpg", "../img/tab-compras.jpg": "faturas.jpg", "../img/tab-cotizaciones.jpg": "cotacoes.jpg"}
     for im in soup.find_all("img"):
         if im.get("src") in CAP_PT:
             from PIL import Image as _I

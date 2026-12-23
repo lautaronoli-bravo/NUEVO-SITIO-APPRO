@@ -61,7 +61,7 @@ P["precios.html"] = ("Precios", [
 # ===================== CASOS =====================
 # ---- Casos destacados (arriba de Casos de éxito, en español y portugués), cada uno con la bandera de su país ----
 # Logos y foto de cada sitio: rioclaropneus.com.br (logo y tienda de Betim), milla.com.ar (logo), polyllantas.com (logo).
-# Sin foto de sucursal en el sitio de Milla ni en el de Polyllantas: va el logo. Nombrar a los clientes solo en estos casos (lo pidió BraVo).
+# Fotos de sucursal de Milla y Polyllantas: provistas por BraVo. Nombrar a los clientes solo en estos casos (lo pidió BraVo).
 def caso(pais_flag, pais, rot, h2, baj, texto, items, media, fondo="", inv=False, logo=""):
     return sec(dos((logo or "") + f'<p class="caso-pais">{pais_flag}<span>{pais}</span></p>' + titulo(rot, h2, baj)
                    + f'<p>{texto[0]}</p>' + checks(items) + (f'<p>{texto[1]}</p>' if len(texto) > 1 else ""), media, inv), fondo)
@@ -81,13 +81,15 @@ CASO_MILLA = caso(FLAG_AR, "Argentina", "Caso de éxito", 'Milla: más de 10 añ
     "Milla, una de las redes y distribuidoras de neumáticos más importantes de Argentina, usa APPro ERP desde hace más de 10 años.",
     ["Hoy no usa solo APPro ERP: ya avanza con BraVo Boxes para aprovechar al máximo los beneficios de la inteligencia artificial y optimizar los procesos de la empresa."],
     ["Más de 10 años con APPro ERP.", "Red y distribución de neumáticos en Argentina.", "BraVo Boxes: inteligencia artificial aplicada a los procesos."],
-    logo_panel("img/casos/milla-logo.png", "Milla, soluciones para tu vehículo"), "", True)
+    img("img/casos/milla-sucursal.jpg", "Sucursal de Milla en Argentina", "caso-foto"), "", True,
+    logo='<p class="caso-logo">' + img("img/casos/milla-logo.png", "Milla, soluciones para tu vehículo", "logo-claro") + '</p>')
 
 CASO_POLYLLANTAS = caso(FLAG_MX, "México", "Caso de éxito", 'Polyllantas: más servicios con el <em>checklist digital</em>',
     "Polyllantas, una de las llanteras más destacadas de la Ciudad de México, usa APPro ERP desde hace más de 5 años.",
     ["El equipo usa el checklist vehicular en detalle en cada visita para detectar lo que necesita el vehículo y aumentar los servicios."],
     ["Más de 5 años con APPro ERP.", "Llantera destacada de la Ciudad de México.", "Checklist detallado en cada vehículo para vender más servicios."],
-    logo_panel("img/casos/polyllantas-logo.png", "Polyllantas Servicios"), "gris")
+    img("img/casos/polyllantas-sucursal.jpg", "Sucursal de Polyllantas en Azcapotzalco, Ciudad de México", "caso-foto"), "gris",
+    logo='<p class="caso-logo">' + img("img/casos/polyllantas-logo.png", "Polyllantas Servicios", "logo-claro") + '</p>')
 
 P["casos-de-exito.html"] = ("Casos de éxito", [
  hero("Casos de éxito", '<span class="pre">Historias reales de talleres</span>que <em>crecieron</em> con APPro ERP',
