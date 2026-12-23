@@ -80,7 +80,7 @@ for f in sorted(glob.glob(SITE + "*.html")):
             if p.get("data-panel") == "br": p.attrs.pop("hidden", None)
             else: p["hidden"] = ""
     # videos con versión en portugués (YouTube)
-    VIDEO_PT = {"ItEV2EPsJEM": ("fuZ2jPC0eP0", "APPro ERP em ação")}
+    VIDEO_PT = {"ItEV2EPsJEM": ("rSfmClJzA-4", "APPro ERP em ação")}
     for b in soup.find_all(attrs={"data-yt": True}):
         if b["data-yt"] in VIDEO_PT:
             b["data-yt"], b["data-titulo"] = VIDEO_PT[b["data-yt"]]
@@ -113,6 +113,9 @@ for f in sorted(glob.glob(SITE + "*.html")):
                 if prev is not None and prev.name in ("h2", "h3") and prev.get_text(strip=True) in ("Veja como funciona",):
                     prev.decompose()
                 v.decompose()
+    # Inicio en portugués: la foto del taller lleva una bandera de Brasil en la pared.
+    for im in soup.find_all("img", src="../img/hero-taller.jpg"):
+        im["src"] = "../img/hero-taller-br.jpg"
     # hreflang alternates
     head = soup.head
     for code, href in (("es", f"../{fn}"), ("pt-BR", fn)):

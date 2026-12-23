@@ -80,7 +80,7 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 - Logos de clientes: todos en gris, en una marquesina de 3 filas que pasan solas en loop infinito (`marquesina_clientes()` en pages_a.py; se frena al pasar el mouse; con movimiento reducido queda fija con scroll). `pais.js` reparte los del país al principio de cada fila. Rio Claro (`data-pais="br"`).
 - BraVo Academy ya no tiene página: `/bravo-academy` redirige a videos-tutoriales (vercel.json).
 - Blog en portugués: sin videos (están en español) y sin las imágenes con texto o pantallas en español. `apply.py` cambia las portadas por versiones traducidas en `img/blog-pt/` (mismo diseño de marca) y saca el resto. Para una nota nueva con imagen en español, sumar su portada traducida a `BLOG_IMG_PT`.
-- Selector "País" en el pie para cambiarlo a mano. Videos por idioma: `VIDEO_PT` en `i18n/apply.py`.
+- Selector "País" en el pie para cambiarlo a mano. Videos por idioma: `VIDEO_PT` en `i18n/apply.py` (APPro ERP en portugués: rSfmClJzA-4). El inicio en portugués usa `img/hero-taller-br.jpg` (la misma foto con una bandera de Brasil en la pared).
 
 ## Pendiente
 1. Formularios con destino propio (CRM o API de la compañía) si se quiere volver a captar datos en la web. Hoy se contacta por Calendly o WhatsApp.
