@@ -118,6 +118,19 @@ for f in sorted(glob.glob(SITE + "*.html")):
                 if prev is not None and prev.name in ("h2", "h3") and prev.get_text(strip=True) in ("Veja como funciona",):
                     prev.decompose()
                 v.decompose()
+    # Casos de éxito en portugués: Rio Claro (Brasil) primero, con el fondo y el lado de la imagen alternados otra vez.
+    if fn == "casos-de-exito.html":
+        cs = soup.find_all("section", attrs={"data-caso": True})
+        if cs:
+            orden = [c for c in cs if c["data-caso"] == "rio-claro"] + [c for c in cs if c["data-caso"] != "rio-claro"]
+            ancla = soup.new_tag("i"); cs[0].insert_before(ancla)
+            for c in orden: ancla.insert_before(c.extract())
+            ancla.decompose()
+            for i, c in enumerate(orden):
+                cl = [x for x in c["class"] if x != "gris"] + (["gris"] if i % 2 == 0 else [])
+                c["class"] = cl
+                d = c.find("div", class_="dos")
+                d["class"] = [x for x in d["class"] if x != "inv"] + (["inv"] if i % 2 else [])
     # Capturas del sistema en portugués (img/pt/, con la red y los datos de clientes tapados) en lugar de las capturas en español.
     CAP_PT = {"../img/app-home.jpg": "app-ordenes.jpg", "../img/app-multimedia.jpg": "app-acciones.jpg", "../img/app-nueva-orden.jpg": "app-productos.jpg", "../img/app-patente.jpg": "app-detalle.jpg", "../img/app-ordenes.jpg": "app-ordenes.jpg", "../img/app-acciones.jpg": "app-acciones.jpg", "../img/app-firma.jpg": "app-firma.jpg", "../img/app-productos.jpg": "app-productos.jpg", "../img/app-checklist.jpg": "app-checklist.jpg", "../img/app-detalle.jpg": "app-detalle.jpg", "../img/cotizacion-formas-pago.jpg": "cotacoes.jpg", "../img/precios-por-pago.jpg": "erp-ordens.jpg", "../img/areas-taller.jpg": "areas-taller.jpg", "../img/mayoristas.jpg": "mayoristas.jpg", "../img/red-talleres.jpg": "red-talleres.jpg", "../img/wp/uploads/2025/09/APPro-SEP25-Original.pptx.png": "ciclo-appro.png", "../img/wp/uploads/2025/08/INTELIGENCIA-ARTIFICIAL-4.png": "sophia-4.png", "../img/wp/uploads/2025/08/INTELIGENCIA-ARTIFICIAL-5.png": "sophia-5.png", "../img/wp/uploads/2025/08/INTELIGENCIA-ARTIFICIAL-6.png": "sophia-6.png", "../img/wp/uploads/2025/08/INTELIGENCIA-ARTIFICIAL-7.png": "sophia-7.png", "../img/wp/uploads/2025/08/INTELIGENCIA-ARTIFICIAL-8.png": "sophia-8.png", "../img/wp/uploads/2025/08/INTELIGENCIA-ARTIFICIAL-9.png": "sophia-9.png", "../img/erp-precios-pago.jpg": "orcamento-fotos.jpg", "../img/erp-ordenes-zoom.jpg": "erp-ordens.jpg", "../img/tab-compras.jpg": "faturas.jpg", "../img/tab-cotizaciones.jpg": "cotacoes.jpg"}
     for im in soup.find_all("img"):

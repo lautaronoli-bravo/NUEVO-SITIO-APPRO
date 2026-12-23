@@ -64,7 +64,17 @@ P["precios.html"] = ("Precios", [
 # Fotos de sucursal de Milla y Polyllantas: provistas por BraVo. Nombrar a los clientes solo en estos casos (lo pidió BraVo).
 def caso(pais_flag, pais, rot, h2, baj, texto, items, media, fondo="", inv=False, logo=""):
     return sec(dos((logo or "") + f'<p class="caso-pais">{pais_flag}<span>{pais}</span></p>' + titulo(rot, h2, baj)
-                   + f'<p>{texto[0]}</p>' + checks(items) + (f'<p>{texto[1]}</p>' if len(texto) > 1 else ""), media, inv), fondo)
+                   + f'<p>{texto[0]}</p>' + checks(items) + (f'<p>{texto[1]}</p>' if len(texto) > 1 else ""), media), "caso")
+
+def alternar(casos):
+    """Fondo gris e imagen a la izquierda en los pares; fondo blanco e imagen a la derecha en los impares.
+    apply.py repite esta regla en pt/ después de reordenar (Rio Claro primero)."""
+    out = []
+    for i, (slug, html) in enumerate(casos):
+        html = html.replace('<section class="sec caso"', f'<section data-caso="{slug}" class="sec caso{" gris" if i % 2 == 0 else ""}"', 1)
+        if i % 2: html = html.replace('<div class="dos">', '<div class="dos inv">', 1)
+        out.append(html)
+    return "".join(out)
 
 def logo_panel(src, alt):
     return f'<div class="caso-logo-panel">{img(src, alt)}</div>'
@@ -111,7 +121,8 @@ P["casos-de-exito.html"] = ("Casos de éxito", [
  hero("Casos de éxito", '<span class="pre">Historias reales de talleres</span>que <em>crecieron</em> con APPro ERP',
       "Conocé cómo estos negocios lograron aumentar su facturación, digitalizar y automatizar sus procesos, y fidelizar clientes.",
       btn("Solicitá una demo gratis", DEMO) + btn("Consultá por WhatsApp", WA, "linea"), solo=True),
- CASO_RIO_CLARO, CASO_MILLA, CASO_POLYLLANTAS, CASO_FAZIO, CASO_MICHELIN,
+ # Español: Milla, Polyllantas, Fazio, Michelin y Rio Claro. En pt/, apply.py pone Rio Claro primero.
+ alternar([("milla", CASO_MILLA), ("polyllantas", CASO_POLYLLANTAS), ("fazio", CASO_FAZIO), ("michelin", CASO_MICHELIN), ("rio-claro", CASO_RIO_CLARO)]),
  sec(grilla([stat("60%", "Incremento de facturación mensual"), stat("40%", "De los clientes que compraron vuelven"), stat("100%", "Aumento de cotizaciones")]), "azul"),
  sec(dos(titulo("Tu turno", '¿Querés ser nuestro <em>próximo caso de éxito</em>?') + botones(btn("Solicitá una demo gratis", DEMO), btn("Consultá por WhatsApp", WA, "linea")), img("2025/08/Diseno-sin-titulo-1.gif", "APPro ERP en acción"))),
 ], "Historias reales de talleres que crecieron con APPro ERP.")
