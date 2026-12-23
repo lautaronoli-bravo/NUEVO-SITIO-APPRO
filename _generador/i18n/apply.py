@@ -112,6 +112,17 @@ for f in sorted(glob.glob(SITE + "*.html")):
                 im.decompose()
         if fn == "blog-novedades-appro-erp-brasil.html":  # nota solo para Brasil: se indexa en portugués y conserva su video
             for m in soup.find_all("meta", attrs={"name": "robots"}): m.decompose()
+            # Reel de @appro_brasil debajo del video: tracking.js lo carga solo con consentimiento de Marketing.
+            IG = "https://www.instagram.com/reel/DW9vYP0j8rg/"
+            v = soup.select_one("article .video")
+            if v is not None and not soup.select_one(".ig-reel"):
+                bloque = BeautifulSoup(
+                    '<h2>A APPro Brasil no Instagram</h2>'
+                    f'<div class="ig-reel" data-ig="{IG}"><div class="ig-aviso">'
+                    '<p>Vídeo do Instagram da APPro Brasil. Para vê-lo aqui, aceite os cookies de Marketing.</p>'
+                    f'<div class="botones"><a class="btn btn-linea" href="{IG}" target="_blank" rel="noopener">Ver no Instagram</a>'
+                    '<button class="btn btn-linea" type="button" data-cookies>Configurar cookies</button></div></div></div>', "html.parser")
+                v.insert_after(bloque)
         elif fn != "blog.html":
             for v in soup.select("article .video"):
                 prev = v.find_previous_sibling()

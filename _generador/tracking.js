@@ -19,13 +19,13 @@
     t: 'Usamos cookies', p: 'Usamos cookies próprios e de terceiros para medir o uso do site e mostrar anúncios relevantes. Você pode aceitar todos, recusar ou escolher.',
     acc: 'Aceitar todos', rech: 'Recusar', conf: 'Configurar', guardar: 'Salvar escolha',
     est: 'Estatísticas', estD: 'Hotjar, Yandex Metrica e Google Analytics: como o site é usado.',
-    mkt: 'Marketing', mktD: 'Meta Pixel, Google Ads e Perfit: anúncios e campanhas.',
+    mkt: 'Marketing', mktD: 'Meta Pixel, Google Ads, Perfit e vídeos do Instagram: anúncios, campanhas e conteúdo.',
     nec: 'Necessários', necD: 'Preferências de tema e de cookies. Sempre ativos.', pol: 'Política de cookies', polUrl: 'cookies-br.html'
   } : {
     t: 'Usamos cookies', p: 'Usamos cookies propias y de terceros para medir el uso del sitio y mostrar anuncios relevantes. Podés aceptar todas, rechazarlas o elegir.',
     acc: 'Aceptar todas', rech: 'Rechazar', conf: 'Configurar', guardar: 'Guardar elección',
     est: 'Estadísticas', estD: 'Hotjar, Yandex Metrica y Google Analytics: cómo se usa el sitio.',
-    mkt: 'Marketing', mktD: 'Meta Pixel, Google Ads y Perfit: anuncios y campañas.',
+    mkt: 'Marketing', mktD: 'Meta Pixel, Google Ads, Perfit y videos de Instagram: anuncios, campañas y contenido.',
     nec: 'Necesarias', necD: 'Preferencias de tema y de cookies. Siempre activas.', pol: 'Política de cookies', polUrl: 'cookies-ue.html'
   };
 
@@ -76,6 +76,16 @@
       evento('PageView');
       /* Perfit (suscripción por email) */
       script(IDS.perfit);
+      /* Reels de Instagram (.ig-reel[data-ig]): se insertan recién con consentimiento de Marketing.
+         Instagram no permite reproducción automática: el visitante toca play. */
+      var reels = document.querySelectorAll('.ig-reel[data-ig]');
+      if (reels.length) {
+        reels.forEach(function (el) {
+          var u = el.getAttribute('data-ig');
+          el.innerHTML = '<blockquote class="instagram-media" data-instgrm-permalink="' + u + '?utm_source=ig_embed" data-instgrm-version="14"><a href="' + u + '" target="_blank" rel="noopener">Instagram</a></blockquote>';
+        });
+        script('https://www.instagram.com/embed.js');
+      }
     }
   }
 
