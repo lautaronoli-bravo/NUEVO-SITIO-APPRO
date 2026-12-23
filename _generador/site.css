@@ -826,3 +826,5 @@ section .avg-partner+.avg-partner{margin-top:14px}
 .avg-partner div>p.avg-nota{margin-top:6px;color:var(--slate)}
 html[data-theme="dark"] .avg-partner div>p:not(.rotulo):not(.avg-nota){color:#D6E0EE}
 .erp-grilla-2{max-width:780px;margin-inline:auto}
+.solo-pt{display:none!important}
+.nota-img{margin:28px 0}.nota-img img{width:100%;height:auto;border-radius:14px;border:1px solid var(--linea);box-shadow:0 10px 30px rgba(0,43,73,.08)}

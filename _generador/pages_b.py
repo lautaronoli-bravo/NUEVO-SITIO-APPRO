@@ -114,8 +114,40 @@ P["partner.html"] = ("Convertite en partner comercial", [
 ], "Programa de partners comerciales de BraVo: promocioná APPro ERP y ganá comisiones.")
 
 # ===================== BLOG + NOTAS =====================
-POSTS = POSTS1 + POSTS2 + POSTS3
-cards = "".join(f'<a class="post-card" href="blog-{p["slug"]}.html">{img(p["img"], p["title"])}<div><p class="rotulo">{p["date"]}</p><h3>{esc(p["title"])}</h3></div></a>' for p in POSTS)
+# Nota solo para Brasil (se oculta en el blog en español y queda noindex en español): novedades de APPro ERP Brasil.
+# Fuente: video "Novidades e Lançamentos do Sistema APPro ERP Brasil" (R9mjCisGMaY). No se nombra a ningún cliente.
+NOTA_BR = dict(slug="novedades-appro-erp-brasil", title="Novedades y lanzamientos de APPro ERP Brasil", date="Diciembre 2026",
+      img="img/blog-pt/novidades-brasil.jpg", yt="R9mjCisGMaY", solo_pt=True, body="""APPro ERP suma cuatro novedades para los centros de servicio de Brasil: alta de clientes por CNPJ, dirección automática por CEP, acceso rápido al PDF de la nota fiscal y fotos dentro de la cotización.
+# 1. Alta de clientes por CNPJ
+El alta de personas jurídicas ahora se completa sola con la consulta pública del CNPJ.
+- En la búsqueda de clientes, escribí el CNPJ o el nombre de la empresa.
+- Si no está cargada, hacé clic en el botón + para crear el cliente.
+- En el campo CPF/CNPJ, ingresá el CNPJ y hacé clic en la lupa.
+- Si el documento es válido, el formulario se completa con los datos públicos: razón social, nombre de fantasía, teléfono, email, calle, número y CEP.
+Solo queda revisar los datos, completar lo que falte y guardar la ficha.
+!img/pt/cliente-cnpj.jpg|Alta de cliente con los datos completados por la consulta del CNPJ
+# 2. Dirección automática por CEP
+- En el campo CEP, escribí el CEP del cliente o de la empresa.
+- Hacé clic en la lupa que está al lado.
+- El sistema consulta los datos públicos y completa la dirección.
+Solo hay que revisar la dirección y cargar el número y el complemento.
+!img/pt/endereco-cep.jpg|Ficha del cliente con la búsqueda de dirección por CEP
+# 3. PDF de la nota fiscal desde la pantalla de órdenes
+Con el ícono de check azul, el sistema abre el PDF de la nota fiscal para verlo o descargarlo.
+- Si el PDF no abre, revisá si la orden tiene solo servicios: en el flujo actual, los servicios no generan nota de producto.
+- Si el check azul no aparece, la orden todavía no se cerró. Todas las órdenes tienen que estar finalizadas para completar la facturación.
+- Si aparece un ícono negro con una X, la numeración de la nota no volvió. Lo más común: la nota todavía no se facturó, faltó stock o quedó pendiente un paso administrativo interno. En ese caso, abrí un ticket en el canal de soporte y lo resolvemos con vos.
+!img/pt/erp-ordens.jpg|Pantalla de órdenes de APPro ERP con los íconos de estado de la nota fiscal
+# 4. Fotos en la cotización
+Ahora se pueden adjuntar fotos dentro de la cotización, para uso interno: estado del vehículo, daños, piezas cambiadas o cualquier imagen para el historial.
+- Entrá al menú Gestión de cotizaciones.
+- Hacé clic derecho sobre la cotización.
+- Elegí la última opción, con el ícono de cámara.
+- Subí una imagen de la computadora o, desde una tablet o un celular, elegila de la galería o sacá la foto en el momento.
+Las fotos quedan guardadas para que el equipo las consulte cuando haga falta.
+!img/pt/orcamento-fotos.jpg|Foto adjunta a una cotización en APPro ERP""")
+POSTS = [NOTA_BR] + POSTS1 + POSTS2 + POSTS3
+cards = "".join(f'<a class="post-card{" solo-pt" if p.get("solo_pt") else ""}" href="blog-{p["slug"]}.html">{img(p["img"], p["title"])}<div><p class="rotulo">{p["date"]}</p><h3>{esc(p["title"])}</h3></div></a>' for p in POSTS)
 P["blog.html"] = ("Blog", [
  hero("Blog · Novedades", '<span class="pre">Novedades de</span><em>APPro ERP</em>', "Nuevas funcionalidades, lanzamientos y casos para sacarle más provecho a tu centro de servicios.", solo=True),
  sec(f'<div class="grilla g3">{cards}</div>', "gris"),
@@ -139,9 +171,9 @@ P["gracias.html"] = ("Gracias por tu contacto", [
  hero("Registro recibido", '<span class="pre">Gracias por</span>tu <em>contacto</em>', "Te compartimos la demo de prueba gratis por 30 días. Los datos de acceso te llegan por email.",
       btn("Solicitar reunión", CAL) + btn("Escribinos por WhatsApp", "https://wa.me/5491141889097", "linea"), solo=True,
       extra='<p style="margin-top:14px">Para solicitar una reunión con un comercial, hacé clic en el botón y elegí día y horario. También podés escribirnos a <a href="mailto:autopartespro@bravosm.com">autopartespro@bravosm.com</a>.</p>'),
- sec(dos(titulo("Videos", 'Mirá las funcionalidades <em>del sistema</em>', "Podés ver algunos videos de las funcionalidades del sistema en nuestro canal de YouTube.") + botones(btn("Ingresar a APPro ERP", "login.html", "linea"), btn("Ver tutoriales", "videos-tutoriales.html", "linea")), yt("wPipWvVlAp4", "APPro ERP")), "gris"),
+ sec(dos(titulo("Videos", 'Mirá las funcionalidades <em>del sistema</em>', "Podés ver algunos videos de las funcionalidades del sistema en nuestro canal de YouTube.") + botones(btn("Ingresar a APPro ERP", "login.html", "linea")), yt("wPipWvVlAp4", "APPro ERP")), "gris"),
 ], "Gracias por tu contacto.")
 
 P["login.html"] = ("Ingresar a APPro ERP", [
- hero("Clientes", '<span class="pre">Ingresar a</span>APPro <em>ERP</em>', "Accedé a APPro ERP con tu usuario y contraseña.", btn("Ingresar a APPro ERP", SISTEMA) + btn("Ver tutoriales", "videos-tutoriales.html", "linea"), solo=True),
+ hero("Clientes", '<span class="pre">Ingresar a</span>APPro <em>ERP</em>', "Accedé a APPro ERP con tu usuario y contraseña.", btn("Ingresar a APPro ERP", SISTEMA), solo=True),
 ], "Ingresá a APPro ERP.")

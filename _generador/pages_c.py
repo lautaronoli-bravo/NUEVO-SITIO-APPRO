@@ -35,11 +35,7 @@ TA = [("¿Cómo generar una nueva entrada?", "01-VIDEO-Tutorial%20Appro.mp4"), (
 TB = [("¿Cómo activar, desactivar o editar alarmas en BMP?", "01-VIDEO-TutorialBMP.mp4"), ("¿Cómo ver los códigos de reemplazo?", "02-VIDEO-TutorialBMP.mp4"), ("Configurar template por WhatsApp", "03-VIDEO-TutorialBMP.mp4"),
       ("Programar envíos BMP", "04-VIDEO-TutorialBMP.mp4"), ("Segmentar y enviar por WhatsApp y correo electrónico", "05-VIDEO-TutorialBMP.mp4"), ("Base de datos externa", "06-VIDEO-TutorialBMP.mp4"), ("Crear templates de WhatsApp", "07-VIDEO-TutorialBMP.mp4")]
 tut = lambda i, t, f: f'<div class="card"><div class="video" style="box-shadow:none"><video src="{VID}{f}" controls preload="none" playsinline></video></div><p class="rotulo" style="margin-top:6px">Tutorial {i}</p><h3>{t}</h3></div>'
-P["videos-tutoriales.html"] = ("Videos tutoriales", [
- hero("Tutoriales", '<span class="pre">Aprendé a usar</span><em>APPro ERP y BMP</em>', "Mirá nuestros video tutoriales para aprender de forma fácil a usar nuestros sistemas.", btn("Tutoriales APPro ERP", "#appro") + btn("Tutoriales BMP", "#bmp", "linea"), solo=True),
- sec(titulo("Tutoriales APPro ERP", 'Tutoriales <em>APPro ERP</em>') + grilla([tut(i + 1, t, f) for i, (t, f) in enumerate(TA)], "g3"), "gris", "appro"),
- sec(titulo("Tutoriales BMP", 'Tutoriales <em>BMP</em>', "Mirá nuestros video tutoriales para aprender de forma fácil a usar el sistema.") + grilla([tut(i + 1, t, f) for i, (t, f) in enumerate(TB)] + [f'<div class="card">{yt("SdC6oZGh7BM", "BMP + Inteligencia Artificial")}<p class="rotulo" style="margin-top:6px">Tutorial 8</p><h3>BMP + Inteligencia Artificial</h3></div>'], "g3"), "", "bmp"),
-], "Videos tutoriales de APPro ERP y BMP.")
+# Videos tutoriales: sin página (se sacaron del sitio); /videos-tutoriales redirige a APPro ERP (vercel.json).
 
 # ===================== SCANNER DE NEUMÁTICOS =====================
 P["scanner-de-neumaticos.html"] = ("Scanner de neumáticos", [

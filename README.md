@@ -18,6 +18,7 @@ las capturas de `img/` vienen de la carpeta de Drive de APPro ERP, con los datos
 | blog-encuestas-de-satisfaccion.html | ¡NUEVO! Mide y mejora tu calidad de servicio con las Encuestas de Satisfacción en APPro ERP |
 | blog-filtro-encuestas-bmp.html | Filtro Encuestas en BMP |
 | blog-marketing-con-ia.html | El Módulo de Marketing incorpora inteligencia artificial |
+| blog-novedades-appro-erp-brasil.html | Novedades y lanzamientos de APPro ERP Brasil |
 | blog-nuevo-formato-de-cotizacion.html | Nuevo formato de cotización: más claro, más rápido, más ventas |
 | blog-priorizacion-comercial.html | Nueva funcionalidad: Priorización comercial en el maestro de artículos |
 | blog-recordatorios-por-producto.html | Recordatorios por producto |
@@ -56,7 +57,6 @@ las capturas de `img/` vienen de la carpeta de Drive de APPro ERP, con los datos
 | stock-e-inventario.html | Stock e inventario |
 | testimonios.html | Testimonios |
 | turnos-recordatorios-y-reportes.html | Turnos, recordatorios y reportes |
-| videos-tutoriales.html | Videos tutoriales |
 
 ## Pendientes
 - Formularios (demo, partner, scanner, lanzamiento): falta conectarlos a un destino; hoy no envían.

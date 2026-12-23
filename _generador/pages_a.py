@@ -234,7 +234,7 @@ P["appro.html"] = ("CRM, marketing y fidelización BMP · APPro ERP", [
                card_num("02", "Campañas segmentadas de alto impacto", "Llegá al público correcto en el momento ideal. Segmentá tu base por historial, tipo de vehículo, frecuencia de visita y más."),
                card_num("03", "Asistencia con IA por SophIA BraVo", "Generá contenido profesional con simples instrucciones. Desde textos promocionales hasta mensajes listos para enviar por WhatsApp."),
                card_num("04", "Canales integrados: WhatsApp y email", "Enviá mensajes directamente desde BMP utilizando los canales que tus clientes ya usan. Sin salir del ecosistema APPro ERP.", True)], "g2"), "gris"),
- sec(dos(titulo("Video", 'BMP <em>en acción</em>') + botones(btn("Solicitá una demo", DEMO), btn("Ver tutoriales", "videos-tutoriales.html", "linea")), yt("SdC6oZGh7BM", "BMP"))),
+ sec(dos(titulo("Video", 'BMP <em>en acción</em>') + botones(btn("Solicitá una demo", DEMO)), yt("SdC6oZGh7BM", "BMP"))),
  sec(dos(titulo("Retorno", 'APPro ERP te permite medir <em>el retorno</em> sobre la inversión publicitaria', "Con BMP medí tus campañas de Google, Meta y WhatsApp, y aumentá el ticket promedio y las cotizaciones con la herramienta de inspección más eficiente del mercado."),
          img("2025/09/APPro-SEP25-Original.pptx.png", "Reporte de retorno en APPro ERP")), "azul"),
  sec(titulo("Etapas", 'Una herramienta para <em>cada momento</em> del cliente')

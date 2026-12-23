@@ -52,7 +52,6 @@ TIPOS = [("software-para-talleres-mecanicos.html", "Talleres mecánicos", "Órde
 RECURSOS = [("casos-de-exito.html", "Casos de éxito", "Resultados de centros que usan APPro ERP"),
             ("testimonios.html", "Testimonios", "Lo que dicen nuestros clientes"),
             ("blog.html", "Blog", "Novedades y buenas prácticas"),
-            ("videos-tutoriales.html", "Videos tutoriales", "Aprendé a usar cada función"),
             ("quienes-somos.html", "Quiénes somos", "BraVo Digital Solutions"),
             ("partner.html", "Partner", "Sumate como socio comercial")]
 
@@ -132,7 +131,7 @@ def footer():
 <div><img src="{LOGO_ERP_B}" alt="APPro ERP" width="128" height="52" style="margin-bottom:14px"><p>Software de centros de servicio automotriz. Con el respaldo de BraVo Digital Solutions.</p><a href="mailto:contact@bravosm.com" style="margin-top:10px;font-weight:700">contact@bravosm.com</a></div>
 {col("Soluciones", [(h, t) for h, t, d, k in SOL] + [("soluciones.html", "Todas las soluciones")])}
 {col("Empresa", NAV + [("testimonios.html", "Testimonios")])}
-{col("Clientes", [(SISTEMA, "Ingresar a APPro ERP"), ("videos-tutoriales.html", "Videos tutoriales"), (DEMO, "Solicitud de demo"), (WA, "WhatsApp")])}
+{col("Clientes", [(SISTEMA, "Ingresar a APPro ERP"), (DEMO, "Solicitud de demo"), (WA, "WhatsApp")])}
 {col("Legales", [("aviso-legal.html", "Aviso legal"), ("descargo-de-responsabilidad.html", "Descargo de responsabilidad"), ("privacidad-ue.html", "Privacidad (UE)"), ("privacidad-uk.html", "Privacidad (UK)"), ("privacidad-br.html", "Privacidad (BR)"), ("cookies-ue.html", "Cookies (UE)"), ("cookies-uk.html", "Cookies (UK)"), ("cookies-br.html", "Cookies (BR)"), ("#cookies", "Configurar cookies")])}
 </div>
 <div class="pie-base"><span>Software de centros de servicio automotriz · © 2026 APPro Soluciones Digitales.<span class="pie-avg" data-solo-pais="mx"> Partner de implementación en México (no exclusivo): Avanguardia Tech.</span><span class="pie-avg" data-solo-pais="br"> Partners en Brasil (no exclusivos): IT Brasil (implementación) y SIGA 2R (comercial y consultoría).</span></span><label class="pie-pais">País <select data-pais-sel aria-label="Tu país"><option value="ar">Argentina</option><option value="mx">México</option><option value="br">Brasil</option><option value="latam">Otro país</option></select></label><span><a href="https://www.facebook.com/autopartesproCRM" style="display:inline">Facebook</a> · <a href="https://www.instagram.com/autopartespro/" style="display:inline">Instagram</a></span></div>
@@ -383,6 +382,9 @@ def markup(text):
             out.append(f"<h3>{esc(ln[3:])}</h3>")
         elif ln.startswith("# "):
             out.append(f"<h2>{esc(ln[2:])}</h2>")
+        elif ln.startswith("!"):  # imagen: "!img/ruta.jpg|texto alternativo"
+            src, _, alt = ln[1:].partition("|")
+            out.append(f'<figure class="nota-img">{img(src.strip(), alt.strip())}</figure>')
         elif ln.startswith("> "):
             out.append(f'<p class="cta-linea">{esc(ln[2:])}</p>')
         else:

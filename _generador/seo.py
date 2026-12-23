@@ -16,7 +16,6 @@ DESC = {
  "checklist.html": "Checklist digital de inspección para talleres: registrá el estado del vehículo, firmá la conformidad y compartilo con tu cliente.",
  "solicitud-de-demo.html": "Pedí tu demo gratis de APPro ERP. Te mostramos cómo ordenar tu centro de servicio, cotizar más rápido y fidelizar clientes, sin costo.",
  "partner.html": "Sumate como partner comercial de APPro ERP y ofrecé un sistema de gestión para centros de servicio automotriz a tus clientes del rubro.",
- "videos-tutoriales.html": "Videos tutoriales de APPro ERP: cómo cargar órdenes, cotizar, usar el checklist y configurar tu centro de servicio paso a paso.",
  "software-para-talleres-mecanicos.html": "Software para talleres mecánicos: órdenes de servicio, checklist digital, cotizaciones y recordatorios por WhatsApp en APPro ERP. Pedí una demo.",
  "software-para-lubricentros.html": "Software para lubricentros: órdenes de servicio, recordatorios por producto, stock precargado y cotizaciones con APPro ERP. Pedí una demo gratis.",
  "software-para-gomerias.html": "Software para gomerías: escaneo de neumáticos con ScanPro, cotizaciones con formas de pago y recordatorios por WhatsApp con APPro ERP.",
@@ -24,7 +23,7 @@ DESC = {
  "software-para-redes-de-servicio.html": "Software para redes de centros de servicio: reportes gerenciales, stock por sucursal y API de integración con APPro ERP. Pedí una demo.",
 }
 # Páginas que no deben indexarse (gracias y login).
-NOINDEX = {"gracias.html", "login.html", "scanner-de-neumaticos.html", "scanpro.html"}  # scanner: oculto (sin menú ni enlaces)
+NOINDEX = {"blog-novedades-appro-erp-brasil.html", "gracias.html", "login.html", "scanner-de-neumaticos.html", "scanpro.html"}  # scanner: oculto (sin menú ni enlaces)
 # Páginas nuevas sin versión en portugués (pendiente de traducción y revisión comercial).
 NO_PT = {"software-para-talleres-mecanicos.html", "software-para-lubricentros.html", "software-para-gomerias.html", "software-para-concesionarias.html", "software-para-redes-de-servicio.html"}
 
@@ -45,5 +44,4 @@ DESC_PT = {
  "stock-e-inventario.html": "Inventário valorizado por filial e depósito, tabelas de preços, compras com IA e transferências entre lojas no APPro ERP.",
  "testimonios.html": "Depoimentos de oficinas que usam o APPro ERP para orçar, organizar suas ordens de serviço e fidelizar clientes. Leia o que contam seus donos.",
  "turnos-recordatorios-y-reportes.html": "Agenda de serviços, lembretes automáticos por e-mail e WhatsApp e relatórios gerenciais por filial no APPro ERP.",
- "videos-tutoriales.html": "Vídeos tutoriais do APPro ERP: como lançar ordens, orçar, usar o checklist e configurar seu centro de serviço passo a passo.",
 }

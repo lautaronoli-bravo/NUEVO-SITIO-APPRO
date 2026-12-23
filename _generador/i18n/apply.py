@@ -107,12 +107,24 @@ for f in sorted(glob.glob(SITE + "*.html")):
                 for a in ("srcset", "sizes"): im.attrs.pop(a, None)
             elif fn != "blog.html" and any(src.endswith(k) for k in BLOG_IMG_FUERA):
                 im.decompose()
-        if fn != "blog.html":
+        for c in soup.select(".solo-pt"):
+            c["class"] = [k for k in c["class"] if k != "solo-pt"]
+        if fn == "blog-novedades-appro-erp-brasil.html":  # nota solo para Brasil: se indexa en portugués y conserva su video
+            for m in soup.find_all("meta", attrs={"name": "robots"}): m.decompose()
+        elif fn != "blog.html":
             for v in soup.select("article .video"):
                 prev = v.find_previous_sibling()
                 if prev is not None and prev.name in ("h2", "h3") and prev.get_text(strip=True) in ("Veja como funciona",):
                     prev.decompose()
                 v.decompose()
+    # Capturas del sistema en portugués (img/pt/, con la red y los datos de clientes tapados) en lugar de las capturas en español.
+    CAP_PT = {"../img/erp-ordenes-zoom.jpg": "erp-ordens.jpg", "../img/tab-compras.jpg": "faturas.jpg", "../img/tab-cotizaciones.jpg": "cotacoes.jpg"}
+    for im in soup.find_all("img"):
+        if im.get("src") in CAP_PT:
+            from PIL import Image as _I
+            n = "estoque.jpg" if (fn == "stock-e-inventario.html" and im["src"] == "../img/tab-compras.jpg") else CAP_PT[im["src"]]
+            w, h = _I.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "img", "pt", n)).size
+            im["src"] = "../img/pt/" + n; im["width"], im["height"] = str(w), str(h)
     # Inicio en portugués: la foto del taller lleva una bandera de Brasil en la pared.
     for im in soup.find_all("img", src="../img/hero-taller.jpg"):
         im["src"] = "../img/hero-taller-br.jpg"

@@ -61,8 +61,8 @@ T = {
 937: "Você pode promover o APPro ERP conectando-nos com possíveis clientes para que fechemos a venda e você receba as suas comissões. Busca uma oportunidade empolgante para aumentar a sua renda? Colabore com a gente e traga os seus leads para a BraVo!",
 938: "O que oferecemos?", 939: "O que", 940: "oferecemos", 941: "Suporte integral", 942: "A nossa equipe comercial vai trabalhar os seus leads, e você terá o apoio necessário para fechar cada venda.", 943: "Comissões atrativas", 944: "Ganhe comissões por cada venda realizada a partir dos seus leads.",
 945: "Reuniões periódicas", 946: "Mantenha-se atualizado com reuniões regulares para revisar o avanço de cada lead e otimizar estratégias.", 947: "Serviços completos",
-948: "A BraVo cuida da implementação dos sistemas, do atendimento ao cliente e mais, garantindo que os seus clientes recebam o melhor serviço.", 949: "Sem exclusividade", 950: "Trabalhe com a gente e com outras oportunidades: não há limites para a sua renda!",
+948: "A BraVo cuida da implantação dos sistemas, do atendimento ao cliente e mais, garantindo que os seus clientes recebam o melhor serviço.", 949: "Sem exclusividade", 950: "Trabalhe com a gente e com outras oportunidades: não há limites para a sua renda!",
 951: "Como parceiro você poderá", 952: "Fale com a gente hoje e comece a", 953: "construir um futuro de sucesso", 954: "Oferecer o sistema APPro ERP a centros de serviço, oficinas e lojas de pneus.", 955: "Receber comissões atrativas por cada licença vendida.",
-956: "Contar com suporte de implementação e marketing oferecido pela BraVo.", 957: "Trabalhar junto com a nossa equipe comercial para garantir o sucesso de cada venda.",
+956: "Contar com suporte de implantação e marketing oferecido pela BraVo.", 957: "Trabalhar junto com a nossa equipe comercial para garantir o sucesso de cada venda.",
 958: "A nossa equipe é formada por profissionais com ampla trajetória no setor: já assessoramos mais de 500 empresas de pós-venda automotivo em países da América Latina.",
 }

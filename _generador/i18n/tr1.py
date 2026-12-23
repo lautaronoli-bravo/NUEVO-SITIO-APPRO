@@ -63,7 +63,7 @@ T = {
 390: "Gere um diagnóstico rápido e preciso que ajuda você a aumentar as vendas",
 391: "Uma nova tecnologia vai marcar um antes e um depois nos centros de serviço: você não só poderá enviar ao cliente, de forma digital, um relatório do estado dos pneus, como também lembretes automáticos por WhatsApp sugerindo a troca ou uma revisão.",
 392: "Além disso, é possível integrá-lo ao módulo de marketing do APPro ERP, com o qual você poderá ativar lembretes automáticos quando chegar a hora de trocar os pneus, garantindo que os seus clientes voltem ao seu centro de serviços no momento certo.",
-393: "Implementação simples", 394: "Requer um dispositivo móvel Android ou iOS com câmera: configuração rápida e sem complicações.", 395: "Conexão estável à internet.", 396: "Ativar o sistema de gestão de oficinas.", 397: "Fazer o treinamento da equipe.",
+393: "Implantação simples", 394: "Requer um dispositivo móvel Android ou iOS com câmera: configuração rápida e sem complicações.", 395: "Conexão estável à internet.", 396: "Ativar o sistema de gestão de oficinas.", 397: "Fazer o treinamento da equipe.",
 398: "Leve o seu centro de serviços ao próximo nível",
 399: "O scanner, integrado ao APPro ERP, não só melhora os processos internos, como também oferece ferramentas para analisar a qualidade dos seus clientes, impulsionar vendas recorrentes e programar ações estratégicas.",
 400: "Solicite uma demonstração hoje mesmo! Fale com a nossa equipe comercial de toda a América Latina e prepare-se para transformar o seu negócio.", 401: "Solicitar demo",

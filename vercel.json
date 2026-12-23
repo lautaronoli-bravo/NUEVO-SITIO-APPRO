@@ -96,12 +96,12 @@
     },
     {
       "source": "/bravo-academy{/}?",
-      "destination": "/videos-tutoriales.html",
+      "destination": "/appro-erp.html",
       "permanent": true
     },
     {
       "source": "/videos-tutoriales{/}?",
-      "destination": "/videos-tutoriales.html",
+      "destination": "/appro-erp.html",
       "permanent": true
     },
     {
@@ -411,12 +411,12 @@
     },
     {
       "source": "/bravo-academy.html",
-      "destination": "/videos-tutoriales.html",
+      "destination": "/appro-erp.html",
       "permanent": true
     },
     {
       "source": "/pt/bravo-academy.html",
-      "destination": "/pt/videos-tutoriales.html",
+      "destination": "/pt/appro-erp.html",
       "permanent": true
     },
     {
@@ -437,6 +437,21 @@
     {
       "source": "/pt/bmp.html",
       "destination": "/pt/appro.html#bmp",
+      "permanent": true
+    },
+    {
+      "source": "/videos-tutoriales.html",
+      "destination": "/appro-erp.html",
+      "permanent": true
+    },
+    {
+      "source": "/pt/videos-tutoriales.html",
+      "destination": "/pt/appro-erp.html",
+      "permanent": true
+    },
+    {
+      "source": "/pt/videos-tutoriales{/}?",
+      "destination": "/pt/appro-erp.html",
       "permanent": true
     }
   ]
