@@ -215,7 +215,7 @@ home = [
           ig_reel(IG_LTE)), "gris"),
  ERP_SOPHIA,
   sec(dos(titulo("App APPro ERP", 'Ahora disponible <em>en Play Store</em>', "Órdenes, checklist, escaneo de neumáticos, firma y multimedia desde el celular del técnico.") + play_badge(),
-         img("img/app-detalle.jpg", "App de APPro ERP: detalle de la orden con vehículo, cliente y acciones"))
+         '<div class="app-tarjeta">' + img("img/app-detalle.jpg", "App de APPro ERP: detalle de la orden con vehículo, cliente y acciones") + '</div>')
      + '<div class="telefonos carrusel angosto" style="margin-top:40px">' + "".join(img(f"img/app-{a}.jpg", t) for a, t in APP_PANTALLAS) + '</div>', "gris"),
  ERP_FIDEL,
  ERP_CLIENTES,

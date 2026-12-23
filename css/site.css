@@ -880,3 +880,9 @@ html[data-theme="dark"] .logo-evento img{background:#fff;padding:8px 12px;border
 html[data-theme="dark"] .asoc-card{background:transparent}
 html[data-theme="dark"] .asoc-logos img{filter:brightness(0) invert(1);opacity:.8}
 @media (max-width:760px){.asoc-card{grid-template-columns:1fr;padding:28px 22px;gap:26px}.asoc-logos{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:18px}.asoc-logos img{height:34px}.asoc img{height:30px}}
+
+/* Captura de la app (Play Store): celular chico y prolijo */
+.app-tarjeta{width:100%;max-width:280px;margin:0 auto;padding:10px;border-radius:38px;background:#0C2236;box-shadow:0 24px 60px rgba(0,43,73,.22)}
+.app-tarjeta img{display:block;width:100%;height:auto;border-radius:28px;max-height:none}
+@media (max-width:960px){.app-tarjeta{max-width:230px}}
+html[data-theme="dark"] .app-tarjeta{background:#22384D}
