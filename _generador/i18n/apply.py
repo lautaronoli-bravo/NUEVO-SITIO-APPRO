@@ -98,6 +98,7 @@ for f in sorted(glob.glob(SITE + "*.html")):
             "notas/pirelli-conecta.jpg": "pirelli-conecta.jpg",
             "notas/latin-tyre-expo.jpg": "latin-tyre-expo.jpg",
             "notas/asociaciones.jpg": "asociaciones.jpg",
+            "notas/encuentro-neumatico.jpg": "encuentro-neumatico.jpg",
             "2026/04/portadas-blog-1.png": "chat-integrado.jpg",
             "2026/04/portadas-blog-2.png": "pesquisas-satisfacao.jpg",
             "2024/10/1726767546583-Portada-mailing-BRAVO-Perfit-750x350-1.png": "bmp-pesquisas.jpg",

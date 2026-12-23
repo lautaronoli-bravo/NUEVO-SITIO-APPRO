@@ -258,7 +258,19 @@ La Asociación Brasileña de las Distribuidoras Bridgestone Bandag representa a 
 # Por qué participamos
 Estar cerca de las asociaciones nos permite conocer de primera mano los desafíos de los centros de servicio, compartir lo que aprendemos con más de 800 centros que operan con APPro ERP y sumar herramientas de gestión e inteligencia artificial a la agenda del sector.""")
 
-POSTS = [NOTA_ASOC, NOTA_SPIRIT, NOTA_BR, NOTA_EXPOBOR, NOTA_LTE, NOTA_PIRELLI] + POSTS1 + POSTS2 + POSTS3
+NOTA_UCON = dict(slug="appro-erp-en-el-encuentro-nacional-del-neumatico", title="APPro ERP en el 1° Encuentro Nacional del Neumático", date="Octubre 2026",
+      img="img/notas/encuentro-neumatico.jpg", ig=IG_UCON, link=("UCON ↗", "https://ucon.com.ar"), body="""Matías Borges, cofundador de APPro ERP, participó como expositor del 1° Encuentro Nacional del Neumático, organizado por FAN, UCON y ARAN en Villa Carlos Paz, Córdoba, en octubre de 2026.
+# La charla
+Su exposición abordó uno de los grandes desafíos de las empresas del sector: proteger la rentabilidad en una economía abierta y digitalizada.
+- Gestión: cómo medir el negocio para tomar mejores decisiones.
+- Estrategias comerciales para vender más servicios y fidelizar clientes.
+- Herramientas que mejoran la toma de decisiones y fortalecen la competitividad.
+# El encuentro
+El Encuentro Nacional del Neumático reunió a comerciantes y centros de servicio de todo el país para compartir experiencias, generar vínculos y pensar los nuevos desafíos del sector. Desde FAN, UCON y ARAN agradecieron la participación de APPro ERP y su aporte a la comunidad.
+# Por qué participamos
+APPro ERP es miembro de UCON y participa activamente en las asociaciones del sector del neumático de Argentina, México y Brasil, compartiendo lo que aprendemos con más de 800 centros de servicio de la región.""")
+
+POSTS = [NOTA_ASOC, NOTA_UCON, NOTA_SPIRIT, NOTA_BR, NOTA_EXPOBOR, NOTA_LTE, NOTA_PIRELLI] + POSTS1 + POSTS2 + POSTS3
 cards = "".join(f'<a class="post-card{" solo-pt" if p.get("solo_pt") else ""}" href="blog-{p["slug"]}.html">{img(p["img"], p["title"])}<div><p class="rotulo">{p["date"]}</p><h3>{esc(p["title"])}</h3></div></a>' for p in POSTS)
 P["blog.html"] = ("Blog", [
  hero("Blog · Novedades", '<span class="pre">Novedades de</span><em>APPro ERP</em>', "Nuevas funcionalidades, lanzamientos y casos para sacarle más provecho a tu centro de servicios.", solo=True),

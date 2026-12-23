@@ -7,12 +7,13 @@ Sitio estático (HTML + CSS, sin build). Se publica con GitHub Pages desde `main
 Las imágenes, fotos del equipo y videos del WordPress anterior están copiados en `img/wp/` (misma estructura de carpetas que `wp-content/`);
 las capturas de `img/` vienen de la carpeta de Drive de APPro ERP, con los datos de clientes difuminados.
 
-## Páginas (52)
+## Páginas (53)
 | Archivo | Título |
 |---|---|
 | appro-erp.html | APPro ERP |
 | appro.html | CRM, marketing y fidelización BMP · APPro ERP |
 | aviso-legal.html | Aviso legal / Imprint |
+| blog-appro-erp-en-el-encuentro-nacional-del-neumatico.html | APPro ERP en el 1° Encuentro Nacional del Neumático |
 | blog-appro-erp-en-expobor.html | APPro ERP en Expobor 2026 |
 | blog-appro-erp-en-las-asociaciones-del-sector.html | APPro ERP, miembro de las asociaciones del sector del neumático |
 | blog-appro-erp-en-latin-tyre-expo.html | APPro ERP en Latin Tyre & Auto Parts Expo 2026 |
