@@ -187,6 +187,13 @@ home = [
           + botones(btn("Leer la nota", "blog-appro-erp-en-pirelli-conecta.html", "linea") + '<a class="btn btn-linea" href="https://www.pirelliconecta.com.br" target="_blank" rel="noopener">Pirelli Conecta ↗</a>'),
           ig_reel()), "gris"),
   asi_se_ve(botones(btn("Conocé APPro ERP", "appro-erp.html", "linea"))),
+  # Solo Brasil (solo-pt): APPro ERP + SpiritShop, con el reel.
+  sec(dos(titulo("E-commerce · Brasil", 'E-commerce integrado <em>a tu negocio</em>',
+                 "APPro ERP + SpiritShop: la plataforma de e-commerce especialista en el sector automotriz desde 2015, para que tu centro de servicios venda también por internet.")
+          + '<p class="logos-spirit">' + img("img/logo-appro-erp.svg", "APPro ERP", "logo-appro") + '<span>+</span>' + img("img/socios/spiritshop.svg", "SpiritShop", "logo-spirit") + '</p>'
+          + checks(["Búsqueda por vehículo y por medida, con agendamiento de la instalación", "Pagos con Pix, tarjeta y boleto, y envío con cotización en tiempo real", "Tienda para el consumidor final (B2C), para mayoristas (B2B) o las dos"])
+          + botones(btn("Leer la nota", "blog-appro-erp-y-spiritshop.html", "linea") + f'<a class="btn btn-linea" href="{SPIRIT}" target="_blank" rel="noopener">SpiritShop ↗</a>'),
+          ig_reel(IG_SPIRIT)), "solo-pt"),
   sec(grilla([stat("+12", "Años de experiencia vertical"), stat("+800", "Centros de servicio operando"), stat("9", "Países de América Latina"),
              stat("+30%", "Incremento de ticket promedio"), stat("+2M", "Órdenes de servicio generadas"), stat("+1,3M", "Clientes creados")], "g3"), "chica"),
  sec('<p class="recomendado">Recomendado y desarrollado especialmente para <b>gomerías, llanteras, llanterías, servitecas, vulcanizadoras, lubricentros, talleres mecánicos y redes multisucursal</b>.</p>'

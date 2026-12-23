@@ -854,3 +854,9 @@ html[data-theme="dark"] .caso-logo-txt{color:#fff}
 .ig-aviso{border:1px dashed var(--linea);border-radius:var(--r-m);padding:22px;text-align:center;background:var(--gris-1)}
 .ig-aviso .botones{justify-content:center}
 html[data-theme="dark"] .ig-aviso{background:transparent}
+
+/* APPro ERP + SpiritShop (inicio, solo Brasil) */
+.logos-spirit{display:flex;align-items:center;gap:18px;margin:6px 0 18px}
+.logos-spirit img{height:40px;width:auto}
+.logos-spirit span{font:800 1.8rem/1 Manrope,sans-serif;color:var(--rojo)}
+html[data-theme="dark"] .logos-spirit img{filter:brightness(0) invert(1)}
