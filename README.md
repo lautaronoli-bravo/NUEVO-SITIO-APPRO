@@ -7,12 +7,13 @@ Sitio estático (HTML + CSS, sin build). Se publica con GitHub Pages desde `main
 Las imágenes, fotos del equipo y videos del WordPress anterior están copiados en `img/wp/` (misma estructura de carpetas que `wp-content/`);
 las capturas de `img/` vienen de la carpeta de Drive de APPro ERP, con los datos de clientes difuminados.
 
-## Páginas (47)
+## Páginas (48)
 | Archivo | Título |
 |---|---|
 | appro-erp.html | APPro ERP |
 | appro.html | CRM, marketing y fidelización BMP · APPro ERP |
 | aviso-legal.html | Aviso legal / Imprint |
+| blog-appro-erp-en-pirelli-conecta.html | APPro ERP en Pirelli Conecta |
 | blog-appro-erp-nueva-era.html | APPro ERP: la nueva era para la gestión automotriz inteligente |
 | blog-chat-integrado.html | ¡NUEVO! Revoluciona tu comunicación con el Chat Integrado de APPro ERP |
 | blog-encuestas-de-satisfaccion.html | ¡NUEVO! Mide y mejora tu calidad de servicio con las Encuestas de Satisfacción en APPro ERP |

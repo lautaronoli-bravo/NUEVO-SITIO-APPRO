@@ -202,18 +202,27 @@ Ahora se pueden adjuntar fotos dentro de la cotización, para uso interno: estad
 - Subí una imagen de la computadora o, desde una tablet o un celular, elegila de la galería o sacá la foto en el momento.
 Las fotos quedan guardadas para que el equipo las consulte cuando haga falta.
 !img/pt/orcamento-fotos.jpg|Foto adjunta a una cotización en APPro ERP""")
-POSTS = [NOTA_BR] + POSTS1 + POSTS2 + POSTS3
+
+NOTA_PIRELLI = dict(slug="appro-erp-en-pirelli-conecta", title="APPro ERP en Pirelli Conecta", date="Diciembre 2026",
+      img="img/notas/pirelli-conecta.jpg", ig=IG_APPRO_BR, body="""APPro ERP participó de Pirelli Conecta, en Brasil, con una palestra y un stand propio.
+# La palestra
+Ricardy Drygala y Matias Borges presentaron los servicios de APPro ERP para los centros de servicio automotriz.
+# El stand
+En el stand, el equipo mostró los productos de APPro ERP a los visitantes del evento.
+Más información sobre Pirelli Conecta en pirelliconecta.com.br.""")
+
+POSTS = [NOTA_PIRELLI, NOTA_BR] + POSTS1 + POSTS2 + POSTS3
 cards = "".join(f'<a class="post-card{" solo-pt" if p.get("solo_pt") else ""}" href="blog-{p["slug"]}.html">{img(p["img"], p["title"])}<div><p class="rotulo">{p["date"]}</p><h3>{esc(p["title"])}</h3></div></a>' for p in POSTS)
 P["blog.html"] = ("Blog", [
  hero("Blog · Novedades", '<span class="pre">Novedades de</span><em>APPro ERP</em>', "Nuevas funcionalidades, lanzamientos y casos para sacarle más provecho a tu centro de servicios.", solo=True),
  sec(f'<div class="grilla g3">{cards}</div>', "gris"),
 ], "Novedades y nuevas funcionalidades de APPro ERP.")
 for p in POSTS:
-    media = (yt(p["yt"], p["title"]) if p.get("yt") else "")
+    media = (yt(p["yt"], p["title"]) if p.get("yt") else "") + (ig_reel(p["ig"]) if p.get("ig") else "")
     extra = img(p["extra_img"], p["title"], "portada") if p.get("extra_img") else ""
     body = (f'<section class="sec"><div class="wrap"><article class="articulo"><p class="rotulo"><a href="blog.html" style="text-decoration:none">Blog</a> · {p["date"]}</p>'
             f'<h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">{esc(p["title"])}</h1>{img(p["img"], p["title"], "portada")}{markup(p["body"])}{extra}{media}'
-            f'<div class="botones" style="margin-top:28px">{btn("Solicitá una demo", DEMO)}{btn("Solicitar reunión", CAL, "linea")}{btn("Volver al blog", "blog.html", "linea")}</div></article></div></section>')
+            f'<div class="botones" style="margin-top:28px">{btn("Solicitá una demo", DEMO)}{btn("Solicitar reunión", CAL, "linea")}{btn("Volver al blog", "blog.html", "linea")}{'<a class="btn btn-linea" href="https://www.pirelliconecta.com.br" target="_blank" rel="noopener">Pirelli Conecta ↗</a>' if p["slug"] == "appro-erp-en-pirelli-conecta" else ""}</div></article></div></section>')
     P[f'blog-{p["slug"]}.html'] = (p["title"], [body], p["title"])
 
 # ===================== DEMO / GRACIAS / LOGIN =====================

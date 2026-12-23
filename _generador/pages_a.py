@@ -181,6 +181,11 @@ home = [
       btn("Solicitá una demo", DEMO) + btn("Consultá por WhatsApp", WA, "linea"),
       HERO_FOTO),
   '<div class="franja"><div class="wrap"><p class="rotulo">Trabajamos con</p>' + PROV + '</div></div>',
+  # Novedad: APPro ERP en Pirelli Conecta (Brasil), con el reel de @appro_brasil.
+  sec(dos(titulo("Novedades · Brasil", 'APPro ERP <em>en Pirelli Conecta</em>',
+                 "Participamos de Pirelli Conecta con una palestra de Ricardy Drygala y Matias Borges sobre los servicios de APPro ERP, y un stand donde presentamos nuestros productos.")
+          + botones(btn("Leer la nota", "blog-appro-erp-en-pirelli-conecta.html", "linea") + '<a class="btn btn-linea" href="https://www.pirelliconecta.com.br" target="_blank" rel="noopener">Pirelli Conecta ↗</a>'),
+          ig_reel()), "gris"),
   asi_se_ve(botones(btn("Conocé APPro ERP", "appro-erp.html", "linea"))),
   sec(grilla([stat("+12", "Años de experiencia vertical"), stat("+800", "Centros de servicio operando"), stat("9", "Países de América Latina"),
              stat("+30%", "Incremento de ticket promedio"), stat("+2M", "Órdenes de servicio generadas"), stat("+1,3M", "Clientes creados")], "g3"), "chica"),

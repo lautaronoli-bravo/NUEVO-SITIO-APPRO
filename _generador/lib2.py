@@ -393,3 +393,13 @@ def markup(text):
             out.append(f"<p>{esc(ln)}</p>")
     flush()
     return "\n".join(out)
+
+
+# Reel de Instagram de APPro Brasil. tracking.js lo inserta solo con consentimiento de Marketing;
+# sin consentimiento queda esta tarjeta. Instagram no permite que el video arranque solo.
+IG_APPRO_BR = "https://www.instagram.com/reel/DW9vYP0j8rg/"
+def ig_reel(url=IG_APPRO_BR):
+    return (f'<div class="ig-reel" data-ig="{url}"><div class="ig-aviso">'
+            '<p>Video de Instagram de APPro Brasil. Para verlo acá, aceptá las cookies de Marketing.</p>'
+            f'<div class="botones"><a class="btn btn-linea" href="{url}" target="_blank" rel="noopener">Ver en Instagram</a>'
+            '<button class="btn btn-linea" type="button" data-cookies>Configurar cookies</button></div></div></div>')
