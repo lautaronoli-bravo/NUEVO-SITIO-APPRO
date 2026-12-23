@@ -831,3 +831,8 @@ html[data-theme="dark"] .avg-partner div>p:not(.rotulo):not(.avg-nota){color:#D6
 .caso-logo{margin:0 0 18px}.caso-logo img{height:44px;width:auto}
 .caso-logo .solo-oscuro,html[data-theme="dark"] .caso-logo .solo-claro{display:none}html[data-theme="dark"] .caso-logo .solo-oscuro{display:inline}
 .caso-foto{width:100%;height:auto;border-radius:18px;box-shadow:0 18px 40px rgba(0,43,73,.14)}
+.caso-pais{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 12px 6px 8px;border:1px solid var(--linea);border-radius:999px;background:#fff;font-weight:700;font-size:.85rem;color:var(--ink)}
+.caso-pais svg{border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+html[data-theme="dark"] .caso-pais{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+.caso-logo-panel{display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;padding:12%;background:#fff;border:1px solid var(--linea);border-radius:18px;box-shadow:0 18px 40px rgba(0,43,73,.10)}
+.caso-logo-panel img{width:100%;height:auto;max-height:100%;object-fit:contain}

@@ -59,26 +59,41 @@ P["precios.html"] = ("Precios", [
 ], "Planes APPro ERP para Argentina (Digital+, Smart, Vision y Corporativo) y planes Digital, Smart y Vision para México y Brasil.", TAB_JS)
 
 # ===================== CASOS =====================
-# Caso Rio Claro Pneus (Brasil): solo en la versión en portugués (clase solo-pt; apply.py la saca en pt/).
-# Logo y foto de la tienda de Betim tomados de rioclaropneus.com.br/pages/nossas-lojas. Nombrar a Rio Claro solo aquí (lo pidió BraVo).
-CASO_RIO_CLARO = sec('<div class="solo-pt">' + dos(
-    '<p class="caso-logo"><img src="img/casos/rio-claro-logo.svg" alt="Rio Claro Pneus" width="1363" height="285" class="solo-claro" loading="lazy"><img src="img/casos/rio-claro-logo-blanco.svg" alt="Rio Claro Pneus" width="1363" height="285" class="solo-oscuro" loading="lazy"></p>'
-    + titulo("Caso de éxito · Brasil", 'Rio Claro Pneus: implementación exitosa <em>en el tiempo previsto</em>',
-             "Rio Claro Pneus, red de centros de neumáticos y servicios en Brasil, completó la implementación de APPro ERP dentro del plazo establecido.")
-    + '<p>El trabajo en equipo entre Rio Claro y BraVo permite actualizar el sistema de forma permanente según las necesidades de la operación.</p>'
-    + checks(["Inicio de la operación: la parte comercial y administrativa esencial.", "Expansión: fidelización y marketing.", "Siguiente paso: uso de datos con inteligencia artificial."])
-    + '<p>Un progreso continuo que va a permitir cumplir los objetivos de la operación y mejorar las ventas y la rentabilidad.</p>',
-    img("img/casos/rio-claro-loja.jpg", "Tienda de Rio Claro Pneus en Betim, Brasil", "caso-foto")) + '</div>', "gris")
+# ---- Casos destacados (arriba de Casos de éxito, en español y portugués), cada uno con la bandera de su país ----
+# Logos y foto de cada sitio: rioclaropneus.com.br (logo y tienda de Betim), milla.com.ar (logo), polyllantas.com (logo).
+# Sin foto de sucursal en el sitio de Milla ni en el de Polyllantas: va el logo. Nombrar a los clientes solo en estos casos (lo pidió BraVo).
+def caso(pais_flag, pais, rot, h2, baj, texto, items, media, fondo="", inv=False, logo=""):
+    return sec(dos((logo or "") + f'<p class="caso-pais">{pais_flag}<span>{pais}</span></p>' + titulo(rot, h2, baj)
+                   + f'<p>{texto[0]}</p>' + checks(items) + (f'<p>{texto[1]}</p>' if len(texto) > 1 else ""), media, inv), fondo)
+
+def logo_panel(src, alt):
+    return f'<div class="caso-logo-panel">{img(src, alt)}</div>'
+
+CASO_RIO_CLARO = caso(FLAG_BR, "Brasil", "Caso de éxito", 'Rio Claro Pneus: implementación exitosa <em>en el tiempo previsto</em>',
+    "Rio Claro Pneus, red de centros de neumáticos y servicios en Brasil, completó la implementación de APPro ERP dentro del plazo establecido.",
+    ["El trabajo en equipo entre Rio Claro y BraVo permite actualizar el sistema de forma permanente según las necesidades de la operación.",
+     "Un progreso continuo que va a permitir cumplir los objetivos de la operación y mejorar las ventas y la rentabilidad."],
+    ["Inicio de la operación: la parte comercial y administrativa esencial.", "Expansión: fidelización y marketing.", "Siguiente paso: uso de datos con inteligencia artificial."],
+    img("img/casos/rio-claro-loja.jpg", "Tienda de Rio Claro Pneus en Betim, Brasil", "caso-foto"), "gris",
+    logo='<p class="caso-logo"><img src="img/casos/rio-claro-logo.svg" alt="Rio Claro Pneus" width="1363" height="285" class="solo-claro" loading="lazy"><img src="img/casos/rio-claro-logo-blanco.svg" alt="Rio Claro Pneus" width="1363" height="285" class="solo-oscuro" loading="lazy"></p>')
+
+CASO_MILLA = caso(FLAG_AR, "Argentina", "Caso de éxito", 'Milla: más de 10 años <em>con APPro ERP</em>',
+    "Milla, una de las redes y distribuidoras de neumáticos más importantes de Argentina, usa APPro ERP desde hace más de 10 años.",
+    ["Hoy no usa solo APPro ERP: ya avanza con BraVo Boxes para aprovechar al máximo los beneficios de la inteligencia artificial y optimizar los procesos de la empresa."],
+    ["Más de 10 años con APPro ERP.", "Red y distribución de neumáticos en Argentina.", "BraVo Boxes: inteligencia artificial aplicada a los procesos."],
+    logo_panel("img/casos/milla-logo.png", "Milla, soluciones para tu vehículo"), "", True)
+
+CASO_POLYLLANTAS = caso(FLAG_MX, "México", "Caso de éxito", 'Polyllantas: más servicios con el <em>checklist digital</em>',
+    "Polyllantas, una de las llanteras más destacadas de la Ciudad de México, usa APPro ERP desde hace más de 5 años.",
+    ["El equipo usa el checklist vehicular en detalle en cada visita para detectar lo que necesita el vehículo y aumentar los servicios."],
+    ["Más de 5 años con APPro ERP.", "Llantera destacada de la Ciudad de México.", "Checklist detallado en cada vehículo para vender más servicios."],
+    logo_panel("img/casos/polyllantas-logo.png", "Polyllantas Servicios"), "gris")
 
 P["casos-de-exito.html"] = ("Casos de éxito", [
  hero("Casos de éxito", '<span class="pre">Historias reales de talleres</span>que <em>crecieron</em> con APPro ERP',
       "Conocé cómo estos negocios lograron aumentar su facturación, digitalizar y automatizar sus procesos, y fidelizar clientes.",
-      btn("Solicitá una demo gratis", DEMO) + btn("Consultá por WhatsApp", WA, "linea"), yt("7_qS0Iu5GoM", "Casos de éxito APPro ERP")),
- CASO_RIO_CLARO,
- sec('<div class="grilla g2">' + yt("AS2PSXJ6_N8", "Caso de éxito") + yt("HfkAqXnw32I", "Caso de éxito") + '</div>', "chica"),
- sec(dos(titulo("Marsili", 'Cómo Marsili elevó sus ventas <em>enviando WhatsApp</em> en fechas clave', "Descubrí cómo Marsili logró potenciar sus ventas al conectar estratégicamente con sus clientes a través de WhatsApp durante fechas comerciales importantes. Una estrategia sencilla, efectiva y escalable."), yt("sUBCGhfJHWw", "Caso Marsili")), "gris"),
- sec(dos(titulo("Stop and Go", 'De lo manual a lo digital: cómo Stop and Go <em>transformó su negocio</em> al 100%', "Eduar Castaño, dueño de Stop and Go, cuenta cómo lograron digitalizar su centro de servicio desde cero con APPro ERP. Hoy, su taller funciona sin papel, con procesos automatizados, mayor fidelización de clientes y una atención más ágil y profesional."), yt("nJEBqm6IzA0", "Caso Stop and Go"), inv=True)),
- sec(dos(titulo("Lo que dicen nuestros clientes", 'Lo que dicen <em>nuestros clientes</em>', "Un resumen de diferentes talleres que ya confían en APPro IA 2.5. Escuchá cómo mejoraron su facturación, agilizaron inspecciones y generaron más confianza con sus clientes.") + botones(btn("Ver testimonios", "testimonios.html", "linea")), yt("uxbmjbFbdlU", "Testimonios")), "gris"),
+      btn("Solicitá una demo gratis", DEMO) + btn("Consultá por WhatsApp", WA, "linea"), solo=True),
+ CASO_RIO_CLARO, CASO_MILLA, CASO_POLYLLANTAS,
  sec(grilla([stat("60%", "Incremento de facturación mensual"), stat("40%", "De los clientes que compraron vuelven"), stat("100%", "Aumento de cotizaciones")]), "azul"),
  sec(dos(titulo("Tu turno", '¿Querés ser nuestro <em>próximo caso de éxito</em>?') + botones(btn("Solicitá una demo gratis", DEMO), btn("Consultá por WhatsApp", WA, "linea")), img("2025/08/Diseno-sin-titulo-1.gif", "APPro ERP en acción"))),
 ], "Historias reales de talleres que crecieron con APPro ERP.")

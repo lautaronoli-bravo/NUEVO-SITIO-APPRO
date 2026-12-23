@@ -29,6 +29,8 @@ DEMO = "solicitud-de-demo.html"
 CAL = "https://calendly.com/mariela-bravosm"
 SISTEMA = "https://approcrm.com/"
 FLAG_ES = '<svg viewBox="0 0 30 20" width="26" height="18" aria-hidden="true"><rect width="30" height="20" rx="3" fill="#C60B1E"/><rect y="5" width="30" height="10" fill="#FFC400"/></svg>'
+FLAG_AR = '<svg viewBox="0 0 30 20" width="26" height="18" aria-hidden="true"><rect width="30" height="20" rx="3" fill="#74ACDF"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><circle cx="15" cy="10" r="2" fill="#F6B40E"/></svg>'
+FLAG_MX = '<svg viewBox="0 0 30 20" width="26" height="18" aria-hidden="true"><rect width="30" height="20" rx="3" fill="#fff"/><path d="M3 0h7v20H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z" fill="#006847"/><path d="M20 0h7a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3h-7z" fill="#CE1126"/><circle cx="15" cy="10" r="2.2" fill="#8C6B3E"/></svg>'
 FLAG_BR = '<svg viewBox="0 0 30 20" width="26" height="18" aria-hidden="true"><rect width="30" height="20" rx="3" fill="#009B3A"/><path d="M15 2.6 27 10 15 17.4 3 10z" fill="#FEDF00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6 9.2c2.9-.5 6.1.1 8.8 1.6" stroke="#fff" stroke-width=".9" fill="none"/></svg>'
 RUEDA = '<svg class="rueda" viewBox="0 0 600 600" aria-hidden="true" fill="none" stroke="{c}"><circle cx="300" cy="300" r="270" stroke-width="54" stroke-dasharray="20 9"></circle><circle cx="300" cy="300" r="222" stroke-width="26" stroke-dasharray="46 7"></circle><circle cx="300" cy="300" r="196" stroke-width="10" stroke-dasharray="12 12"></circle><circle cx="300" cy="300" r="150" stroke-width="3"></circle><circle cx="300" cy="300" r="104" stroke-width="22" stroke-dasharray="54 28"></circle></svg>'
 
