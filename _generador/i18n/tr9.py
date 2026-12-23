@@ -458,4 +458,11 @@ T = {
     2197: "Parceiro não exclusivo.",
     2198: "Parceiros no Brasil (não exclusivos): IT Brasil (implantação) e SIGA 2R (comercial e consultoria).",
     2199: "Parceiro de implementação no México (não exclusivo): Avanguardia Tech.",
+    2200: "inclui até 2 filiais",
+    2201: "a partir de R$ 3.900",
+    2202: "Tudo do Vision, mais automações sob medida para cada empresa.",
+    2203: "Valores em reais (BRL)",
+    2204: "Usuários ilimitados em todos os planos. Mensalidade em reais (BRL). A implantação é um pagamento único e é cotada conforme a operação.",
+    2205: "Mensalidade",
+    2206: "Suporte prioritário e por WhatsApp, treinamento personalizado, executivo dedicado, consultoria e indicadores, e melhoria contínua.",
 }

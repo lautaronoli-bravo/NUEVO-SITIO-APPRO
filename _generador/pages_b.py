@@ -1,7 +1,7 @@
 import sys, os, json
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "content"))
 from lib2 import *
-from pages_a import asi_se_ve, ERP_PLANES, ERP_PLANES_MX, ERP_PLANES_LATAM
+from pages_a import asi_se_ve, ERP_PLANES_BR, ERP_PLANES, ERP_PLANES_MX, ERP_PLANES_LATAM
 from posts1 import POSTS1
 from posts2 import POSTS2
 from posts3 import POSTS3
@@ -25,12 +25,7 @@ REG = [
  ("ar", "Argentina", ERP_PLANES, []),  # Argentina: planes APPro ERP de la presentación comercial (dic. 2026)
  ("latam", "Otros países", ERP_PLANES_LATAM, []),  # Otros países: Software de Argentina en USD (TC 1.550), Soporte e implementación a cotizar
  ("mx", "México", ERP_PLANES_MX, []),  # México: planes APPro ERP de la presentación comercial de México (dic. 2026)
- ("br", "Brasil", plans("441 R$ + IVA", "1150 R$ + IVA", "1790 R$ + IVA", "", ["Imp. padrão: R$ 159 + IVA", "Imp. plus: R$ 318 + IVA"], ["Imp. padrão: R$ 799 + IVA", "Imp. plus: R$ 1598 + IVA"], ["Imp. plus: R$ 2500 + IVA"], OFF,
-  dig=["Módulo APPro ERP: orçamentos, OS, checklist e relatório web", "Usuários ilimitados", "Até 10.000 veículos", "Alertas automáticos e-mail", "Lembretes por WhatsApp (Meta) *", "Portal de fornecedores", "Capacitação de vendas", "Suporte via ticket"],
-  sma=["Módulo BMP por e-mail", "Campanhas e lembretes", "Lembretes WhatsApp (QR)", "Minha Garagem", "Relatórios gerenciais", "Plano de fidelidade", "App Scanner Checklist"],
-  vis=["Integração oficial Meta", "Lembretes e marketing direto", "WhatsApp editáveis", "Suporte via WhatsApp", "Suporte de marketing", "Custo por mensagem variável", "Consultoria mensal 1 ano"],
-  i_s="Inclui tudo do DIGITAL, mais:", i_v="Inclui tudo do SMART, mais:", erp=["Integração CRM + ERP: a chave para escalar o negócio.", "Operação 100% conectada, automatizada e sem erros manuais."]),
-  ["API disponível para integração avançada com ERP externo. Pagamento único de USD 2000, inclui 35 hrs.", "A ativação dos lembretes por WhatsApp, do faturamento e/ou do controle de estoque requer a Implementação Plus."]),
+ ("br", "Brasil", ERP_PLANES_BR, []),  # Brasil: planes de la presentación comercial de Brasil (dic. 2026)
 ]
 
 REG = [r for r in REG if r[0] != "latam"] + [r for r in REG if r[0] == "latam"]  # "Otros países" va al final

@@ -353,6 +353,28 @@ ERP_PLANES_MX = (
 )
 
 
+# ---- Planes APPro ERP · Brasil (fuente: presentación comercial APPro ERP Brasil, dic. 2026) ----
+# Dos planes: ERP Vision desde R$ 3.900 por mes (incluye hasta 2 sucursales; implementación a cotizar) y ERP Corporativo a cotizar.
+# La presentación marca "Impuestos y vigencia a confirmar": no se agrega ninguna leyenda de impuestos.
+def _erp_card_br(nombre, claim, mensual, mensual_nota, impl, feat, rec=False):
+    return ('<div class="' + ('card erp-plan erp-rec' if rec else 'card erp-plan') + '">'
+            + ('<span class="erp-tag">★ Recomendado</span>' if rec else '')
+            + f'<p class="rotulo">{nombre}</p><h3>{claim}</h3>'
+            + '<dl class="erp-precios"><div class="erp-total"><dt>Mensualidad</dt><dd>' + mensual
+            + (f'<span class="erp-mas">{mensual_nota}</span>' if mensual_nota else '') + '</dd></div></dl>'
+            + f'<p class="erp-impl">Implementación: <b>{impl}</b></p>'
+            + '<p class="erp-feat">' + feat + '</p></div>')
+ERP_PLANES_BR = (
+    '<div class="sellos"><span class="chip">Usuarios ilimitados</span><span class="chip">Valores en reales (BRL)</span></div>'
+    + '<div class="grilla erp-grilla erp-grilla-2 carrusel" data-contador>'
+    + _erp_card_br("ERP Vision", "Crecé y optimizá", "desde R$ 3.900", "incluye hasta 2 sucursales", "a cotizar", "Soporte prioritario y por WhatsApp, capacitación personalizada, ejecutivo dedicado, consultoría e indicadores, y mejora continua.", rec=True)
+    + _erp_card_br("ERP Corporativo", "Automatizá y transformá", "A cotizar", "", "a cotizar", "Todo Vision, más automatizaciones a la medida de cada empresa.")
+    + '</div>'
+    + ERP_SOFT_SOP
+    + '<p class="erp-nota">Usuarios ilimitados en todos los planes. Mensualidad en reales (BRL). La implementación es un pago único y se cotiza según la operación.</p>'
+)
+
+
 # ---- Planes APPro ERP · Otros países (latam) ----
 # Software: precio de Argentina con promoción (ERP_PLANES) en USD, con tipo de cambio Banco Nación 1 USD = 1.550 ARS
 # (indicado el 22/12/2026), redondeado al dólar entero: 127.200/1550 = 82,06 -> 82; 299.000/1550 = 192,90 -> 193;

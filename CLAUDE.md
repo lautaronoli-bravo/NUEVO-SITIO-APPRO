@@ -71,6 +71,7 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 - Precios abre en la pestaña del país. "Otros países" (`latam`, `ERP_PLANES_LATAM`): Software de Argentina con promoción pasado a USD con `TC_LATAM` = 1.550 ARS (Banco Nación, 22/12/2026), redondeado al dólar; Soporte ERP e implementación a cotizar. Si cambia el tipo de cambio, se actualiza `TC_LATAM`.
 - Partners de implementación (`partner(pais, solo)` y `PARTNERS` en lib2.py): México **Avanguardia Tech** (implementación); Brasil **IT Brasil** (implementación; logo de itbrasil.com.br en `img/socios/it-brasil.png`, texto con datos de su sitio: 15 años, ERP y Odoo) y **SIGA 2R** (comercial y consultoría; logos claro y blanco de siga2r.com.br en `img/socios/siga2r*.png`). Ninguno es exclusivo: cada bloque dice "Partner no exclusivo" y el pie lo aclara. Cada uno va en la pestaña de su país en Precios (Brasil en `pt/precios`) y, solo para visitantes de ese país, en el inicio y el pie (`data-solo-pais`). Va en la pestaña México de Precios, en el inicio debajo de clientes y en el pie; en esos dos últimos solo para visitantes de México (`data-solo-pais="mx"`). El logo es una reconstrucción (ícono SVG + texto): reemplazar por el original cuando llegue.
 - México: planes de la presentación de México (`ERP_PLANES_MX` en `pages_a.py`): Smart, Vision y Corporativo, sin Digital+, en M$N más IVA, con nota de Odoo SH. Sin fila de BraVo Boxes en la tabla de México.
+- Brasil: planes de la presentación de Brasil (`ERP_PLANES_BR` en pages_a.py): ERP Vision desde R$ 3.900 por mes (hasta 2 sucursales, implementación a cotizar) y ERP Corporativo a cotizar. Sin leyenda de impuestos ("impuestos y vigencia a confirmar" en la presentación).
 - Brasil: la primera visita abre `pt/`; si el visitante elige idioma con las banderas (`appro-idioma`), se respeta.
 - Testimonios: `cita()` (pages_c.py) toma el país del final de la empresa ("… · México"); los del país del visitante pasan al principio. Un testimonio nuevo tiene que terminar con " · País".
 - CRM y BMP: una sola página `appro.html` ("CRM, marketing y fidelización BMP"), con la sección de BMP en `#bmp`; `bmp.html` ya no existe y redirige ahí (vercel.json).
@@ -82,5 +83,5 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 
 ## Pendiente
 1. Formularios con destino propio (CRM o API de la compañía) si se quiere volver a captar datos en la web. Hoy se contacta por Calendly o WhatsApp.
-2. Revisión de la traducción PT por un nativo (sobre todo precios y legales). En `pt/precios` los precios dicen "441 R$ + IVA": en Brasil se escribe "R$ 441" y no se usa "IVA".
+2. Revisión de la traducción PT por un nativo (sobre todo precios y legales).
 3. Las landings `webinar-neumaticos` y `webinar-pneus` del WordPress (diciembre 2026) no tienen página en el sitio nuevo: hoy redirigen a APPro ERP (`/appro-erp.html` y `/pt/appro-erp.html`).

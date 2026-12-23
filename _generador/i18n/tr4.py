@@ -1,7 +1,7 @@
 T = {
 959: "Conheça a equipe", 960: "Quero ser parceiro", 961: "Preencha os seus dados e comece a ganhar comissões!", 962: "Nome e sobrenome *", 963: "Número de WhatsApp *", 964: "País *", 965: "Deixe a sua mensagem *", 966: "Enviar",
 967: "Parceiro comercial BraVo", 968: "Programa de parceiros comerciais da BraVo: promova o APPro ERP e ganhe comissões.", 969: "Preços | APPro ERP da BraVo", 970: "O melhor sistema,", 971: "pelo", 972: "melhor preço",
-973: "Desenhados para cada etapa de crescimento do seu centro de serviços. Todos os preços publicados são sem impostos (IVA não incluído).", 976: "por 12 meses", 977: "Orçamentos, ordens de serviço, calendário e checklist digital", 978: "Usuários e veículos ilimitados",
+973: "Desenhados para cada etapa de crescimento do seu centro de serviços. Impostos conforme a legislação de cada país.", 976: "por 12 meses", 977: "Orçamentos, ordens de serviço, calendário e checklist digital", 978: "Usuários e veículos ilimitados",
 979: "Lembretes automáticos por e-mail", 980: "Lembretes por WhatsApp (Meta) *", 981: "Visualização e baixa de estoque pré-carregado", 982: "Suporte via ticket", 983: "SophIA (inteligência artificial)",
 984: "Implementação padrão: $89.000 + IVA", 985: "Implementação plus: $300.000 + IVA", 986: "Falar com um consultor", 988: "Tudo do DIGITAL, mais:", 989: "Módulo BMP por e-mail", 990: "Campanhas de e-mail", 991: "Minha Garagem / Fidelidade",
 992: "App de checklist e Scanner", 993: "Relatórios gerenciais", 994: "Gestão de chat", 995: "API de integração", 996: "Implementação padrão: $259.000 + IVA", 997: "Implementação plus: $518.000 + IVA", 1001: "Tudo do SMART, mais:",
