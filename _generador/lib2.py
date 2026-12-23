@@ -101,6 +101,18 @@ def header(active):
 </div></header>'''
 
 
+# Partner de implementación en México. Logo reconstruido (ícono SVG + texto); reemplazar por el archivo original cuando llegue.
+AVG_LOGO = ('<span class="avg-logo" role="img" aria-label="Avanguardia Tech">'
+            '<svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true"><path d="M7 5 L20 16 L7 27 Z" fill="none" stroke="#F2C14E" stroke-width="5" stroke-linejoin="round"/>'
+            '<path d="M33 5 L20 16 L33 27 Z" fill="none" stroke="#4A6CD4" stroke-width="5" stroke-linejoin="round"/><path d="M16 12.6 L24 19.4" stroke="#C9D3F2" stroke-width="5" stroke-linecap="round"/></svg>'
+            '<span class="avg-txt"><b>Avanguardia Tech</b><small>Great solutions, happy customers</small></span></span>')
+AVG_TEXTO = "Empresa con amplia trayectoria en México en temas fiscales y contables, con años de experiencia respaldando a empresas. Se encarga de la implementación de APPro ERP en México y te acompaña en lo fiscal y contable."
+def avg_partner(solo_mx=False):
+    attr = ' data-solo-pais="mx"' if solo_mx else ''
+    return (f'<div class="avg-partner"{attr}>{AVG_LOGO}<div><p class="rotulo">Partner de implementación en México</p>'
+            f'<p>{AVG_TEXTO}</p></div></div>')
+
+
 def footer():
     col = lambda t, ls: f'<div><h4>{t}</h4>' + "".join(f'<a href="{h}"' + (' target="_blank" rel="noopener"' if h == BOXES else ' data-cookies' if h == "#cookies" else "") + f'>{x}</a>' for h, x in ls) + '</div>'
     return f'''<section class="cierre">{RUEDA.format(c="#fff")}<div class="wrap"><div><h2 class="display">Solicitá una demo</h2><p>Todo lo que necesita un centro de servicios, en un solo lugar. Con el respaldo de BraVo.</p></div>
@@ -113,7 +125,7 @@ def footer():
 {col("Clientes", [(SISTEMA, "Ingresar a APPro ERP"), ("videos-tutoriales.html", "Videos tutoriales"), (DEMO, "Solicitud de demo"), (WA, "WhatsApp")])}
 {col("Legales", [("aviso-legal.html", "Aviso legal"), ("descargo-de-responsabilidad.html", "Descargo de responsabilidad"), ("privacidad-ue.html", "Privacidad (UE)"), ("privacidad-uk.html", "Privacidad (UK)"), ("privacidad-br.html", "Privacidad (BR)"), ("cookies-ue.html", "Cookies (UE)"), ("cookies-uk.html", "Cookies (UK)"), ("cookies-br.html", "Cookies (BR)"), ("#cookies", "Configurar cookies")])}
 </div>
-<div class="pie-base"><span>Software de centros de servicio automotriz · © 2026 APPro Soluciones Digitales.</span><label class="pie-pais">País <select data-pais-sel aria-label="Tu país"><option value="ar">Argentina</option><option value="mx">México</option><option value="br">Brasil</option><option value="latam">Otro país</option></select></label><span><a href="https://www.facebook.com/autopartesproCRM" style="display:inline">Facebook</a> · <a href="https://www.instagram.com/autopartespro/" style="display:inline">Instagram</a></span></div>
+<div class="pie-base"><span>Software de centros de servicio automotriz · © 2026 APPro Soluciones Digitales.<span class="pie-avg" data-solo-pais="mx"> Partner de implementación en México: Avanguardia Tech.</span></span><label class="pie-pais">País <select data-pais-sel aria-label="Tu país"><option value="ar">Argentina</option><option value="mx">México</option><option value="br">Brasil</option><option value="latam">Otro país</option></select></label><span><a href="https://www.facebook.com/autopartesproCRM" style="display:inline">Facebook</a> · <a href="https://www.instagram.com/autopartespro/" style="display:inline">Instagram</a></span></div>
 </div></footer>
 <a class="wa" href="{WA}" aria-label="Escribinos por WhatsApp">{WA_ICO}</a>'''
 

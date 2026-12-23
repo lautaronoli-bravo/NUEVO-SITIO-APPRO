@@ -442,4 +442,11 @@ T = {
     2181: "Avisamos o cliente para retirar",
     2182: "Pelo WhatsApp · há 1 min",
     2183: "O scanner mede o desgaste dos pneus e envia o resultado pelo WhatsApp",
+    2184: "Great solutions, happy customers",
+    2185: "Avanguardia Tech",
+    2186: "Parceiro de implementação no México",
+    2187: "Com contabilidade",
+    2188: "Empresa com ampla trajetória no México em temas fiscais e contábeis, com anos de experiência apoiando empresas. É responsável pela implementação do APPro ERP no México e acompanha você nas questões fiscais e contábeis.",
+    2189: "Usuários ilimitados em todos os planos. Todos os valores são mensais por filial, em pesos mexicanos (M$N) mais IVA, exceto a implementação, que é um pagamento único em pesos mexicanos mais IVA. A implementação do ERP Vision inclui contabilidade. Personalizações ou alterações: $1,000 M$N mais IVA por hora de desenvolvimento.",
+    2190: "Parceiro de implementação no México: Avanguardia Tech.",
 }

@@ -790,3 +790,21 @@ html[data-theme="dark"] .hf small{color:#B7C4D3}
 @keyframes mq-pasa{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (max-width:760px){.marquesina{gap:16px}.mq-grupo{gap:30px;padding-right:30px}.marquesina img{height:30px;max-width:120px}}
 @media (prefers-reduced-motion:reduce){.mq-pista{animation:none;width:auto}.mq-fila{overflow-x:auto}.mq-grupo[aria-hidden]{display:none}}
+
+/* Avanguardia Tech, partner de implementación en México */
+[data-solo-pais]{display:none!important}
+html[data-pais="mx"] .avg-partner[data-solo-pais="mx"]{display:flex!important}
+html[data-pais="mx"] .pie-avg[data-solo-pais="mx"]{display:inline!important}
+.avg-partner{display:flex;align-items:center;gap:28px;max-width:880px;margin:40px auto 8px;padding:24px 28px;border-radius:var(--r-l);background:#fff;box-shadow:inset 0 0 0 1px var(--linea)}
+.avg-partner .rotulo{margin:0 0 6px}
+.avg-partner p:last-child{margin:0;color:var(--texto)}
+.avg-logo{display:inline-flex;align-items:center;gap:10px;flex:0 0 auto}
+.avg-txt b{display:block;font-family:Manrope,sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:-.01em;color:#4A6CD4;line-height:1}
+.avg-txt small{display:block;font-size:.66rem;color:var(--slate);margin-top:4px}
+html[data-theme="dark"] .avg-partner{background:#122536}
+html[data-theme="dark"] .avg-txt b{color:#8FA8F0}
+html[data-theme="dark"] .avg-partner p:last-child{color:#D6E0EE}
+@media (max-width:760px){.avg-partner{flex-direction:column;align-items:flex-start;gap:16px;padding:20px}}
+section:has(>.wrap>.avg-partner[data-solo-pais]){display:none}
+html[data-pais="mx"] section:has(>.wrap>.avg-partner[data-solo-pais]){display:block}
+section:has(>.wrap>.avg-partner[data-solo-pais]) .avg-partner{margin-block:0}

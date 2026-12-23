@@ -196,6 +196,7 @@ home = [
      + '<div class="telefonos carrusel angosto" style="margin-top:40px">' + "".join(img(f"img/app-{a}.jpg", t) for a, t in APP_PANTALLAS) + '</div>', "gris"),
  ERP_FIDEL,
  ERP_CLIENTES,
+ sec(avg_partner(solo_mx=True), "chica"),
  sec(dos('<div class="card sombra" style="padding:32px"><p class="rotulo">Testimonio</p><h3 class="cond" style="font-size:2rem;margin:8px 0">Marsili aumentó sus ventas con mensajes de WhatsApp</h3><p>Descubrí cómo Marsili logró potenciar sus ventas al conectar estratégicamente con sus clientes a través de WhatsApp durante fechas comerciales importantes. Una estrategia sencilla, efectiva y escalable.</p>' + botones(btn("Ver testimonio", "casos-de-exito.html")) + '</div>', yt("sUBCGhfJHWw", "Caso Marsili")), "gris"),
  sec(titulo("Para quién", 'Recomendado para <em>gomerías, llanteras, servitecas, lubricentros, talleres y redes</em>')
      + grilla([card("Gomerías", "Escaneá los neumáticos de tus clientes para revisar el estado, emití informes detallados y alertas cuando tengan que hacer el cambio.", "2025/06/Diseno-sin-titulo-1.png"),
@@ -340,11 +341,12 @@ ERP_PLANES_MX = (
     '<div class="sellos"><span class="chip">Usuarios ilimitados</span><span class="chip">Abono mensual por sucursal</span></div>'
     + '<div class="grilla erp-grilla erp-grilla-3 carrusel" data-contador>'
     + _erp_card("ERP Smart", "Administrá todo tu negocio", "$3,284", "", "$2,000", "", "$5,284", "", "$71,000 pago único", "Soporte ERP con 2 horas de soporte. Ejecutivo asignado, consultoría e indicadores, optimización de procesos y mejora continua.")
-    + _erp_card("ERP Vision", "Crecé y optimizá", "$4,238", "", "$2,000", "", "$6,238", "", "$121,000 pago único", "Soporte ERP con 2 horas de soporte. Todo Smart, más soporte prioritario y capacitación personalizada.", rec=True)
+    + _erp_card("ERP Vision", "Con contabilidad", "$4,238", "", "$2,000", "", "$6,238", "", "$121,000 pago único", "Soporte ERP con 2 horas de soporte. Todo Smart, más soporte prioritario y capacitación personalizada.", rec=True)
     + _erp_card("ERP Corporativo", "Automatizá y transformá", "A cotizar", "", "A cotizar", "", "A cotizar", "", "a cotizar según el alcance", "Todo Vision, más automatizaciones a la medida de tu empresa.")
     + '</div>'
+    + avg_partner()
     + ERP_SOFT_SOP
-    + '<p class="erp-nota">Usuarios ilimitados en todos los planes. Todos los valores son mensuales por sucursal, en pesos mexicanos (M$N) más IVA, salvo la implementación, que es un pago único en pesos mexicanos más IVA. Personalizaciones o cambios: $1,000 M$N más IVA por hora de desarrollo.</p>'
+    + '<p class="erp-nota">Usuarios ilimitados en todos los planes. Todos los valores son mensuales por sucursal, en pesos mexicanos (M$N) más IVA, salvo la implementación, que es un pago único en pesos mexicanos más IVA. La implementación de ERP Vision incluye contabilidad. Personalizaciones o cambios: $1,000 M$N más IVA por hora de desarrollo.</p>'
     + '<p class="erp-nota">A cargo del cliente, una vez por año: servidor Odoo SH (USD 1,000 por año) más USD 12 por usuario de Odoo; se necesitan 2 usuarios por sucursal.</p>'
     + '<h3 class="erp-tabla-t">Qué incluye cada plan: <em>alcance comparado</em></h3>' + erp_tabla((1, 2, 3), sin=("BraVo Boxes Plus",))
     + '<p class="erp-nota">Cada plan incluye todo lo del anterior. ERP Corporativo suma automatizaciones y personalizaciones a la medida de cada empresa, con alcance definido por contrato.</p>'
