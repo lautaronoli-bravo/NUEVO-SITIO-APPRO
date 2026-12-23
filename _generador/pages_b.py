@@ -203,15 +203,20 @@ Ahora se pueden adjuntar fotos dentro de la cotización, para uso interno: estad
 Las fotos quedan guardadas para que el equipo las consulte cuando haga falta.
 !img/pt/orcamento-fotos.jpg|Foto adjunta a una cotización en APPro ERP""")
 
-NOTA_PIRELLI = dict(slug="appro-erp-en-pirelli-conecta", title="APPro ERP en Pirelli Conecta", date="Diciembre 2026",
+NOTA_PIRELLI = dict(slug="appro-erp-en-pirelli-conecta", title="APPro ERP en Pirelli Conecta", date="Abril 2026",
       img="img/notas/pirelli-conecta.jpg", ig=IG_APPRO_BR, body="""APPro ERP participó de Pirelli Conecta, en Brasil, con una palestra y un stand propio.
+!img/notas/pirelli/equipo.jpg|El equipo de APPro ERP en Pirelli Conecta
 # La palestra
 Ricardy Drygala y Matias Borges presentaron los servicios de APPro ERP para los centros de servicio automotriz.
+!img/notas/pirelli/palestra.jpg|Palestra de APPro ERP en Pirelli Conecta
+!img/notas/pirelli/palestra-checklist.jpg|Presentación del checklist visual con inteligencia artificial
 # El stand
 En el stand, el equipo mostró los productos de APPro ERP a los visitantes del evento.
+!img/notas/pirelli/stand-visitantes.jpg|Visitantes en el stand de APPro ERP
+!img/notas/pirelli/stand.jpg|Stand de APPro ERP en Pirelli Conecta
 Más información sobre Pirelli Conecta en pirelliconecta.com.br.""")
 
-POSTS = [NOTA_PIRELLI, NOTA_BR] + POSTS1 + POSTS2 + POSTS3
+POSTS = [NOTA_BR, NOTA_PIRELLI] + POSTS1 + POSTS2 + POSTS3
 cards = "".join(f'<a class="post-card{" solo-pt" if p.get("solo_pt") else ""}" href="blog-{p["slug"]}.html">{img(p["img"], p["title"])}<div><p class="rotulo">{p["date"]}</p><h3>{esc(p["title"])}</h3></div></a>' for p in POSTS)
 P["blog.html"] = ("Blog", [
  hero("Blog · Novedades", '<span class="pre">Novedades de</span><em>APPro ERP</em>', "Nuevas funcionalidades, lanzamientos y casos para sacarle más provecho a tu centro de servicios.", solo=True),

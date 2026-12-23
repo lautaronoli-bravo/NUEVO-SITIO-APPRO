@@ -574,4 +574,10 @@ T = {
     2310: "Ricardy Drygala e Matias Borges apresentaram os serviços do APPro ERP para os centros de serviços automotivos.",
     2311: "Novidades · Brasil",
     2312: "no Pirelli Conecta",
+    414: "Abril 2026",
+    2313: "A equipe do APPro ERP no Pirelli Conecta",
+    2314: "Palestra do APPro ERP no Pirelli Conecta",
+    2315: "Apresentação do checklist visual com inteligência artificial",
+    2316: "Visitantes no estande do APPro ERP",
+    2317: "Estande do APPro ERP no Pirelli Conecta",
 }
