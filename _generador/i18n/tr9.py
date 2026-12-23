@@ -688,4 +688,9 @@ T = {
     2419: "Começou pelo comercial e administrativo e hoje soma fidelização, marketing e dados com IA.",
     2420: "Implantação bem-sucedida no prazo previsto",
     2421: "Ver o caso →",
+    2422: "Expobor, na Pirelli Conecta e na Latin Tyre Expo",
+    2423: "Latin Tyre Expo · Julho 2026",
+    2424: "APPro ERP + SpiritShop",
+    2425: "Na Latin Tyre Expo apresentamos o e-commerce integrado com a SpiritShop, especialista no setor automotivo, para vender também pela internet.",
+    2426: "SpiritShop na Latin Tyre Expo",
 }

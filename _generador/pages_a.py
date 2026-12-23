@@ -193,8 +193,8 @@ BOXES_CARD = sec('<div class="boxes-card">'
     + '</div>')
 
 # Solo Brasil (solo-pt): Expobor (con el video de LinkedIn) y Pirelli Conecta (con el reel). Inicio y blog en pt/.
-EVENTOS_BR = sec(titulo("Novedades · Eventos", 'Estuvimos en <em>Expobor y Pirelli Conecta</em>', centro=True)
-      + '<div class="grilla g2 eventos">'
+EVENTOS_BR = sec(titulo("Novedades · Eventos", 'Estuvimos en <em>Expobor, Pirelli Conecta y Latin Tyre Expo</em>', centro=True)
+      + '<div class="grilla g3 eventos">'
       + '<div class="card"><p class="rotulo">Brasil · Agosto 2026</p><h3>Expobor 2026</h3>'
       + '<p>Presentes en la mayor feria de la industria del caucho de América Latina: 9.500 visitantes y 200 marcas expositoras.</p>'
       + botones(btn("Leer la nota", "blog-appro-erp-en-expobor.html", "linea") + f'<a class="btn btn-linea" href="{EXPOBOR}" target="_blank" rel="noopener">Expobor ↗</a>')
@@ -202,7 +202,11 @@ EVENTOS_BR = sec(titulo("Novedades · Eventos", 'Estuvimos en <em>Expobor y Pire
       + '<div class="card"><p class="rotulo">Brasil · Abril 2026</p><h3>Pirelli Conecta</h3>'
       + '<p>Palestra de Ricardo Drygala y Matias Borges sobre los servicios de APPro ERP y un stand con nuestros productos.</p>'
       + botones(btn("Leer la nota", "blog-appro-erp-en-pirelli-conecta.html", "linea") + '<a class="btn btn-linea" href="https://www.pirelliconecta.com.br" target="_blank" rel="noopener">Pirelli Conecta ↗</a>')
-      + ig_reel() + '</div></div>', "gris solo-pt")
+      + ig_reel() + '</div>'
+      + '<div class="card"><p class="rotulo">Panamá · Julio 2026</p><h3>SpiritShop en Latin Tyre Expo</h3>'
+      + '<p>En Latin Tyre Expo presentamos el e-commerce integrado con SpiritShop, especialista en el sector automotriz, para vender también por internet.</p>'
+      + botones(btn("Leer la nota", "blog-appro-erp-y-spiritshop.html", "linea") + f'<a class="btn btn-linea" href="{SPIRIT}" target="_blank" rel="noopener">SpiritShop ↗</a>')
+      + ig_reel(IG_SPIRIT) + '</div></div>', "gris solo-pt")
 
 # Solo español (solo-es): Latin Tyre Expo y Pirelli Conecta, arriba de las notas en blog.html (las dos notas están en español).
 EVENTOS_ES = sec(titulo("Novedades · Eventos", 'Estuvimos en <em>Latin Tyre Expo y Pirelli Conecta</em>', centro=True)
@@ -235,13 +239,6 @@ home = [
   asi_se_ve(botones(btn("Conocé APPro ERP", "appro-erp.html", "linea"))),
   # Solo Brasil (solo-pt): Expobor y Pirelli Conecta juntos (EVENTOS_BR en pages_a.py; también en el blog).
   EVENTOS_BR,
-  # Solo Brasil (solo-pt): APPro ERP + SpiritShop, con el reel.
-  sec(dos(titulo("E-commerce · Brasil", 'E-commerce integrado <em>a tu negocio</em>',
-                 "APPro ERP + SpiritShop: la plataforma de e-commerce especialista en el sector automotriz desde 2015, para que tu centro de servicios venda también por internet.")
-          + '<p class="logos-spirit">' + img("img/logo-appro-erp.svg", "APPro ERP", "logo-appro") + '<span>+</span>' + img("img/socios/spiritshop.svg", "SpiritShop", "logo-spirit") + '</p>'
-          + checks(["Búsqueda por vehículo y por medida, con agendamiento de la instalación", "Pagos con Pix, tarjeta y boleto, y envío con cotización en tiempo real", "Tienda para el consumidor final (B2C), para mayoristas (B2B) o las dos"])
-          + botones(btn("Leer la nota", "blog-appro-erp-y-spiritshop.html", "linea") + f'<a class="btn btn-linea" href="{SPIRIT}" target="_blank" rel="noopener">SpiritShop ↗</a>'),
-          ig_reel(IG_SPIRIT)), "solo-pt"),
   sec(grilla([stat("+12", "Años de experiencia vertical"), stat("+800", "Centros de servicio operando"), stat("9", "Países de América Latina"),
              stat("+30%", "Incremento de ticket promedio"), stat("+2M", "Órdenes de servicio generadas"), stat("+1,3M", "Clientes creados")], "g3")
      + '<p class="recomendado" style="margin-top:36px">Recomendado y desarrollado especialmente para <b>gomerías, llanteras, llanterías, servitecas, vulcanizadoras, lubricentros, talleres mecánicos y redes multisucursal</b>.</p>'

@@ -927,7 +927,10 @@ html[data-theme="dark"] .res-ant{background:transparent;color:#fff}
 .eventos .card{display:flex;flex-direction:column}
 .eventos h3{margin:4px 0 10px}
 .eventos .botones{margin:6px 0 18px}
-.eventos .card>p:not(.rotulo){min-height:3.2em}
+.eventos .card>p:not(.rotulo){min-height:4.8em}
+.eventos.g3 .botones{gap:8px;flex-wrap:nowrap}
+.eventos.g3 .botones .btn{padding:10px 14px;font-size:.88rem;white-space:nowrap}
+@media (max-width:420px){.eventos.g3 .botones{flex-wrap:wrap}}
 .eventos .ig-reel{margin:0;width:100%;max-width:none}
 .eventos .ig-reel .instagram-media,.eventos .ig-reel iframe{width:100%!important;max-width:100%!important}
 .eventos .li-post{margin:0;width:100%;max-width:none}
@@ -953,3 +956,9 @@ html[data-theme="dark"] .caso-fina{background:#122536}
 @media (max-width:760px){.caso-fina{grid-template-columns:1fr;gap:0}.caso-fina-foto{min-height:0;height:150px}.caso-fina-txt{padding:18px 20px 6px}.caso-fina-ir{margin:10px 20px 20px;text-align:center}}
 .caso-fina-logo .solo-oscuro,html[data-theme="dark"] .caso-fina-logo .solo-claro{display:none}
 html[data-theme="dark"] .caso-fina-logo .solo-oscuro{display:inline-block}
+/* Eventos: rótulo, título, texto, botones y video alineados entre tarjetas */
+@supports (grid-template-rows:subgrid){
+  .eventos .card{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-content:start}
+  .eventos .card>p:not(.rotulo){min-height:0}
+  .eventos .botones{align-self:start}
+}
