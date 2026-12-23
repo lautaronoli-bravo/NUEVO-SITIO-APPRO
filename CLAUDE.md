@@ -79,6 +79,7 @@ Requisitos: Python 3.10+ y `beautifulsoup4` (`pip install beautifulsoup4`). `bui
 - Sin página: BraVo Academy y Actualización APPro IA (redirigen a videos tutoriales y APPro ERP). Las landings `software-para-*` existen pero no se enlazan (sin menú "Tipos de taller"). Quiénes somos sin Partners.
 - Logos de clientes: todos en gris, en una marquesina de 3 filas que pasan solas en loop infinito (`marquesina_clientes()` en pages_a.py; se frena al pasar el mouse; con movimiento reducido queda fija con scroll). `pais.js` reparte los del país al principio de cada fila. Rio Claro (`data-pais="br"`).
 - BraVo Academy ya no tiene página: `/bravo-academy` redirige a videos-tutoriales (vercel.json).
+- Blog en portugués: sin videos (están en español) y sin las imágenes con texto o pantallas en español. `apply.py` cambia las portadas por versiones traducidas en `img/blog-pt/` (mismo diseño de marca) y saca el resto. Para una nota nueva con imagen en español, sumar su portada traducida a `BLOG_IMG_PT`.
 - Selector "País" en el pie para cambiarlo a mano. Videos por idioma: `VIDEO_PT` en `i18n/apply.py`.
 
 ## Pendiente

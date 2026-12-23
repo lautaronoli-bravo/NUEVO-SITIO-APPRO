@@ -85,6 +85,34 @@ for f in sorted(glob.glob(SITE + "*.html")):
         if b["data-yt"] in VIDEO_PT:
             b["data-yt"], b["data-titulo"] = VIDEO_PT[b["data-yt"]]
             b["aria-label"] = "Reproduzir vídeo: " + b["data-titulo"]
+    # Blog en portugués: los videos y varias imágenes están en español. Se sacan los videos y las imágenes
+    # con texto o pantallas en español se cambian por portadas traducidas (img/blog-pt/) o se sacan.
+    if fn.startswith("blog"):
+        BLOG_IMG_PT = {
+            "2026/04/portadas-blog-1.png": "chat-integrado.jpg",
+            "2026/04/portadas-blog-2.png": "pesquisas-satisfacao.jpg",
+            "2024/10/1726767546583-Portada-mailing-BRAVO-Perfit-750x350-1.png": "bmp-pesquisas.jpg",
+            "2026/02/Diseno-sin-titulo-7.png": "novo-orcamento.jpg",
+            "2026/02/Nuevo-pantalla-de-gestion-de-stock-2.png": "priorizacao-comercial.jpg",
+            "2024/10/1722020432353-Portada-webinar-27-junio-13.png": "lembretes-produto.jpg",
+            "2026/02/Nuevo-pantalla-de-gestion-de-stock.png": "gestao-estoque.jpg",
+            "2025/05/nota-01-1.png": "marketing-ia.jpg",
+        }
+        BLOG_IMG_FUERA = ("2025/05/mockup.png", "2025/02/Captura-de-pantalla-2025-02-20-104816.png")
+        for im in soup.find_all("img"):
+            src = im.get("src", "")
+            clave = next((k for k in BLOG_IMG_PT if src.endswith(k)), None)
+            if clave:
+                im["src"] = "../img/blog-pt/" + BLOG_IMG_PT[clave]; im["width"], im["height"] = "1200", "630"
+                for a in ("srcset", "sizes"): im.attrs.pop(a, None)
+            elif fn != "blog.html" and any(src.endswith(k) for k in BLOG_IMG_FUERA):
+                im.decompose()
+        if fn != "blog.html":
+            for v in soup.select("article .video"):
+                prev = v.find_previous_sibling()
+                if prev is not None and prev.name in ("h2", "h3") and prev.get_text(strip=True) in ("Veja como funciona",):
+                    prev.decompose()
+                v.decompose()
     # hreflang alternates
     head = soup.head
     for code, href in (("es", f"../{fn}"), ("pt-BR", fn)):
