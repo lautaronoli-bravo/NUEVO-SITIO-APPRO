@@ -808,6 +808,15 @@ html[data-theme="dark"] .avg-partner p:last-child{color:#D6E0EE}
 section:has(>.wrap>.avg-partner[data-solo-pais]){display:none}
 html[data-pais="mx"] section:has(>.wrap>.avg-partner[data-solo-pais="mx"]),html[data-pais="br"] section:has(>.wrap>.avg-partner[data-solo-pais="br"]){display:block}
 section:has(>.wrap>.avg-partner[data-solo-pais]) .avg-partner{margin-block:0}
+section:has(>.wrap>.avg-partner[data-solo-pais]) .avg-partner+.avg-partner{margin-top:14px}
 
 .itb-logo{height:46px;width:auto;flex:0 0 auto}
 html[data-theme="dark"] .itb-logo{background:#fff;border-radius:10px;padding:6px 10px;box-sizing:content-box}
+.siga-logo{flex:0 0 auto;display:inline-flex}
+.siga-logo img{height:40px;width:auto}
+.siga-logo .solo-oscuro,html[data-theme="dark"] .siga-logo .solo-claro{display:none}
+html[data-theme="dark"] .siga-logo .solo-oscuro{display:block}
+.avg-partner+.avg-partner{margin-top:14px}
+section .avg-partner+.avg-partner{margin-top:14px}
+.avg-partner>:first-child{flex:0 0 190px;justify-content:center;object-fit:contain}
+@media (max-width:760px){.avg-partner>:first-child{flex-basis:auto}}

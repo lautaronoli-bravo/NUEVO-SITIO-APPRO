@@ -110,11 +110,15 @@ AVG_TEXTO = "Empresa con amplia trayectoria en México en temas fiscales y conta
 # Partner de implementación en Brasil: logo descargado de itbrasil.com.br; texto con datos de su sitio (15 años, ERP y Odoo).
 ITB_LOGO = '<img class="itb-logo" src="img/socios/it-brasil.png" alt="IT Brasil Soluções Corporativas" width="455" height="120" loading="lazy">'
 ITB_TEXTO = "Empresa brasileña con 15 años de historia en soluciones corporativas, ERP y Odoo, con metodología propia de implementación. Se encarga de la implementación de APPro ERP en Brasil y te acompaña en el día a día."
-PARTNERS = {"mx": (AVG_LOGO, "Partner de implementación en México", AVG_TEXTO), "br": (ITB_LOGO, "Partner de implementación en Brasil", ITB_TEXTO)}
+# Partner comercial y de consultoría en Brasil: logos de siga2r.com.br (claro y blanco); texto con datos de su sitio.
+SIGA_LOGO = ('<span class="siga-logo"><img class="solo-claro" src="img/socios/siga2r.png" alt="SIGA 2R" width="394" height="93" loading="lazy">'
+             '<img class="solo-oscuro" src="img/socios/siga2r-blanco.png" alt="" width="394" height="93" loading="lazy"></span>')
+SIGA_TEXTO = "Consultora especializada en empresas familiares y pymes del sector automotor: sistema de gestión y CRM, capacitación operativa, mentoría, gobernanza y sucesión empresarial. Representa a APPro ERP en Brasil."
+PARTNERS = {"mx": [(AVG_LOGO, "Partner de implementación en México", AVG_TEXTO)],
+            "br": [(ITB_LOGO, "Partner de implementación en Brasil", ITB_TEXTO), (SIGA_LOGO, "Partner comercial y de consultoría en Brasil", SIGA_TEXTO)]}
 def partner(pais, solo=False):
-    logo, rot, txt = PARTNERS[pais]
     attr = f' data-solo-pais="{pais}"' if solo else ''
-    return f'<div class="avg-partner"{attr}>{logo}<div><p class="rotulo">{rot}</p><p>{txt}</p></div></div>'
+    return "".join(f'<div class="avg-partner"{attr}>{logo}<div><p class="rotulo">{rot}</p><p>{txt}</p></div></div>' for logo, rot, txt in PARTNERS[pais])
 def avg_partner(solo_mx=False):
     return partner("mx", solo_mx)
 
@@ -131,7 +135,7 @@ def footer():
 {col("Clientes", [(SISTEMA, "Ingresar a APPro ERP"), ("videos-tutoriales.html", "Videos tutoriales"), (DEMO, "Solicitud de demo"), (WA, "WhatsApp")])}
 {col("Legales", [("aviso-legal.html", "Aviso legal"), ("descargo-de-responsabilidad.html", "Descargo de responsabilidad"), ("privacidad-ue.html", "Privacidad (UE)"), ("privacidad-uk.html", "Privacidad (UK)"), ("privacidad-br.html", "Privacidad (BR)"), ("cookies-ue.html", "Cookies (UE)"), ("cookies-uk.html", "Cookies (UK)"), ("cookies-br.html", "Cookies (BR)"), ("#cookies", "Configurar cookies")])}
 </div>
-<div class="pie-base"><span>Software de centros de servicio automotriz · © 2026 APPro Soluciones Digitales.<span class="pie-avg" data-solo-pais="mx"> Partner de implementación en México: Avanguardia Tech.</span><span class="pie-avg" data-solo-pais="br"> Partner de implementación en Brasil: IT Brasil.</span></span><label class="pie-pais">País <select data-pais-sel aria-label="Tu país"><option value="ar">Argentina</option><option value="mx">México</option><option value="br">Brasil</option><option value="latam">Otro país</option></select></label><span><a href="https://www.facebook.com/autopartesproCRM" style="display:inline">Facebook</a> · <a href="https://www.instagram.com/autopartespro/" style="display:inline">Instagram</a></span></div>
+<div class="pie-base"><span>Software de centros de servicio automotriz · © 2026 APPro Soluciones Digitales.<span class="pie-avg" data-solo-pais="mx"> Partner de implementación en México: Avanguardia Tech.</span><span class="pie-avg" data-solo-pais="br"> Partners en Brasil: IT Brasil (implementación) y SIGA 2R (comercial y consultoría).</span></span><label class="pie-pais">País <select data-pais-sel aria-label="Tu país"><option value="ar">Argentina</option><option value="mx">México</option><option value="br">Brasil</option><option value="latam">Otro país</option></select></label><span><a href="https://www.facebook.com/autopartesproCRM" style="display:inline">Facebook</a> · <a href="https://www.instagram.com/autopartespro/" style="display:inline">Instagram</a></span></div>
 </div></footer>
 <a class="wa" href="{WA}" aria-label="Escribinos por WhatsApp">{WA_ICO}</a>'''
 

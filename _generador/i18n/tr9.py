@@ -452,4 +452,7 @@ T = {
     2191: "Parceiro de implementação no Brasil: IT Brasil.",
     2192: "Empresa brasileira com 15 anos de história em soluções corporativas, ERP e Odoo, com metodologia própria de implantação. É responsável pela implantação do APPro ERP no Brasil e acompanha você no dia a dia.",
     2193: "Parceiro de implantação no Brasil",
+    2194: "Consultoria especializada em empresas familiares e PMEs do setor automotivo: sistema de gestão e CRM, capacitação operacional, mentoria, governança e sucessão empresarial. Representa o APPro ERP no Brasil.",
+    2195: "Parceiro comercial e de consultoria no Brasil",
+    2196: "Parceiros no Brasil: IT Brasil (implantação) e SIGA 2R (comercial e consultoria).",
 }
