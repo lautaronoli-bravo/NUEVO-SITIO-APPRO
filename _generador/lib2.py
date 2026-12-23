@@ -118,7 +118,7 @@ PARTNERS = {"mx": [(AVG_LOGO, "Partner de implementación en México", AVG_TEXTO
             "br": [(ITB_LOGO, "Partner de implementación en Brasil", ITB_TEXTO), (SIGA_LOGO, "Partner comercial y de consultoría en Brasil", SIGA_TEXTO)]}
 def partner(pais, solo=False):
     attr = f' data-solo-pais="{pais}"' if solo else ''
-    return "".join(f'<div class="avg-partner"{attr}>{logo}<div><p class="rotulo">{rot}</p><p>{txt}</p></div></div>' for logo, rot, txt in PARTNERS[pais])
+    return "".join(f'<div class="avg-partner"{attr}>{logo}<div><p class="rotulo">{rot}</p><p>{txt}</p><p class="avg-nota">Partner no exclusivo.</p></div></div>' for logo, rot, txt in PARTNERS[pais])
 def avg_partner(solo_mx=False):
     return partner("mx", solo_mx)
 
@@ -135,7 +135,7 @@ def footer():
 {col("Clientes", [(SISTEMA, "Ingresar a APPro ERP"), ("videos-tutoriales.html", "Videos tutoriales"), (DEMO, "Solicitud de demo"), (WA, "WhatsApp")])}
 {col("Legales", [("aviso-legal.html", "Aviso legal"), ("descargo-de-responsabilidad.html", "Descargo de responsabilidad"), ("privacidad-ue.html", "Privacidad (UE)"), ("privacidad-uk.html", "Privacidad (UK)"), ("privacidad-br.html", "Privacidad (BR)"), ("cookies-ue.html", "Cookies (UE)"), ("cookies-uk.html", "Cookies (UK)"), ("cookies-br.html", "Cookies (BR)"), ("#cookies", "Configurar cookies")])}
 </div>
-<div class="pie-base"><span>Software de centros de servicio automotriz · © 2026 APPro Soluciones Digitales.<span class="pie-avg" data-solo-pais="mx"> Partner de implementación en México: Avanguardia Tech.</span><span class="pie-avg" data-solo-pais="br"> Partners en Brasil: IT Brasil (implementación) y SIGA 2R (comercial y consultoría).</span></span><label class="pie-pais">País <select data-pais-sel aria-label="Tu país"><option value="ar">Argentina</option><option value="mx">México</option><option value="br">Brasil</option><option value="latam">Otro país</option></select></label><span><a href="https://www.facebook.com/autopartesproCRM" style="display:inline">Facebook</a> · <a href="https://www.instagram.com/autopartespro/" style="display:inline">Instagram</a></span></div>
+<div class="pie-base"><span>Software de centros de servicio automotriz · © 2026 APPro Soluciones Digitales.<span class="pie-avg" data-solo-pais="mx"> Partner de implementación en México (no exclusivo): Avanguardia Tech.</span><span class="pie-avg" data-solo-pais="br"> Partners en Brasil (no exclusivos): IT Brasil (implementación) y SIGA 2R (comercial y consultoría).</span></span><label class="pie-pais">País <select data-pais-sel aria-label="Tu país"><option value="ar">Argentina</option><option value="mx">México</option><option value="br">Brasil</option><option value="latam">Otro país</option></select></label><span><a href="https://www.facebook.com/autopartesproCRM" style="display:inline">Facebook</a> · <a href="https://www.instagram.com/autopartespro/" style="display:inline">Instagram</a></span></div>
 </div></footer>
 <a class="wa" href="{WA}" aria-label="Escribinos por WhatsApp">{WA_ICO}</a>'''
 

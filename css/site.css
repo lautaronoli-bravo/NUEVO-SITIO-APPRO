@@ -798,6 +798,8 @@ html[data-pais="mx"] .pie-avg[data-solo-pais="mx"],html[data-pais="br"] .pie-avg
 .avg-partner{display:flex;align-items:center;gap:28px;max-width:880px;margin:40px auto 8px;padding:24px 28px;border-radius:var(--r-l);background:#fff;box-shadow:inset 0 0 0 1px var(--linea)}
 .avg-partner .rotulo{margin:0 0 6px}
 .avg-partner p:last-child{margin:0;color:var(--texto)}
+.avg-partner p.avg-nota{margin-top:6px;font-size:.8rem;color:var(--slate)}
+html[data-theme="dark"] .avg-partner p.avg-nota{color:#B7C4D3}
 .avg-logo{display:inline-flex;align-items:center;gap:10px;flex:0 0 auto}
 .avg-txt b{display:block;font-family:Manrope,sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:-.01em;color:#4A6CD4;line-height:1}
 .avg-txt small{display:block;font-size:.66rem;color:var(--slate);margin-top:4px}
@@ -820,3 +822,6 @@ html[data-theme="dark"] .siga-logo .solo-oscuro{display:block}
 section .avg-partner+.avg-partner{margin-top:14px}
 .avg-partner>:first-child{flex:0 0 190px;justify-content:center;object-fit:contain}
 @media (max-width:760px){.avg-partner>:first-child{flex-basis:auto}}
+.avg-partner div>p:not(.rotulo){margin:0;color:var(--texto)}
+.avg-partner div>p.avg-nota{margin-top:6px;color:var(--slate)}
+html[data-theme="dark"] .avg-partner div>p:not(.rotulo):not(.avg-nota){color:#D6E0EE}

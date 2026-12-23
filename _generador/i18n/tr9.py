@@ -455,4 +455,7 @@ T = {
     2194: "Consultoria especializada em empresas familiares e PMEs do setor automotivo: sistema de gestão e CRM, capacitação operacional, mentoria, governança e sucessão empresarial. Representa o APPro ERP no Brasil.",
     2195: "Parceiro comercial e de consultoria no Brasil",
     2196: "Parceiros no Brasil: IT Brasil (implantação) e SIGA 2R (comercial e consultoria).",
+    2197: "Parceiro não exclusivo.",
+    2198: "Parceiros no Brasil (não exclusivos): IT Brasil (implantação) e SIGA 2R (comercial e consultoria).",
+    2199: "Parceiro de implementação no México (não exclusivo): Avanguardia Tech.",
 }
