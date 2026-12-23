@@ -95,8 +95,21 @@
            y el texto de la publicación queda arriba, a un scroll (LinkedIn no deja moverse adentro del iframe). */
         el.innerHTML = '<div class="li-marco"><iframe src="https://www.linkedin.com/embed/feed/update/' + urn + '" title="LinkedIn" allowfullscreen></iframe></div>';
         var m = el.firstChild, f = m.firstChild;
-        function abajo() { m.scrollTop = m.scrollHeight; }
-        abajo(); f.addEventListener('load', function () { abajo(); setTimeout(abajo, 600); });
+        /* data-medidas "ancho:alto:inicioVideo,…": el iframe toma el alto real del post y el marco muestra
+           desde el video hasta las reacciones. Sin medidas, el marco arranca abajo. */
+        var med = (el.getAttribute('data-medidas') || '').split(',').filter(Boolean).map(function (x) { return x.split(':').map(Number); });
+        function ajustar() {
+          if (med.length) {
+            var w = el.clientWidth, i = 0;
+            while (i < med.length - 2 && w > med[i + 1][0]) i++;
+            var a = med[i], b = med[i + 1] || a, t = b[0] === a[0] ? 0 : Math.max(0, Math.min(1, (w - a[0]) / (b[0] - a[0])));
+            var alto = Math.round(a[1] + (b[1] - a[1]) * t), video = Math.round(a[2] + (b[2] - a[2]) * t);
+            f.style.height = (alto + 20) + 'px'; m.style.height = (alto + 20 - video + 12) + 'px';
+          }
+          m.scrollTop = m.scrollHeight;
+        }
+        ajustar(); f.addEventListener('load', function () { ajustar(); setTimeout(ajustar, 800); });
+        window.addEventListener('resize', ajustar);
       });
     }
   }

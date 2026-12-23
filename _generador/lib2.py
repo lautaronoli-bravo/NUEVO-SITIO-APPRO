@@ -419,10 +419,15 @@ def ig_reel(url=IG_APPRO_BR):
             f'<div class="botones"><a class="btn btn-linea" href="{url}" target="_blank" rel="noopener">Ver en Instagram</a>'
             '<button class="btn btn-linea" type="button" data-cookies>Configurar cookies</button></div></div></div>')
 
+# Medidas del post de Expobor en LinkedIn, tomadas del iframe real: "ancho:alto total:inicio del video" (px).
+# tracking.js interpola con el ancho que le toca y muestra solo el video y las reacciones. Si LinkedIn cambia el post, volver a medir.
+LI_MEDIDAS = {LI_EXPOBOR: "260:3151:2732,280:2924:2480,320:2614:2120,340:2513:1994,370:2390:1868,400:2260:1700,430:2150:1553,460:2146:1511,503:2074:1385,540:2099:1364,600:2048:1238"}
+
 def li_post(urn):
     """Publicación de LinkedIn: tracking.js pone el iframe oficial solo con consentimiento de Marketing."""
     url = "https://www.linkedin.com/feed/update/" + urn
-    return (f'<div class="li-post" data-li="{urn}"><div class="ig-aviso">'
+    med = f' data-medidas="{LI_MEDIDAS[urn]}"' if urn in LI_MEDIDAS else ""
+    return (f'<div class="li-post" data-li="{urn}"{med}><div class="ig-aviso">'
             '<p>Video de LinkedIn. Para verlo acá, aceptá las cookies de Marketing.</p>'
             f'<div class="botones"><a class="btn btn-linea" href="{url}" target="_blank" rel="noopener">Ver en LinkedIn</a>'
             '<button class="btn btn-linea" type="button" data-cookies>Configurar cookies</button></div></div></div>')

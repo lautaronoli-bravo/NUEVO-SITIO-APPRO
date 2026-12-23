@@ -928,7 +928,7 @@ html[data-theme="dark"] .res-ant{background:transparent;color:#fff}
 .eventos h3{margin:4px 0 10px}
 .eventos .botones{margin:6px 0 18px}
 .eventos .ig-reel{margin-top:auto}
-.eventos .li-post{margin-top:auto}
+.eventos .li-post{margin:auto 0 0;width:100%;max-width:none}
 
 /* LinkedIn: marco con scroll propio que arranca abajo (en el video) */
 .li-marco{height:640px;overflow-y:auto;border-radius:var(--r-m);background:#fff;box-shadow:inset 0 0 0 1px var(--linea);overscroll-behavior:contain}
