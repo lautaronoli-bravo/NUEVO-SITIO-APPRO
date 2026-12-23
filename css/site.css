@@ -962,4 +962,4 @@ html[data-theme="dark"] .caso-fina-logo .solo-oscuro{display:inline-block}
   .eventos .card>p:not(.rotulo){min-height:0}
   .eventos .botones{align-self:start}
 }
-@supports (grid-template-rows:subgrid){.eventos .li-post{align-self:center}}
+@supports (grid-template-rows:subgrid){.eventos .li-post{align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:#fff;border:1px solid #dbdbdb;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15)}}

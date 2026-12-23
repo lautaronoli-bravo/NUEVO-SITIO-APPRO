@@ -376,7 +376,7 @@
     },
     {
       "source": "/2026/04/10/nuevo-revoluciona-tu-comunicacion-con-el-chat-integrado-de-appro{/}?",
-      "destination": "/blog-chat-integrado.html",
+      "destination": "/blog.html",
       "permanent": true
     },
     {
@@ -452,6 +452,16 @@
     {
       "source": "/pt/videos-tutoriales{/}?",
       "destination": "/pt/appro-erp.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog-chat-integrado{.html}?",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/pt/blog-chat-integrado{.html}?",
+      "destination": "/pt/blog.html",
       "permanent": true
     }
   ]
