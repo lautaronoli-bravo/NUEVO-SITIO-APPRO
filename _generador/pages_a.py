@@ -98,7 +98,7 @@ def marquesina_clientes(filas=3):
     return html + '</div>'
 
 
-ERP_CLIENTES = sec(titulo("Clientes", 'Las redes líderes del sector <em>operan con APPro ERP</em>', centro=True)
+ERP_CLIENTES = sec(titulo("Clientes", 'Las redes líderes del sector <em>ya lo usan</em>', centro=True)
      + marquesina_clientes()
      + '<p class="rotulo" style="margin:40px 0 18px;text-align:center">Clientes corporativos</p>'
      + '<div class="marcas marcas-corp">' + "".join(img(f"img/clientes/{a}.png", n) for a, n in CLIENTES_CORP) + '</div>')
@@ -122,7 +122,7 @@ def _res_nav(k):
             f'<button type="button" class="res-sig" data-ir="{sig[0]}"><small>Siguiente</small><span>{sig[1]} <b>→</b></span></button></div>')
 
 RES = [("cot", "Cotizaciones"), ("vuelven", "Clientes que vuelven"), ("control", "Control gerencial"), ("compras", "Compras y tesorería")]
-RESULTADOS = sec(titulo("Resultados", 'Lo que cambia en tu taller con <em>APPro ERP</em>', "Software de gestión pensado para ahorrar tiempo, vender más servicios y hacer crecer la rentabilidad de tu centro de servicio.", centro=True)
+RESULTADOS = sec(titulo("Resultados", 'Lo que cambia <em>en tu taller</em>', "Software de gestión pensado para ahorrar tiempo, vender más servicios y hacer crecer la rentabilidad de tu centro de servicio.", centro=True)
     + '<div class="resultados"><div class="tabs res-tabs" role="tablist" aria-label="Resultados de APPro ERP">'
     + "".join(f'<button type="button" role="tab" id="res-t-{k}" aria-controls="res-{k}" aria-selected="{"true" if k == RES[0][0] else "false"}"{"" if k == RES[0][0] else " tabindex=\"-1\""}>{t}</button>' for k, t in RES) + '</div>'
     + _tab_panel("cot", "Cotizaciones", '<em>+40%</em> de cotizaciones post-check',
@@ -151,6 +151,14 @@ def _paso(n, titulo_, sub, texto, imagen, alt):
             f'<div><h3 class="display">{titulo_}</h3><p class="paso2-sub">{sub}</p><p>{texto}</p></div>'
             f'<div class="paso2-media">{img(imagen, alt)}</div></div></li>')
 
+IA_FIDEL = sec(titulo("IA y fidelización", 'Inteligencia artificial y <em>clientes que vuelven</em>', centro=True)
+     + '<div class="grilla g2 ia-fidel">'
+     + '<div class="card"><p class="rotulo">SophIA</p><h3>El cerebro del taller</h3>'
+     + checks(["Analiza las fotos del checklist y marca daños y desgastes", "Redacta mensajes y plantillas para WhatsApp", "Lee las facturas de proveedores para revisar y aprobar", "SophIA propone, el equipo decide"])
+     + botones(btn("Conocé SophIA", "sophia.html", "linea")) + '</div>'
+     + '<div class="card"><p class="rotulo">Fidelización</p><h3>Marketing BMP y WhatsApp oficial</h3>'
+     + checks(["WhatsApp API oficial de Meta: chat y envíos con plantillas aprobadas", "Campañas segmentadas por servicio, vehículo y fecha de compra", "Encuestas NPS y recompensas para que vuelvan"])
+     + botones(btn("Conocé CRM y fidelización", "appro.html", "linea")) + '</div></div>')
 PASOS = sec(titulo("Cómo funciona", 'Del ingreso al <em>próximo turno</em>', "Así trabaja un centro de servicios con APPro ERP, de la recepción del vehículo al recordatorio del próximo servicio.", centro=True)
     + '<ol class="pasos2">'
     + _paso(1, "Recepción", "La patente completa el vehículo", "Buscás la patente, elegís el cliente y abrís la orden de servicio en segundos, desde la web o el celular.", "img/app-patente.jpg", "App de APPro ERP: nueva orden por patente y alta del vehículo")
@@ -191,7 +199,7 @@ home = [
       HERO_FOTO),
   '<div class="franja"><div class="wrap"><p class="rotulo">Trabajamos con</p>' + PROV + '</div></div>',
   # Novedad solo Brasil (solo-pt): APPro ERP en Pirelli Conecta, con el reel de @appro_brasil. La nota queda en los dos idiomas.
-  sec(dos(titulo("Novedades · Brasil", 'APPro ERP <em>en Pirelli Conecta</em>',
+  sec(dos(titulo("Novedades · Brasil", 'Estuvimos <em>en Pirelli Conecta</em>',
                  "Participamos de Pirelli Conecta con una palestra de Ricardo Drygala y Matias Borges sobre los servicios de APPro ERP, y un stand donde presentamos nuestros productos.")
           + botones(btn("Leer la nota", "blog-appro-erp-en-pirelli-conecta.html", "linea") + '<a class="btn btn-linea" href="https://www.pirelliconecta.com.br" target="_blank" rel="noopener">Pirelli Conecta ↗</a>'),
           ig_reel()), "gris solo-pt"),
@@ -204,10 +212,10 @@ home = [
           + botones(btn("Leer la nota", "blog-appro-erp-y-spiritshop.html", "linea") + f'<a class="btn btn-linea" href="{SPIRIT}" target="_blank" rel="noopener">SpiritShop ↗</a>'),
           ig_reel(IG_SPIRIT)), "solo-pt"),
   sec(grilla([stat("+12", "Años de experiencia vertical"), stat("+800", "Centros de servicio operando"), stat("9", "Países de América Latina"),
-             stat("+30%", "Incremento de ticket promedio"), stat("+2M", "Órdenes de servicio generadas"), stat("+1,3M", "Clientes creados")], "g3"), "chica"),
- sec('<p class="recomendado">Recomendado y desarrollado especialmente para <b>gomerías, llanteras, llanterías, servitecas, vulcanizadoras, lubricentros, talleres mecánicos y redes multisucursal</b>.</p>'
+             stat("+30%", "Incremento de ticket promedio"), stat("+2M", "Órdenes de servicio generadas"), stat("+1,3M", "Clientes creados")], "g3")
+     + '<p class="recomendado" style="margin-top:36px">Recomendado y desarrollado especialmente para <b>gomerías, llanteras, llanterías, servitecas, vulcanizadoras, lubricentros, talleres mecánicos y redes multisucursal</b>.</p>'
      + '<div class="botones" style="justify-content:center;margin-top:24px">' + btn("Conocé APPro ERP", "appro-erp.html") + btn("Ver precios", "precios.html", "linea") + '</div>', "chica"),
-  sec(dos(titulo("App APPro ERP", 'Ahora disponible <em>en Play Store</em>', "Órdenes, checklist, escaneo de neumáticos, firma y multimedia desde el celular del técnico.")
+  sec(dos(titulo("App para el técnico", 'Ahora disponible <em>en Play Store</em>', "Órdenes, checklist, escaneo de neumáticos, firma y multimedia desde el celular del técnico.")
          + '<div class="res-datos"><div class="res-dato"><b>+30%</b><span>de facturación con el checklist</span></div></div>'
          + checks(['<a href="checklist.html">Checklist digital</a> con fotos, videos y audios', 'Cambio urgente, preventivo o todo en orden, con el próximo servicio programado',
                    'El scanner mide el desgaste de neumáticos y envía el resultado por WhatsApp'])
@@ -215,26 +223,17 @@ home = [
          '<div class="app-tarjeta">' + img("img/app-checklist.jpg", "Checklist de APPro ERP en la app: alineación y balanceo con OK, preventivo o cambio") + '</div>')
      + '<div class="telefonos carrusel angosto" style="margin-top:40px">' + "".join(img(f"img/app-{a}.jpg", t) for a, t in APP_PANTALLAS) + '</div>', "gris"),
  RESULTADOS,
- ERP_QUE,
- ERP_FRENTES,
- PASOS,
   # APPro ERP en Latin Tyre & Auto Parts Expo 2026 (español y portugués), con el reel.
-  sec(dos(titulo("Novedades · Eventos", 'APPro ERP <em>en Latin Tyre Expo</em>',
+  sec(dos(titulo("Novedades · Eventos", 'Estuvimos <em>en Latin Tyre Expo</em>',
                  "Participamos con stand propio de Latin Tyre & Auto Parts Expo 2026, en Panamá: la exposición más grande de autopartes, lubricantes y neumáticos de América Latina.")
           + '<p class="logo-evento">' + img("img/socios/latin-tyre-expo.png", "Latin Tyre & Auto Parts Expo 2026") + '</p>'
           + botones(btn("Leer la nota", "blog-appro-erp-en-latin-tyre-expo.html", "linea") + f'<a class="btn btn-linea" href="{LTE}" target="_blank" rel="noopener">Latin Tyre Expo ↗</a>'),
           ig_reel(IG_LTE)), "gris"),
- ERP_SOPHIA,
- ERP_FIDEL,
+ IA_FIDEL,
  ERP_CLIENTES,
  sec(partner("mx", True) + partner("br", True), "chica"),
  # Casos de éxito (sin videos), en el mismo orden que casos-de-exito.html; en pt/, apply.py pone Rio Claro primero.
- sec(titulo("Casos de éxito", 'Redes que <em>crecen</em> con APPro ERP') + '<div class="grilla g5 carrusel caso-cards">' + '<a class="card caso-card" data-caso="milla" href="casos-de-exito.html">' + img("img/casos/milla-sucursal.jpg", "Sucursal de Milla en Argentina") + '<div><p class="caso-pais">' + FLAG_AR + '<span>Argentina</span></p><h3>Milla</h3><p>Más de 10 años con APPro ERP y ahora con BraVo Boxes.</p></div></a>' + '<a class="card caso-card" data-caso="polyllantas" href="casos-de-exito.html">' + img("img/casos/polyllantas-sucursal.jpg", "Sucursal de Polyllantas en Azcapotzalco, Ciudad de México") + '<div><p class="caso-pais">' + FLAG_MX + '<span>México</span></p><h3>Polyllantas</h3><p>Más servicios con el checklist digital, desde hace más de 5 años.</p></div></a>' + '<a class="card caso-card" data-caso="fazio" href="casos-de-exito.html">' + img("img/casos/fazio-sucursal.jpg", "Centro de servicios Fazio en Argentina") + '<div><p class="caso-pais">' + FLAG_AR + '<span>Argentina</span></p><h3>Fazio</h3><p>Pionero en incorporar tecnología al taller.</p></div></a>' + '<a class="card caso-card" data-caso="michelin" href="casos-de-exito.html">' + img("img/casos/michelin-tersa.jpg", "Tersa Llantas, cliente de la red Michelin México") + '<div><p class="caso-pais">' + FLAG_MX + '<span>México</span></p><h3>Michelin México</h3><p>Fidelización con inspección profesional del vehículo.</p></div></a>' + '<a class="card caso-card" data-caso="rio-claro" href="casos-de-exito.html">' + img("img/casos/rio-claro-loja.jpg", "Tienda de Rio Claro Pneus en Betim, Brasil") + '<div><p class="caso-pais">' + FLAG_BR + '<span>Brasil</span></p><h3>Rio Claro Pneus</h3><p>Implementación exitosa en el tiempo previsto.</p></div></a>' + '</div>' + botones(btn("Ver casos de éxito", "casos-de-exito.html", "linea")), "gris"),
- sec(titulo("Para quién", 'Recomendado para <em>gomerías, llanteras, servitecas, lubricentros, talleres y redes</em>')
-     + grilla([card("Gomerías", "Escaneá los neumáticos de tus clientes para revisar el estado, emití informes detallados y alertas cuando tengan que hacer el cambio.", "2025/06/Diseno-sin-titulo-1.png"),
-               card("Lubricentros", "Hacé inspecciones en minutos, creá órdenes de servicio y avisale a tus clientes cuándo tienen que regresar.", "2025/06/Diseno-sin-titulo-2.png"),
-               card("Talleres mecánicos", "Creá historiales de vehículo y chequeos digitales integrales, y enviá recordatorios automáticos a tus clientes.", "2025/06/Diseno-sin-titulo-3.png"),
-               card("Redes multisucursal", "De un taller a una red: casa central con la visión de toda la red, sucursales sobre la misma plataforma y depósitos con mercadería en movimiento.", "2025/06/Diseno-sin-titulo-4.png")], "carrusel"), "gris"),
+ sec(titulo("Casos de éxito", 'Redes que <em>crecen</em> con nosotros') + '<div class="grilla g5 carrusel caso-cards">' + '<a class="card caso-card" data-caso="milla" href="casos-de-exito.html">' + img("img/casos/milla-sucursal.jpg", "Sucursal de Milla en Argentina") + '<div><p class="caso-pais">' + FLAG_AR + '<span>Argentina</span></p><h3>Milla</h3><p>Más de 10 años con APPro ERP y ahora con BraVo Boxes.</p></div></a>' + '<a class="card caso-card" data-caso="polyllantas" href="casos-de-exito.html">' + img("img/casos/polyllantas-sucursal.jpg", "Sucursal de Polyllantas en Azcapotzalco, Ciudad de México") + '<div><p class="caso-pais">' + FLAG_MX + '<span>México</span></p><h3>Polyllantas</h3><p>Más servicios con el checklist digital, desde hace más de 5 años.</p></div></a>' + '<a class="card caso-card" data-caso="fazio" href="casos-de-exito.html">' + img("img/casos/fazio-sucursal.jpg", "Centro de servicios Fazio en Argentina") + '<div><p class="caso-pais">' + FLAG_AR + '<span>Argentina</span></p><h3>Fazio</h3><p>Pionero en incorporar tecnología al taller.</p></div></a>' + '<a class="card caso-card" data-caso="michelin" href="casos-de-exito.html">' + img("img/casos/michelin-tersa.jpg", "Tersa Llantas, cliente de la red Michelin México") + '<div><p class="caso-pais">' + FLAG_MX + '<span>México</span></p><h3>Michelin México</h3><p>Fidelización con inspección profesional del vehículo.</p></div></a>' + '<a class="card caso-card" data-caso="rio-claro" href="casos-de-exito.html">' + img("img/casos/rio-claro-loja.jpg", "Tienda de Rio Claro Pneus en Betim, Brasil") + '<div><p class="caso-pais">' + FLAG_BR + '<span>Brasil</span></p><h3>Rio Claro Pneus</h3><p>Implementación exitosa en el tiempo previsto.</p></div></a>' + '</div>' + botones(btn("Ver casos de éxito", "casos-de-exito.html", "linea")), "gris"),
  ERP_ACOMP,
  ASOC_CARD,
  BOXES_CARD,

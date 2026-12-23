@@ -915,3 +915,9 @@ html[data-theme="dark"] .res-ant{background:transparent;color:#fff}
   .gris .carrusel-nav .res-ant,.sec-gris .carrusel-nav .res-ant{background:#fff}
   .oscuro .carrusel-nav,.azul .carrusel-nav{border-top-color:rgba(255,255,255,.2)}
 }
+
+/* Inicio: SophIA y fidelización en una sección */
+.ia-fidel{margin-top:36px;align-items:stretch}
+.ia-fidel .card{display:flex;flex-direction:column}
+.ia-fidel .card .botones{margin-top:auto;padding-top:18px}
+.ia-fidel h3{margin:4px 0 14px}
