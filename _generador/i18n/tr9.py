@@ -721,4 +721,5 @@ T = {
     2452: "A Rau Motors, oficina da Bolívia com duas unidades, usa o APPro ERP para vender mais serviços e produtos e oferecer a cada cliente um atendimento automatizado e personalizado.",
     2453: "Rau Motors: mais faturamento com",
     2454: "Resultados e opiniões de centros que usam o APPro ERP",
+    2455: "A Rau Motors, centro de serviço automotivo de Santa Cruz de la Sierra (Bolívia) com duas unidades, Norte e Central, oferece serviço express, mecânica, funilaria e pintura e elétrica. Com o APPro ERP vende mais serviços e produtos, oferece a cada cliente um atendimento automatizado e personalizado e o mantém informado com o portal Mi Garage.",
 }

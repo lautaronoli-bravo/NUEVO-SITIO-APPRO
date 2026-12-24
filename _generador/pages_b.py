@@ -118,9 +118,9 @@ CASO_MICHELIN = caso(FLAG_MX, "México", "Caso de éxito", 'Michelin México: <e
     img("img/casos/michelin-tersa.jpg", "Tersa Llantas, cliente de la red Michelin México", "caso-foto"), "gris",
     logo='<p class="caso-logo">' + img("img/casos/michelin-logo.png", "Michelin", "logo-michelin") + '</p>')
 
-# Rau Motors (Bolivia): datos del testimonio de Noelia Rau (pages_c.py). Foto y logo provistos por BraVo (patentes difuminadas).
+# Rau Motors (Bolivia): datos del testimonio de Noelia Rau (pages_c.py) y de raumotors.com (sucursales y servicios). Foto y logo provistos por BraVo (patentes difuminadas).
 CASO_RAU = caso(FLAG_BO, "Bolivia", "Caso de éxito", 'Rau Motors: más facturación con <em>CRM y checklist</em>',
-    "Rau Motors, taller de Bolivia con dos sedes, usa APPro ERP para vender más servicios y artículos y dar a cada cliente un trato automatizado y personalizado.",
+    "Rau Motors, centro de servicio automotriz de Santa Cruz de la Sierra (Bolivia) con dos sucursales, Norte y Central, ofrece servicio express, mecánica, chapa y pintura y electricidad. Con APPro ERP vende más servicios y artículos, da a cada cliente un trato automatizado y personalizado y lo mantiene informado con el portal Mi Garage.",
     ["<q>El CRM de APPro nos ha permitido subir nuestra facturación, generando más ventas de servicios y de artículos en nuestras empresas.</q> <strong>Noelia Rau</strong>, Rau Motors."],
     RAU_L,
     img("img/casos/rau-motors.jpg", "Equipo de Rau Motors frente a su taller en Bolivia", "caso-foto"), "",
