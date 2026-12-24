@@ -522,9 +522,6 @@ P["appro-erp.html"] = ("APPro ERP", [
                card("Componentes de primer nivel", "APPro ERP se apoya en proveedores reconocidos para cada función."),
                card("Hosting incluido en el abono", "Bases de datos, certificados de seguridad y monitoreo de caídas, sin costo adicional.")], "g3")
      + '<p class="rotulo" style="margin:40px 0 14px;text-align:center">Proveedores con los que trabajamos</p>' + PROV, "gris"),
- sec(titulo("Planes", 'Qué incluye <em>cada plan</em>', centro=True) + ERP_TABLA
-     + '<p class="erp-nota">Cada plan incluye todo lo del anterior. ERP Corporativo suma automatizaciones y personalizaciones a la medida de cada empresa, con alcance definido por contrato.</p>'
-     + '<div class="botones" style="justify-content:center;margin-top:24px">' + btn("Ver precios", "precios.html") + '</div>', "gris", id_="planes"),
  ERP_ACOMP,
  sec(titulo("Próximo paso", 'Llevemos tu centro de servicios <em>al siguiente nivel</em>', "Agendemos una demostración de APPro ERP con tus propios procesos.", centro=True)
      + botones(btn("Solicitá una demo", DEMO), btn("Consultá por WhatsApp", WA, "linea")), "gris"),

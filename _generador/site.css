@@ -565,7 +565,7 @@ html[data-theme="dark"] .pila .card,html[data-theme="dark"] img[src$="areas-tall
 .menu>a:not(.btn):not(.cab-wa),.menu>details.sub>summary{padding:9px 12px!important}}
 
 /* Capturas de la app (celular): nunca a todo el ancho de la columna */
-img[src*="img/app-"]:not([src*="app-patente"]){max-width:300px;width:100%;height:auto;margin-inline:auto;display:block;border-radius:22px;box-shadow:0 18px 40px -18px rgba(0,43,73,.45),0 0 0 1px var(--linea)}
+img[src*="img/app-"]:not([src*="app-patente"]),img[src*="img/pt/app-"]:not([src*="app-patente"]){max-width:300px;width:100%;height:auto;margin-inline:auto;display:block;border-radius:22px;box-shadow:0 18px 40px -18px rgba(0,43,73,.45),0 0 0 1px var(--linea)}
 
 /* Inicio: pestañas por resultado */
 .resultados{margin-top:36px}
@@ -967,3 +967,4 @@ html[data-theme="dark"] .caso-fina-logo .solo-oscuro{display:inline-block}
 .h3-logo{display:flex;align-items:center;gap:8px}.h3-logo img{height:1.3em;width:auto}
 .eventos .ig-reel,.eventos .li-post{box-sizing:border-box;max-width:100%}
 .evento-fina .caso-fina-foto{object-position:left center}
+.yt-portada img[src$="pt/tablet-celular.png"]{max-height:330px;width:auto;max-width:100%;margin-inline:auto;display:block}
