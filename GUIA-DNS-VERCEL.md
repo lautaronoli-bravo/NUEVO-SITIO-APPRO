@@ -1,4 +1,4 @@
-# Guía para Lautaro: dominios del sitio en Vercel
+# Guía: dominios del sitio (Lautaro en Vercel, Matías en el DNS)
 
 El sitio nuevo de APPro ERP va a responder en **un solo dominio principal: `approerp.com`**. Los otros dos dominios redirigen a él de forma permanente (301), así Google no ve contenido duplicado y el posicionamiento se suma en un solo lugar.
 
@@ -11,18 +11,20 @@ El sitio nuevo de APPro ERP va a responder en **un solo dominio principal: `appr
 
 El código ya está listo: el sitio usa `https://approerp.com` como dirección pública y la función de Meta acepta los tres dominios. Solo falta la configuración de Vercel y el DNS.
 
+**Quién hace qué:** **Lautaro** configura Vercel (paso 2 y los puntos 1, 2 y 4 del paso 5). **Matías** maneja los dominios: cambia el DNS (pasos 1 y 3) y, si se verifica por DNS, carga los registros TXT de Meta y de Google (paso 5). Lautaro le pasa a Matías los valores que muestre Vercel para cada dominio.
+
 **Importante, el orden:** primero `approerp.com` (pasos 2 y 3). Recién cuando abra bien, los otros dos. Si se cambian antes, redirigen a un dominio que todavía no responde.
 
 ---
 
-## 1. Antes del cambio (un día antes, si se puede)
+## 1. Antes del cambio (Matías, un día antes si se puede)
 
 1. **Backup del WordPress** de autopartespro.com (archivos y base de datos). No se borra; solo deja de recibir visitas.
 2. **Captura de la zona DNS actual** de los tres dominios, para poder volver atrás.
 3. **Correo: no tocar.** Los registros `MX`, `SPF` (TXT con `v=spf1`), `DKIM` y `DMARC` de autopartespro.com son del correo @autopartespro.com. Si se cambian, dejan de llegar los mails. Lo mismo si approerp.com tiene correo.
 4. **Bajar el TTL** de los registros `@` y `www` a 300 segundos (5 minutos), así el cambio y una vuelta atrás se aplican rápido.
 
-## 2. Vercel: agregar los dominios
+## 2. Vercel: agregar los dominios (Lautaro)
 
 En el proyecto del sitio, **Settings › Domains**:
 
@@ -31,14 +33,14 @@ En el proyecto del sitio, **Settings › Domains**:
 3. **`autopartespro.com`** y **`www.autopartespro.com`** (ya están asociados): editá cada uno y elegí **Redirect to `approerp.com`**, con código **301 (permanente)**. Vercel conserva la ruta.
 4. En **Settings › Git**, la rama de producción tiene que ser `main`.
 
-Vercel muestra los registros DNS para cada dominio. **Usá los valores que muestre Vercel**; normalmente son:
+Vercel muestra los registros DNS para cada dominio. **Pasale a Matías los valores que muestre Vercel**; normalmente son:
 
 | Tipo  | Nombre | Valor |
 |-------|--------|-------|
 | A     | `@`    | `76.76.21.21` |
 | CNAME | `www`  | `cname.vercel-dns.com` |
 
-## 3. DNS, dominio por dominio
+## 3. DNS, dominio por dominio (Matías)
 
 En el panel de cada dominio (registrador o Cloudflare; `approerp.com.br` se administra en registro.br, en "Editar zona", si usa su DNS):
 
@@ -49,7 +51,7 @@ En el panel de cada dominio (registrador o Cloudflare; `approerp.com.br` se admi
 
 Orden: **approerp.com** → verificar (paso 4) → **approerp.com.br** → **autopartespro.com**.
 
-## 4. Verificar
+## 4. Verificar (los dos)
 
 En **Settings › Domains**, cada dominio tiene que quedar en **Valid Configuration**; el certificado SSL lo emite Vercel solo. Después, en una ventana de incógnito y en el celular con datos móviles:
 
@@ -68,7 +70,7 @@ Y mandá un mail a una casilla @autopartespro.com para confirmar que el correo s
 
 **Si algo falla:** cargá de nuevo los valores de la captura del paso 1.2 (en autopartespro.com, el `A` de `@` vuelve a `167.250.5.69`). Con el TTL en 5 minutos, vuelve rápido.
 
-## 5. Después del cambio
+## 5. Después del cambio (Lautaro, salvo los registros TXT, que carga Matías)
 
 1. **Token de Meta:** en Vercel, **Settings › Environment Variables**, cargá `META_CAPI_TOKEN` (se genera en el Administrador de eventos de Meta, en el Pixel, Conversions API) y hacé un redeploy. Sin el token, el Pixel funciona igual, solo desde el navegador.
 2. **Verificación de dominio en Meta:** en el Business Manager (Configuración del negocio › Seguridad de la marca › Dominios), agregá `approerp.com` y verificalo por registro TXT en el DNS, o pasale la etiqueta `<meta name="facebook-domain-verification" …>` a quien mantiene el sitio para que la agregue.
