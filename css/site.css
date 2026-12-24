@@ -807,7 +807,7 @@ html[data-theme="dark"] .avg-partner{background:#122536}
 html[data-theme="dark"] .avg-txt b{color:#8FA8F0}
 html[data-theme="dark"] .avg-partner p:last-child{color:#D6E0EE}
 @media (max-width:760px){.avg-partner{flex-direction:column;align-items:flex-start;gap:16px;padding:20px}}
-section:has(>.wrap>.avg-partner[data-solo-pais]){display:none}
+section:has(>.wrap>.avg-partner[data-solo-pais]),section:has(>.wrap>.partners-fila[data-solo-pais]){display:none}
 html[data-pais="mx"] section:has(>.wrap>.avg-partner[data-solo-pais="mx"]),html[data-pais="br"] section:has(>.wrap>.avg-partner[data-solo-pais="br"]){display:block}
 section:has(>.wrap>.avg-partner[data-solo-pais]) .avg-partner{margin-block:0}
 section:has(>.wrap>.avg-partner[data-solo-pais]) .avg-partner+.avg-partner{margin-top:14px}
@@ -995,3 +995,13 @@ html[data-theme="dark"] .caso-fina-logo .solo-oscuro{display:inline-block}
 /* LinkedIn en tarjetas .eventos: el marco llena el recuadro y queda alineado abajo (video grande y botones al pie, como los reels) */
 .eventos .li-post .li-marco{flex:1 1 0;height:auto!important;min-height:460px;box-shadow:none;border-radius:0}
 @supports (grid-template-rows:subgrid){.eventos .li-post{justify-content:flex-end}}
+/* Partners de Brasil: dos tarjetas chicas en una fila (una debajo de otra en el celular) */
+.partners-fila{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1040px;margin:32px auto 8px}
+html[data-pais="br"] .partners-fila[data-solo-pais="br"]{display:grid!important}
+html[data-pais="br"] section:has(>.wrap>.partners-fila[data-solo-pais="br"]){display:block}
+section:has(>.wrap>.partners-fila[data-solo-pais]) .partners-fila{margin-block:0}
+.partners-fila .avg-partner{flex-direction:column;align-items:flex-start;gap:12px;margin:0!important;max-width:none;padding:18px 20px}
+.partners-fila .avg-partner>:first-child{flex:0 0 auto;height:44px;width:auto;max-width:170px;justify-content:flex-start}
+.partners-fila .avg-partner div>p:not(.rotulo){font-size:.9rem;line-height:1.5}
+.partners-fila .avg-partner div>p.avg-nota{font-size:.78rem}
+@media (max-width:760px){.partners-fila{grid-template-columns:minmax(0,1fr)}}

@@ -35,7 +35,7 @@
     var hecho = false;
     function fin(p, fuente) { if (hecho) return; hecho = true; guardar(p, fuente); listo(p, true); }
     var raiz = esPT ? '../' : '';
-    if (window.fetch && /(^|\.)autopartespro\.com$|\.vercel\.app$/.test(location.hostname)) {
+    if (window.fetch && /(^|\.)(autopartespro\.com|approerp\.com(\.br)?)$|\.vercel\.app$/.test(location.hostname)) {
       var t = setTimeout(function () { fin(porNavegador(), 'navegador'); }, 1500);
       fetch('/api/pais').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         clearTimeout(t); fin(grupo(d && d.pais) || porNavegador(), 'auto');
