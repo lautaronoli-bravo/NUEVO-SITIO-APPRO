@@ -141,11 +141,11 @@ CASO_ASTROLLANTAS = caso(FLAG_MX, "México", "Caso de éxito", 'Astrollantas: co
     img("img/casos/astrollantas-sucursal.jpg", "Sucursal de Astrollantas en México", "caso-foto"), "",
     logo='<p class="caso-logo">' + img("img/casos/astrollantas-logo.png", "Astrollantas, desde 1970", "logo-claro") + '</p>')
 
-# La Guaca (Costa Rica): texto que pasó BraVo; foto y logo (Guaca Service) provistos por BraVo, patente difuminada.
+# La Guaca (Costa Rica): texto que pasó BraVo y datos de guacarepuestos.cr (historia, agencias y Guaca Servicio); foto y logo (Guaca Service) provistos por BraVo, patente difuminada.
 CASO_GUACA = caso(FLAG_CR, "Costa Rica", "Caso de éxito", 'La Guaca: autopartes y sucursales <em>centralizadas</em>',
-    "La Guaca, empresa de repuestos de Costa Rica con su servicio de mantenimiento automotriz Guaca Service, gestiona sus autopartes y sus sucursales de forma centralizada desde APPro ERP.",
+    "La Guaca (Guaca Repuestos), empresa costarricense de repuestos nacida en 1978 en San José, tiene 18 agencias en todo Costa Rica y su centro de servicios multimarca Guaca Servicio en nueve de ellas. Gestiona sus autopartes y sus sucursales de forma centralizada desde APPro ERP.",
     ["Con la venta de repuestos y el mantenimiento automotriz en un mismo sistema, cada sucursal trabaja con la misma información y la dirección ve toda la operación en un solo lugar."],
-    ["Gestión de autopartes centralizada.", "Todas las sucursales en un solo sistema.", "Venta de repuestos y taller conectados."],
+    ["Gestión de autopartes centralizada.", "18 agencias en un solo sistema.", "Venta de repuestos y taller Guaca Servicio conectados."],
     img("img/casos/guaca-sucursal.jpg", "Guaca Service, de La Guaca, en Costa Rica", "caso-foto"), "",
     logo='<p class="caso-logo">' + img("img/casos/guaca-logo.png", "Guaca Service, mantenimiento automotriz", "logo-guaca") + '</p>')
 
