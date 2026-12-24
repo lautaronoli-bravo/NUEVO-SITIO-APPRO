@@ -981,8 +981,14 @@ html[data-theme="dark"] .caso-fina-logo .solo-oscuro{display:inline-block}
 @media (prefers-reduced-motion:reduce){.casos-mq{overflow-x:auto}.casos-mq .mq-pista{animation:none}.casos-mq .mq-grupo[aria-hidden]{display:none}}
 @media (min-width:1181px){.cab .menu>a.btn-demo{border-radius:999px;padding-inline:20px}}
 .caso-logo img.logo-esquina{height:58px}
-/* Eventos en dos columnas (inicio en español): tarjetas del mismo ancho que las de tres */
-.grilla.g2.eventos{max-width:800px;margin-inline:auto;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
-.eventos.g2 .botones{gap:8px;flex-wrap:nowrap}.eventos.g2 .botones .btn{padding:10px 14px;font-size:.88rem;white-space:nowrap}
-@media (max-width:420px){.eventos.g2 .botones{flex-wrap:wrap}}
-.caso-logo img.logo-guaca{height:64px;border-radius:10px}
+/* Eventos en dos columnas (inicio en español): ancho completo, video al costado del texto para que la tarjeta sea más baja */
+.eventos.g2 .botones{gap:8px}.eventos.g2 .botones .btn{padding:10px 14px;font-size:.88rem;white-space:nowrap}
+@media (max-width:1179px){.grilla.g2.eventos{grid-template-columns:minmax(0,1fr);max-width:760px;margin-inline:auto}}
+@media (min-width:600px){
+  .grilla.g2.eventos .card{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto auto 1fr;grid-row:auto;column-gap:22px;align-content:start}
+  .grilla.g2.eventos .card>*{grid-column:1}
+  .grilla.g2.eventos .card>.ig-reel{grid-column:2;grid-row:1 / span 4;align-self:start}
+  .grilla.g2.eventos .card>p:not(.rotulo){min-height:0}
+  .eventos.g2 .botones{flex-direction:column;align-items:stretch}
+  .eventos.g2 .botones .btn{justify-content:center}
+}
