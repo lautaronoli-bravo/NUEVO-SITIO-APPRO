@@ -1008,7 +1008,8 @@ section:has(>.wrap>.partners-fila[data-solo-pais]) .partners-fila{margin-block:0
 /* México: Avanguardia en el mismo formato de tarjeta chica (una sola, centrada) */
 html[data-pais="mx"] .partners-fila[data-solo-pais="mx"]{display:grid!important}
 html[data-pais="mx"] section:has(>.wrap>.partners-fila[data-solo-pais="mx"]){display:block}
-.partners-fila:has(>.avg-partner:only-child){grid-template-columns:minmax(0,512px);justify-content:center}
+.partners-fila:has(>.avg-partner:only-child){grid-template-columns:minmax(0,1fr)}
+@media (min-width:761px){.partners-fila .avg-partner:only-child{flex-direction:row;align-items:center;gap:28px;padding:20px 28px}.partners-fila .avg-partner:only-child>:first-child{flex:0 0 220px}}
 .partners-fila .avg-partner>.avg-logo{height:auto;max-width:none}
 .partners-fila .avg-logo .avg-txt b,.partners-fila .avg-logo .avg-txt small{white-space:nowrap}
 /* Inicio: rótulo del país del visitante (pais.js, heroPais) */
