@@ -83,6 +83,29 @@ CLIENTES_MX = [('polyllantas', 'Polyllantas'), ('tanajara', 'Auto Partes Tanajar
                ('llantas-dlago', "Llantas D'Lago"), ('piasa', 'Piasa'), ('eurollantas', 'Eurollantas'), ('servicio-1', 'Cliente de APPro ERP en México'), ('urbe', 'Urbe Speed TuneUp'), ('arizonacars', "Arizona Car's"),
                ('transberra', 'Transberra'), ('llansuser', 'Llansuser Servicio Total'), ('normallantas', 'Normallantas'), ('el-dorado', 'El Dorado'), ('agencia-llantera', 'Agencia Llantera'), ('marcas', 'Marcas Centro de Servicio Automotriz')]
 CLIENTES_CORP = [('michelin', 'Michelin'), ('bridgestone', 'Bridgestone'), ('pirelli', 'Pirelli'), ('auto-tyre', 'Auto Tyre'), ('bosch-service', 'Bosch Service'), ('nexen', 'Nexen'), ('cooper-tires', 'Cooper Tires')]
+# Tarjetas de casos del inicio: pasan solas en loop infinito, como los logos de clientes (se frenan con el mouse).
+# Mismo orden que casos-de-exito; en pt/, apply.py pone Rio Claro primero en cada grupo.
+CASOS_HOME = [
+    ("milla", "img/casos/milla-sucursal.jpg", "Sucursal de Milla en Argentina", FLAG_AR, "Argentina", "Milla", "Más de 10 años con APPro ERP y ahora con BraVo Boxes."),
+    ("polyllantas", "img/casos/polyllantas-sucursal.jpg", "Sucursal de Polyllantas en Azcapotzalco, Ciudad de México", FLAG_MX, "México", "Polyllantas", "Más servicios con el checklist digital, desde hace más de 5 años."),
+    ("fazio", "img/casos/fazio-sucursal.jpg", "Centro de servicios Fazio en Argentina", FLAG_AR, "Argentina", "Fazio", "Pionero en incorporar tecnología al taller."),
+    ("michelin", "img/casos/michelin-tersa.jpg", "Tersa Llantas, cliente de la red Michelin México", FLAG_MX, "México", "Michelin México", "Fidelización con inspección profesional del vehículo."),
+    ("rau", "img/casos/rau-motors.jpg", "Equipo de Rau Motors frente a su taller en Bolivia", FLAG_BO, "Bolivia", "Rau Motors", "Más facturación con CRM y checklist."),
+    ("esquina", "img/casos/esquina-sucursal.jpg", "La Esquina del Neumático, Pirelli Performance Center en Argentina", FLAG_AR, "Argentina", "La Esquina del Neumático", "A la vanguardia de la innovación, con procesos e IA."),
+    ("astrollantas", "img/casos/astrollantas-sucursal.jpg", "Sucursal de Astrollantas en México", FLAG_MX, "México", "Astrollantas", "Control de gestión en sucursales y fidelización."),
+    ("rio-claro", "img/casos/rio-claro-loja.jpg", "Tienda de Rio Claro Pneus en Betim, Brasil", FLAG_BR, "Brasil", "Rio Claro Pneus", "Implementación exitosa en el tiempo previsto."),
+]
+def casos_marquesina():
+    def tarjeta(slug, foto, alt, flag, pais, nom, txt, copia=False):
+        extra = ' tabindex="-1"' if copia else ""
+        im = img(foto, "" if copia else alt)
+        return (f'<a class="card caso-card" data-caso="{slug}" href="casos-de-exito.html"{extra}>' + im
+                + f'<div><p class="caso-pais">{flag}<span>{pais}</span></p><h3>{nom}</h3><p>{txt}</p></div></a>')
+    grupo = "".join(tarjeta(*c) for c in CASOS_HOME)
+    copia = "".join(tarjeta(*c, copia=True) for c in CASOS_HOME)
+    return (f'<div class="casos-mq caso-cards"><div class="mq-fila"><div class="mq-pista" style="--n:{len(CASOS_HOME)}">'
+            f'<div class="mq-grupo">{grupo}</div><div class="mq-grupo" aria-hidden="true">{copia}</div></div></div></div>')
+
 def marquesina_clientes(filas=3):
     """Logos de clientes en 3 filas que pasan solas, en loop infinito (alternan dirección).
     Cada fila tiene dos grupos iguales; el segundo (aria-hidden) completa el loop. pais.js pone primero los del país."""
@@ -278,7 +301,7 @@ home = [
  ERP_CLIENTES,
  sec(partner("mx", True) + partner("br", True), "chica"),
  # Casos de éxito (sin videos), en el mismo orden que casos-de-exito.html; en pt/, apply.py pone Rio Claro primero.
- sec(titulo("Casos de éxito", 'Redes que <em>crecen</em> con nosotros') + '<div class="grilla g3 carrusel caso-cards">' + '<a class="card caso-card" data-caso="milla" href="casos-de-exito.html">' + img("img/casos/milla-sucursal.jpg", "Sucursal de Milla en Argentina") + '<div><p class="caso-pais">' + FLAG_AR + '<span>Argentina</span></p><h3>Milla</h3><p>Más de 10 años con APPro ERP y ahora con BraVo Boxes.</p></div></a>' + '<a class="card caso-card" data-caso="polyllantas" href="casos-de-exito.html">' + img("img/casos/polyllantas-sucursal.jpg", "Sucursal de Polyllantas en Azcapotzalco, Ciudad de México") + '<div><p class="caso-pais">' + FLAG_MX + '<span>México</span></p><h3>Polyllantas</h3><p>Más servicios con el checklist digital, desde hace más de 5 años.</p></div></a>' + '<a class="card caso-card" data-caso="fazio" href="casos-de-exito.html">' + img("img/casos/fazio-sucursal.jpg", "Centro de servicios Fazio en Argentina") + '<div><p class="caso-pais">' + FLAG_AR + '<span>Argentina</span></p><h3>Fazio</h3><p>Pionero en incorporar tecnología al taller.</p></div></a>' + '<a class="card caso-card" data-caso="michelin" href="casos-de-exito.html">' + img("img/casos/michelin-tersa.jpg", "Tersa Llantas, cliente de la red Michelin México") + '<div><p class="caso-pais">' + FLAG_MX + '<span>México</span></p><h3>Michelin México</h3><p>Fidelización con inspección profesional del vehículo.</p></div></a>' + '<a class="card caso-card" data-caso="rau" href="casos-de-exito.html">' + img("img/casos/rau-motors.jpg", "Equipo de Rau Motors frente a su taller en Bolivia") + '<div><p class="caso-pais">' + FLAG_BO + '<span>Bolivia</span></p><h3>Rau Motors</h3><p>Más facturación con CRM y checklist.</p></div></a>' + '<a class="card caso-card" data-caso="rio-claro" href="casos-de-exito.html">' + img("img/casos/rio-claro-loja.jpg", "Tienda de Rio Claro Pneus en Betim, Brasil") + '<div><p class="caso-pais">' + FLAG_BR + '<span>Brasil</span></p><h3>Rio Claro Pneus</h3><p>Implementación exitosa en el tiempo previsto.</p></div></a>' + '</div>' + botones(btn("Ver casos de éxito", "casos-de-exito.html", "linea")), "gris"),
+ sec(titulo("Casos de éxito", 'Redes que <em>crecen</em> con nosotros') + casos_marquesina() + botones(btn("Ver casos de éxito", "casos-de-exito.html", "linea")), "gris"),
 ]
 P["index.html"] = ("APPro ERP · Gestión inteligente para centros de servicio automotriz", home, "APPro ERP es el sistema que cubre todo el flujo administrativo, financiero y comercial del posventa automotriz. Único en Latinoamérica.")
 

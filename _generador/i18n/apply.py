@@ -152,7 +152,7 @@ for f in sorted(glob.glob(SITE + "*.html")):
                 d = c.find("div", class_="dos")
                 d["class"] = [x for x in d["class"] if x != "inv"] + (["inv"] if i % 2 else [])
     # Tarjetas de casos del inicio: Rio Claro primero en portugués.
-    for g in soup.select(".caso-cards"):
+    for g in soup.select(".caso-cards .mq-grupo"):
         rc = g.find("a", attrs={"data-caso": "rio-claro"})
         if rc: g.insert(0, rc.extract())
     # Capturas del sistema en portugués (img/pt/, con la red y los datos de clientes tapados) en lugar de las capturas en español.

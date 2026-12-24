@@ -126,12 +126,25 @@ CASO_RAU = caso(FLAG_BO, "Bolivia", "Caso de éxito", 'Rau Motors: más facturac
     img("img/casos/rau-motors.jpg", "Equipo de Rau Motors frente a su taller en Bolivia", "caso-foto"), "",
     logo='<p class="caso-logo">' + img("img/casos/rau-logo.png", "Rau Motors", "logo-rau") + '</p>')
 
+# La Esquina del Neumático (Argentina) y Astrollantas (México): textos que pasó BraVo; fotos de sucursal provistas por BraVo (patentes difuminadas).
+CASO_ESQUINA = caso(FLAG_AR, "Argentina", "Caso de éxito", 'La Esquina del Neumático: <em>a la vanguardia</em> de la innovación',
+    "La Esquina del Neumático, Pirelli Performance Center de Argentina, está a la vanguardia de la innovación con APPro ERP: implementa procesos, genera servicios adicionales y usa inteligencia artificial.",
+    ["Cada visita al taller es una oportunidad: los procesos ordenados y los datos del sistema ayudan a ofrecer el servicio justo en el momento justo."],
+    ["Procesos implementados en el taller.", "Generación de servicios adicionales en cada visita.", "Uso de inteligencia artificial aplicada al negocio."],
+    img("img/casos/esquina-sucursal.jpg", "La Esquina del Neumático, Pirelli Performance Center en Argentina", "caso-foto"), "")
+
+CASO_ASTROLLANTAS = caso(FLAG_MX, "México", "Caso de éxito", 'Astrollantas: control de gestión <em>en sus sucursales</em>',
+    "Astrollantas, centro de llantas y servicio automotriz de México, usa APPro ERP para el control de gestión de sus sucursales y la fidelización de sus clientes.",
+    ["Con la información de todas las sucursales en un mismo sistema, la dirección decide con datos y cada cliente recibe un seguimiento personalizado."],
+    ["Control de gestión de cada sucursal en una sola pantalla.", "Ventas, servicios y operación al día.", "Fidelización con recordatorios y seguimiento posventa."],
+    img("img/casos/astrollantas-sucursal.jpg", "Sucursal de Astrollantas en México", "caso-foto"), "")
+
 P["casos-de-exito.html"] = ("Casos de éxito", [
  hero("Casos de éxito", '<span class="pre">Historias reales de talleres</span>que <em>crecieron</em> con APPro ERP',
       "Conocé cómo estos negocios lograron aumentar su facturación, digitalizar y automatizar sus procesos, y fidelizar clientes.",
       btn("Solicitá una demo gratis", DEMO) + btn("Consultá por WhatsApp", WA, "linea"), solo=True),
- # Español: Milla, Polyllantas, Fazio, Michelin, Rau Motors y Rio Claro. En pt/, apply.py pone Rio Claro primero.
- alternar([("milla", CASO_MILLA), ("polyllantas", CASO_POLYLLANTAS), ("fazio", CASO_FAZIO), ("michelin", CASO_MICHELIN), ("rau", CASO_RAU), ("rio-claro", CASO_RIO_CLARO)]),
+ # Español: Milla, Polyllantas, Fazio, Michelin, Rau Motors, La Esquina del Neumático, Astrollantas y Rio Claro. En pt/, apply.py pone Rio Claro primero.
+ alternar([("milla", CASO_MILLA), ("polyllantas", CASO_POLYLLANTAS), ("fazio", CASO_FAZIO), ("michelin", CASO_MICHELIN), ("rau", CASO_RAU), ("esquina", CASO_ESQUINA), ("astrollantas", CASO_ASTROLLANTAS), ("rio-claro", CASO_RIO_CLARO)]),
  TESTIMONIOS,
  sec(grilla([stat("60%", "Incremento de facturación mensual"), stat("40%", "De los clientes que compraron vuelven"), stat("100%", "Aumento de cotizaciones")]), "azul"),
  sec(dos(titulo("Tu turno", '¿Querés ser nuestro <em>próximo caso de éxito</em>?') + botones(btn("Solicitá una demo gratis", DEMO), btn("Consultá por WhatsApp", WA, "linea")), img("2025/08/Diseno-sin-titulo-1.gif", "APPro ERP en acción"))),
