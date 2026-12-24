@@ -495,9 +495,6 @@ P["appro-erp.html"] = ("APPro ERP", [
          + checks(["Ingresás la patente y APPro ERP completa los datos del vehículo", "Checklist simple, con fotos, videos y audios", "El cliente firma y el técnico también"])
          + botones(btn("Solicitá una demo", DEMO)),
          img("img/app-patente.jpg", "App de APPro ERP: nueva orden por patente y alta del vehículo"))),
- sec(dos(titulo("Novedad · cotización", 'Del presupuesto a la venta: <em>sabé qué se vende y por qué no</em>', "Presupuestos rápidos, claros y profesionales. Tu cliente los recibe por WhatsApp con la opción, sus servicios y todas las formas de pago.")
-         + checks(["Productos y servicios en un solo presupuesto", "Del presupuesto a la orden de servicio en un clic", "Presupuestado vs. vendido: medimos la conversión", "Sabé qué se vende para potenciarlo y enfocá el esfuerzo en lo que no se vende"]),
-         '<div class="conv-demo" data-r="escala"><span style="--k:0">Presupuestado</span><i style="--k:1">→</i><span style="--k:2">Vendido</span><i style="--k:3">→</i><span style="--k:4">% de venta</span></div>'), "gris"),
  CHECK_DIF,
  sec(titulo("Para redes y mayoristas", 'Todo conectado, <em>cada cliente con su precio</em>', centro=True)
      + grilla([card("Redes de talleres", image="img/red-talleres.jpg", contain=True, text="De un taller a una red: casa central con la visión de toda la red, sucursales que operan sobre la misma plataforma y depósitos con mercadería en movimiento. Stock, facturación y rentabilidad en una sola pantalla."),
