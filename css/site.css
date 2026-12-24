@@ -981,3 +981,7 @@ html[data-theme="dark"] .caso-fina-logo .solo-oscuro{display:inline-block}
 @media (prefers-reduced-motion:reduce){.casos-mq{overflow-x:auto}.casos-mq .mq-pista{animation:none}.casos-mq .mq-grupo[aria-hidden]{display:none}}
 @media (min-width:1181px){.cab .menu>a.btn-demo{border-radius:999px;padding-inline:20px}}
 .caso-logo img.logo-esquina{height:58px}
+/* Eventos en dos columnas (inicio en español): tarjetas del mismo ancho que las de tres */
+.grilla.g2.eventos{max-width:800px;margin-inline:auto;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
+.eventos.g2 .botones{gap:8px;flex-wrap:nowrap}.eventos.g2 .botones .btn{padding:10px 14px;font-size:.88rem;white-space:nowrap}
+@media (max-width:420px){.eventos.g2 .botones{flex-wrap:wrap}}
