@@ -51,6 +51,22 @@ En el panel de cada dominio (registrador o Cloudflare; `approerp.com.br` se admi
 
 Orden: **approerp.com** → verificar (paso 4) → **approerp.com.br** → **autopartespro.com**.
 
+### autopartespro.com en Nuthost (zona revisada en dic. 2026)
+
+Solo se cambian **tres** registros; todo lo demás queda igual:
+
+| Registro | Hoy | Queda |
+|---|---|---|
+| `autopartespro.com.` A | `167.250.5.69` | `76.76.21.21` |
+| `www.autopartespro.com.` CNAME | `autopartespro.com` | `cname.vercel-dns.com` |
+| `mail.autopartespro.com.` CNAME | `autopartespro.com` | **A `167.250.5.69`** (borrar el CNAME y crear un A) |
+
+- **`mail`**: hoy apunta al dominio principal; si no se cambia, después del cambio quedaría apuntando a Vercel y dejaría de funcionar lo que use `mail.autopartespro.com` en el hosting (webmail o SMTP de cPanel). Con el registro A sigue yendo al hosting de siempre.
+- **No tocar**: los MX de Google (el correo es Google Workspace), los TXT (SPF, DKIM de Mandrill, Amazon SES y cPanel, DMARC, verificaciones de Google y Microsoft) ni los subdominios del sistema y las APIs (`crm`, `test`, `api`, `apis`, `apisdev`, `apisnet`, `apisnetdev`, `apisnetprod`, `apisnettest`), ni `market`, `news`, `autodiscover`, `ftp`, `cpanel`, `webmail`, `webdisk`, `whm`, `p1`, `cpcalendars`, `cpcontacts`.
+- **TTL**: hoy el A está en 14400 (4 horas). Bajalo a 300 al menos 4 horas antes del cambio.
+- El SPF ya incluye la IP del hosting (`ip4:167.250.5.69`), así que el correo que sale del hosting sigue autorizado después del cambio.
+- **Antes de dar de baja el hosting** de Nuthost: ahí viven también `mail`, `ftp`, `cpanel`, `webmail` y `p1`, y la IP está en el SPF. Revisá que nada los use antes de cancelarlo.
+
 ## 4. Verificar (los dos)
 
 En **Settings › Domains**, cada dominio tiene que quedar en **Valid Configuration**; el certificado SSL lo emite Vercel solo. Después, en una ventana de incógnito y en el celular con datos móviles:
