@@ -80,6 +80,9 @@
     var el = document.querySelector('.hero-pais');
     if (!el) { el = document.createElement('p'); el.className = 'hero-pais'; hero.parentNode.insertBefore(el, hero); }
     el.innerHTML = '<span class="hp-ban" aria-hidden="true">' + ban + '</span><span>' + txt + '</span>';
+    /* Foto del hero con la bandera del país en la pared (Argentina y México; Brasil ya la tiene en pt/; el resto, sin bandera) */
+    var foto = !esPT && document.querySelector('.hero-foto > img');
+    if (foto) { var f = pais === 'ar' || pais === 'mx' ? 'img/hero-taller-' + pais + '.jpg' : 'img/hero-taller.jpg'; if (foto.getAttribute('src') !== f) foto.src = f; }
   }
 
   function archivo() { var f = location.pathname.split('/').pop(); return f || 'index.html'; }
