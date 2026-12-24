@@ -992,3 +992,6 @@ html[data-theme="dark"] .caso-fina-logo .solo-oscuro{display:inline-block}
   .eventos.g2 .botones{flex-direction:column;align-items:stretch}
   .eventos.g2 .botones .btn{justify-content:center}
 }
+/* LinkedIn en tarjetas .eventos: el marco llena el recuadro y queda alineado abajo (video grande y botones al pie, como los reels) */
+.eventos .li-post .li-marco{flex:1 1 0;height:auto!important;min-height:460px;box-shadow:none;border-radius:0}
+@supports (grid-template-rows:subgrid){.eventos .li-post{justify-content:flex-end}}

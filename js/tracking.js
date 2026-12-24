@@ -106,9 +106,13 @@
             var alto = Math.round(a[1] + (b[1] - a[1]) * t), video = Math.round(a[2] + (b[2] - a[2]) * t);
             f.style.height = (alto + 20) + 'px'; m.style.height = (alto + 20 - video - 2) + 'px';
           }
-          m.scrollTop = m.scrollHeight;
+          abajo();
         }
+        /* Alineado abajo; en las tarjetas .eventos se descuenta el margen blanco del final del iframe (≈40px) para que el pie quede en la base. */
+        function abajo() { m.scrollTop = m.scrollHeight - m.clientHeight - (el.closest('.eventos') ? 40 : 0); }
         ajustar(); f.addEventListener('load', function () { ajustar(); setTimeout(ajustar, 800); });
+        /* En las tarjetas .eventos el marco toma el alto de la tarjeta: se vuelve a alinear abajo si cambia. */
+        if (window.ResizeObserver) new ResizeObserver(abajo).observe(m);
         window.addEventListener('resize', ajustar);
       });
     }
