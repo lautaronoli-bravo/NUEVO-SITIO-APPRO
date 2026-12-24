@@ -55,7 +55,7 @@ Orden: **approerp.com** → verificar (paso 4) → **approerp.com.br** → **aut
 
 Usa los servidores de nombres de GoDaddy (`ns69/ns70.domaincontrol.com`), así que los registros se cambian en GoDaddy, pestaña **DNS › Registros DNS**.
 
-1. **Primero sacá el reenvío:** hoy approerp.com tiene un **reenvío (forwarding) a autopartespro.com**, en la pestaña **Reenvío**. Hay que eliminarlo antes de cargar los registros; si no, GoDaddy pisa el registro A con sus propias IPs de reenvío.
+1. **Primero sacá el reenvío:** hoy approerp.com tiene un **reenvío (forwarding) a https://autopartespro.com** ("Redireccionamiento con máscara" o similar), en la pestaña **Reenvío**: en la fila de approerp.com, **Acciones › Eliminar**. Hay que eliminarlo antes de cargar los registros; si no, GoDaddy pisa el registro A con sus propias IPs de reenvío.
 2. En **Registros DNS**: el registro `A` de `@` con valor `76.76.21.21` (borrá cualquier otro `A` de `@`, por ejemplo "Parked"), y `www` como `CNAME` a `cname.vercel-dns.com`.
 3. Si approerp.com tiene registros `MX` o `TXT` (correo, verificaciones), no los toques.
 
@@ -65,7 +65,7 @@ El dominio figura en GoDaddy, pero con **servidores de nombres personalizados de
 
 1. **No cambies los servidores de nombres** en GoDaddy: primero mirá en Route 53 si esa zona tiene otros registros en uso (por ejemplo del sistema en Brasil).
 2. En Route 53, zona `approerp.com.br`: registro `A` simple (no alias) para el dominio sin nombre, valor `76.76.21.21`, y un `CNAME` para `www` con valor `cname.vercel-dns.com`. TTL 300.
-3. Lo hace quien tenga acceso a esa cuenta de AWS.
+3. Lo hace **Juan**, que maneja la cuenta de AWS.
 
 ### autopartespro.com en Nuthost (zona revisada en dic. 2026)
 
