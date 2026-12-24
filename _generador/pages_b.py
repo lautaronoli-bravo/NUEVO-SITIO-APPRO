@@ -141,12 +141,20 @@ CASO_ASTROLLANTAS = caso(FLAG_MX, "México", "Caso de éxito", 'Astrollantas: co
     img("img/casos/astrollantas-sucursal.jpg", "Sucursal de Astrollantas en México", "caso-foto"), "",
     logo='<p class="caso-logo">' + img("img/casos/astrollantas-logo.png", "Astrollantas, desde 1970", "logo-claro") + '</p>')
 
+# La Guaca (Costa Rica): texto que pasó BraVo; foto y logo (Guaca Service) provistos por BraVo, patente difuminada.
+CASO_GUACA = caso(FLAG_CR, "Costa Rica", "Caso de éxito", 'La Guaca: autopartes y sucursales <em>centralizadas</em>',
+    "La Guaca, empresa de repuestos de Costa Rica con su servicio de mantenimiento automotriz Guaca Service, gestiona sus autopartes y sus sucursales de forma centralizada desde APPro ERP.",
+    ["Con la venta de repuestos y el mantenimiento automotriz en un mismo sistema, cada sucursal trabaja con la misma información y la dirección ve toda la operación en un solo lugar."],
+    ["Gestión de autopartes centralizada.", "Todas las sucursales en un solo sistema.", "Venta de repuestos y taller conectados."],
+    img("img/casos/guaca-sucursal.jpg", "Guaca Service, de La Guaca, en Costa Rica", "caso-foto"), "",
+    logo='<p class="caso-logo">' + img("img/casos/guaca-logo.png", "Guaca Service, mantenimiento automotriz", "logo-guaca") + '</p>')
+
 P["casos-de-exito.html"] = ("Casos de éxito", [
  hero("Casos de éxito", '<span class="pre">Historias reales de talleres</span>que <em>crecieron</em> con APPro ERP',
       "Conocé cómo estos negocios lograron aumentar su facturación, digitalizar y automatizar sus procesos, y fidelizar clientes.",
       btn("Solicitá una demo gratis", DEMO) + btn("Consultá por WhatsApp", WA, "linea"), solo=True),
- # Español: Milla, Polyllantas, Fazio, Michelin, Rau Motors, La Esquina del Neumático, Astrollantas y Rio Claro. En pt/, apply.py pone Rio Claro primero.
- alternar([("milla", CASO_MILLA), ("polyllantas", CASO_POLYLLANTAS), ("fazio", CASO_FAZIO), ("michelin", CASO_MICHELIN), ("rau", CASO_RAU), ("esquina", CASO_ESQUINA), ("astrollantas", CASO_ASTROLLANTAS), ("rio-claro", CASO_RIO_CLARO)]),
+ # Español: Milla, Polyllantas, Fazio, Michelin, Rau Motors, La Esquina del Neumático, Astrollantas, La Guaca y Rio Claro. En pt/, apply.py pone Rio Claro primero.
+ alternar([("milla", CASO_MILLA), ("polyllantas", CASO_POLYLLANTAS), ("fazio", CASO_FAZIO), ("michelin", CASO_MICHELIN), ("rau", CASO_RAU), ("esquina", CASO_ESQUINA), ("astrollantas", CASO_ASTROLLANTAS), ("guaca", CASO_GUACA), ("rio-claro", CASO_RIO_CLARO)]),
  TESTIMONIOS,
  sec(grilla([stat("60%", "Incremento de facturación mensual"), stat("40%", "De los clientes que compraron vuelven"), stat("100%", "Aumento de cotizaciones")]), "azul"),
  sec(dos(titulo("Tu turno", '¿Querés ser nuestro <em>próximo caso de éxito</em>?') + botones(btn("Solicitá una demo gratis", DEMO), btn("Consultá por WhatsApp", WA, "linea")), img("2025/08/Diseno-sin-titulo-1.gif", "APPro ERP en acción"))),

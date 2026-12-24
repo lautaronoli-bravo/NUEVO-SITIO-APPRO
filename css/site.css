@@ -985,3 +985,4 @@ html[data-theme="dark"] .caso-fina-logo .solo-oscuro{display:inline-block}
 .grilla.g2.eventos{max-width:800px;margin-inline:auto;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
 .eventos.g2 .botones{gap:8px;flex-wrap:nowrap}.eventos.g2 .botones .btn{padding:10px 14px;font-size:.88rem;white-space:nowrap}
 @media (max-width:420px){.eventos.g2 .botones{flex-wrap:wrap}}
+.caso-logo img.logo-guaca{height:64px;border-radius:10px}

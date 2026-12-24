@@ -93,6 +93,7 @@ CASOS_HOME = [
     ("rau", "img/casos/rau-motors.jpg", "Equipo de Rau Motors frente a su taller en Bolivia", FLAG_BO, "Bolivia", "Rau Motors", "Más facturación con CRM y checklist."),
     ("esquina", "img/casos/esquina-sucursal.jpg", "La Esquina del Neumático, Pirelli Performance Center en Argentina", FLAG_AR, "Argentina", "La Esquina del Neumático", "A la vanguardia de la innovación, con procesos e IA."),
     ("astrollantas", "img/casos/astrollantas-sucursal.jpg", "Sucursal de Astrollantas en México", FLAG_MX, "México", "Astrollantas", "Control de gestión en sucursales y fidelización."),
+    ("guaca", "img/casos/guaca-sucursal.jpg", "Guaca Service, de La Guaca, en Costa Rica", FLAG_CR, "Costa Rica", "La Guaca", "Autopartes y sucursales, todo centralizado."),
     ("rio-claro", "img/casos/rio-claro-loja.jpg", "Tienda de Rio Claro Pneus en Betim, Brasil", FLAG_BR, "Brasil", "Rio Claro Pneus", "Implementación exitosa en el tiempo previsto."),
 ]
 def casos_marquesina():
