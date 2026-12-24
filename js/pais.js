@@ -76,7 +76,7 @@
     else if (pais === 'br') { nombre = 'Brasil'; prep = 'do'; ban = BANDERA.br; }
     else if (iso) { nombre = LATAM[iso][esPT ? 1 : 0]; prep = LATAM[iso][2]; ban = emojiBandera(iso) || BANDERA.globo; }
     else { nombre = esPT ? 'América Latina' : 'Latinoamérica'; prep = 'da'; ban = BANDERA.globo; }
-    var txt = esPT ? 'Para centros de serviço ' + prep + ' ' + nombre : 'Para centros de servicio de ' + nombre;
+    var txt = esPT ? { 'do': 'No', 'da': 'Na', 'de': 'Em' }[prep] + ' ' + nombre : 'En ' + nombre;
     var el = document.querySelector('.hero-pais');
     if (!el) { el = document.createElement('p'); el.className = 'hero-pais'; hero.parentNode.insertBefore(el, hero); }
     el.innerHTML = '<span class="hp-ban" aria-hidden="true">' + ban + '</span><span>' + txt + '</span>';
