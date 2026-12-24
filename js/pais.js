@@ -10,7 +10,7 @@
   var esPT = /\/pt\//.test(location.pathname);
 
   function leer() { try { return JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch (e) { return null; } }
-  function guardar(pais, fuente) { try { localStorage.setItem(CLAVE, JSON.stringify({ pais: pais, fuente: fuente })); } catch (e) {} }
+  function guardar(pais, fuente, iso) { try { localStorage.setItem(CLAVE, JSON.stringify(iso ? { pais: pais, fuente: fuente, iso: iso } : { pais: pais, fuente: fuente })); } catch (e) {} }
 
   function grupo(iso) {
     iso = (iso || '').toUpperCase();
@@ -33,14 +33,53 @@
     var g = leer();
     if (g && VALIDOS[g.pais]) return listo(g.pais, false);
     var hecho = false;
-    function fin(p, fuente) { if (hecho) return; hecho = true; guardar(p, fuente); listo(p, true); }
+    function fin(p, fuente, iso) { if (hecho) return; hecho = true; guardar(p, fuente, iso); listo(p, true); }
     var raiz = esPT ? '../' : '';
     if (window.fetch && /(^|\.)(autopartespro\.com|approerp\.com(\.br)?)$|\.vercel\.app$/.test(location.hostname)) {
       var t = setTimeout(function () { fin(porNavegador(), 'navegador'); }, 1500);
       fetch('/api/pais').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-        clearTimeout(t); fin(grupo(d && d.pais) || porNavegador(), 'auto');
+        clearTimeout(t); var iso = d && /^[A-Z]{2}$/.test(d.pais || '') ? d.pais : null; fin(grupo(iso) || porNavegador(), 'auto', iso);
       }).catch(function () { clearTimeout(t); fin(porNavegador(), 'navegador'); });
     } else { fin(porNavegador(), 'navegador'); }
+  }
+
+  /* Inicio: rótulo con bandera y país arriba del título (solo en la home, que tiene .hero-foto).
+     Argentina, México y Brasil con bandera dibujada; el resto de Latinoamérica con el nombre del país
+     detectado por Vercel y su bandera emoji (si el sistema no dibuja banderas emoji, un globo).
+     Sin país detectado o fuera de Latinoamérica: "Latinoamérica". */
+  var LATAM = { BO: ['Bolivia', 'Bolívia', 'da'], CL: ['Chile', 'Chile', 'do'], CO: ['Colombia', 'Colômbia', 'da'], CR: ['Costa Rica', 'Costa Rica', 'da'],
+    CU: ['Cuba', 'Cuba', 'de'], DO: ['República Dominicana', 'República Dominicana', 'da'], EC: ['Ecuador', 'Equador', 'do'], SV: ['El Salvador', 'El Salvador', 'de'],
+    GT: ['Guatemala', 'Guatemala', 'da'], HN: ['Honduras', 'Honduras', 'de'], NI: ['Nicaragua', 'Nicarágua', 'da'], PA: ['Panamá', 'Panamá', 'do'],
+    PY: ['Paraguay', 'Paraguai', 'do'], PE: ['Perú', 'Peru', 'do'], PR: ['Puerto Rico', 'Porto Rico', 'de'], UY: ['Uruguay', 'Uruguai', 'do'], VE: ['Venezuela', 'Venezuela', 'da'] };
+  var BANDERA = {
+    ar: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#74ACDF"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><circle cx="15" cy="10" r="2.2" fill="#F6B40E"/></svg>',
+    mx: '<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#006847"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE1126"/><circle cx="15" cy="10" r="2.4" fill="#8C6239"/></svg>',
+    br: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#009C3B"/><path d="M15 2.5 27 10 15 17.5 3 10Z" fill="#FFDF00"/><circle cx="15" cy="10" r="4.2" fill="#002776"/></svg>',
+    globo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19"/></svg>' };
+  function emojiBandera(iso) {
+    var e = String.fromCodePoint(0x1F1E6 + iso.charCodeAt(0) - 65, 0x1F1E6 + iso.charCodeAt(1) - 65);
+    try { /* ¿el sistema dibuja la bandera en color? (Windows muestra solo las letras) */
+      var c = document.createElement('canvas'); c.width = c.height = 20; var x = c.getContext('2d');
+      x.font = '16px sans-serif'; x.textBaseline = 'top'; x.fillText(e, 0, 0);
+      var d = x.getImageData(0, 0, 20, 20).data;
+      for (var i = 0; i < d.length; i += 4) if (d[i + 3] && (Math.abs(d[i] - d[i + 1]) > 30 || Math.abs(d[i + 1] - d[i + 2]) > 30)) return '<span class="hp-emoji">' + e + '</span>';
+    } catch (err) {}
+    return null;
+  }
+  function heroPais(pais) {
+    var hero = document.querySelector('.hero .hero-foto') && document.querySelector('.hero .wrap > div > .rotulo');
+    if (!hero) return;
+    var g = leer() || {}, iso = pais === 'latam' && g.iso && LATAM[g.iso] ? g.iso : null;
+    var nombre, prep, ban;
+    if (pais === 'ar') { nombre = 'Argentina'; prep = 'da'; ban = BANDERA.ar; }
+    else if (pais === 'mx') { nombre = 'México'; prep = 'do'; ban = BANDERA.mx; }
+    else if (pais === 'br') { nombre = 'Brasil'; prep = 'do'; ban = BANDERA.br; }
+    else if (iso) { nombre = LATAM[iso][esPT ? 1 : 0]; prep = LATAM[iso][2]; ban = emojiBandera(iso) || BANDERA.globo; }
+    else { nombre = esPT ? 'América Latina' : 'Latinoamérica'; prep = 'da'; ban = BANDERA.globo; }
+    var txt = esPT ? 'Para centros de serviço ' + prep + ' ' + nombre : 'Para centros de servicio de ' + nombre;
+    var el = document.querySelector('.hero-pais');
+    if (!el) { el = document.createElement('p'); el.className = 'hero-pais'; hero.parentNode.insertBefore(el, hero); }
+    el.innerHTML = '<span class="hp-ban" aria-hidden="true">' + ban + '</span><span>' + txt + '</span>';
   }
 
   function archivo() { var f = location.pathname.split('/').pop(); return f || 'index.html'; }
@@ -83,6 +122,8 @@
         f.style.setProperty('--n', grupos[k].children.length);
       });
     }
+
+    heroPais(pais);
 
     var sel = document.querySelector('[data-pais-sel]'); if (sel) sel.value = pais;
     document.documentElement.setAttribute('data-pais', pais);

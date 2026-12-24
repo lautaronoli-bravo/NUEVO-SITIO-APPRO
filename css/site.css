@@ -1011,3 +1011,14 @@ html[data-pais="mx"] section:has(>.wrap>.partners-fila[data-solo-pais="mx"]){dis
 .partners-fila:has(>.avg-partner:only-child){grid-template-columns:minmax(0,512px);justify-content:center}
 .partners-fila .avg-partner>.avg-logo{height:auto;max-width:none}
 .partners-fila .avg-logo .avg-txt b,.partners-fila .avg-logo .avg-txt small{white-space:nowrap}
+/* Inicio: rótulo del país del visitante (pais.js, heroPais) */
+.hero-pais{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;padding:7px 14px 7px 8px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--linea),0 4px 14px rgba(0,43,73,.08);font-weight:700;font-size:.9rem;color:var(--azul);animation:hp-entra .5s ease both}
+.hero-pais .hp-ban{display:inline-flex;width:30px;height:20px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08);align-items:center;justify-content:center;color:var(--azul-2)}
+.hero-pais .hp-ban svg{width:100%;height:100%;display:block}
+.hero-pais .hp-ban:has(.hp-emoji){box-shadow:none;width:auto;overflow:visible}.hero-pais .hp-emoji{font-size:22px;line-height:1}
+.hero-pais .hp-ban:has(svg[stroke]){box-shadow:none;width:22px;height:22px}
+html[data-theme="dark"] .hero-pais{background:#122536;color:#E6EEF7;box-shadow:inset 0 0 0 1px #24405A}
+html[data-theme="dark"] .hero-pais .hp-ban{color:#E6EEF7}
+@keyframes hp-entra{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero-pais{animation:none}}
+@media (max-width:760px){.hero-pais{font-size:.82rem;padding:6px 12px 6px 7px}}
