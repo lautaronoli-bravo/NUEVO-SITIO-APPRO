@@ -977,7 +977,7 @@ html[data-theme="dark"] .caso-fina-logo .solo-oscuro{display:inline-block}
 .casos-mq .caso-card{flex:0 0 220px;width:220px}
 .casos-mq .caso-card img{height:auto;max-width:none}
 .casos-mq .caso-card>div{padding:14px 14px 18px}.casos-mq .caso-card h3{font-size:1.08rem}.casos-mq .caso-card p{font-size:.88rem}
-@media (max-width:760px){.casos-mq .caso-card{flex-basis:190px;width:190px}}
+@media (max-width:760px){.casos-mq .mq-grupo{gap:12px;padding-right:12px}.casos-mq .caso-card{flex-basis:150px;width:150px}.casos-mq .caso-card>div{padding:10px 10px 12px}.casos-mq .caso-card h3{font-size:.95rem}.casos-mq .caso-card p{font-size:.78rem;line-height:1.35}.casos-mq .caso-pais{font-size:.72rem;padding:3px 8px 3px 4px;margin-bottom:6px}.casos-mq .caso-pais svg{width:18px;height:13px}}
 @media (prefers-reduced-motion:reduce){.casos-mq{overflow-x:auto}.casos-mq .mq-pista{animation:none}.casos-mq .mq-grupo[aria-hidden]{display:none}}
 @media (min-width:1181px){.cab .menu>a.btn-demo{border-radius:999px;padding-inline:20px}}
 .caso-logo img.logo-esquina{height:58px}
