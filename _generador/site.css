@@ -979,3 +979,4 @@ html[data-theme="dark"] .caso-fina-logo .solo-oscuro{display:inline-block}
 .casos-mq .caso-card>div{padding:14px 14px 18px}.casos-mq .caso-card h3{font-size:1.08rem}.casos-mq .caso-card p{font-size:.88rem}
 @media (max-width:760px){.casos-mq .caso-card{flex-basis:190px;width:190px}}
 @media (prefers-reduced-motion:reduce){.casos-mq{overflow-x:auto}.casos-mq .mq-pista{animation:none}.casos-mq .mq-grupo[aria-hidden]{display:none}}
+@media (min-width:1181px){.cab .menu>a.btn-demo{border-radius:999px;padding-inline:20px}}
