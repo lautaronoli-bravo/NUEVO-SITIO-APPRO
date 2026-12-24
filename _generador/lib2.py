@@ -121,8 +121,8 @@ PARTNERS = {"mx": [(AVG_LOGO, "Partner de implementación en México", AVG_TEXTO
 def partner(pais, solo=False):
     attr = f' data-solo-pais="{pais}"' if solo else ''
     html = "".join(f'<div class="avg-partner"{attr}>{logo}<div><p class="rotulo">{rot}</p><p>{txt}</p><p class="avg-nota">Partner no exclusivo.</p></div></div>' for logo, rot, txt in PARTNERS[pais])
-    # Con dos partners (Brasil) van en una fila, en tarjetas más chicas
-    return f'<div class="partners-fila"{attr}>{html}</div>' if len(PARTNERS[pais]) > 1 else html
+    # Tarjetas chicas en una fila (Brasil: dos; México: una, del mismo tamaño)
+    return f'<div class="partners-fila"{attr}>{html}</div>'
 def avg_partner(solo_mx=False):
     return partner("mx", solo_mx)
 

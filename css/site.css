@@ -1005,3 +1005,9 @@ section:has(>.wrap>.partners-fila[data-solo-pais]) .partners-fila{margin-block:0
 .partners-fila .avg-partner div>p:not(.rotulo){font-size:.9rem;line-height:1.5}
 .partners-fila .avg-partner div>p.avg-nota{font-size:.78rem}
 @media (max-width:760px){.partners-fila{grid-template-columns:minmax(0,1fr)}}
+/* México: Avanguardia en el mismo formato de tarjeta chica (una sola, centrada) */
+html[data-pais="mx"] .partners-fila[data-solo-pais="mx"]{display:grid!important}
+html[data-pais="mx"] section:has(>.wrap>.partners-fila[data-solo-pais="mx"]){display:block}
+.partners-fila:has(>.avg-partner:only-child){grid-template-columns:minmax(0,512px);justify-content:center}
+.partners-fila .avg-partner>.avg-logo{height:auto;max-width:none}
+.partners-fila .avg-logo .avg-txt b,.partners-fila .avg-logo .avg-txt small{white-space:nowrap}
