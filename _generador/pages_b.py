@@ -134,7 +134,7 @@ def persona(nombre, rol, bio, foto):
 POS = "Especialista en posventa de APPro ERP, acompaña a los talleres en la implementación y uso efectivo del sistema. Capacita a los equipos, resuelve consultas técnicas y garantiza que cada cliente aproveche al máximo las herramientas del sistema para digitalizar y automatizar sus órdenes de trabajo."
 FUND = [("Paola M. Marotta", "Cofundadora", "Ex Customer Experience Nissan USA y Planning and Analytics Bridgestone Argentina.", "2021/06/PMM.jpeg"),
         ("Ignacio Minardi", "Cofundador", "Serial entrepreneur and business developer.", "2021/06/IM-300x300.jpeg"),
-        ("Matías Borges", "Cofundador", "Ex Sales and Marketing Executive in Bridgestone LATAM.", "2021/06/MB2-1.jpeg"),
+        ("Matías Borges", "Cofundador", "Ex Sales and Marketing Executive in Bridgestone LATAM.", "img/equipo/matias-borges.jpg"),
         ("Eduardo Minardi", "Advisor", "BraVo´s Head of Advisory Board. Ex Executive Officer Bridgestone Japan, Chairman Americas, USA, Chairman EMEA.", "2021/06/EM-480x480.jpeg")]
 COL = [("Antonella D’Alessandro", "Líder de posventa", "Con amplia experiencia en posventa, acompaña a los clientes en la implementación y uso eficiente de APPro ERP en su día a día.", "2025/07/fotos-de-perfil-3-980x980.png"),
        ("Carolina Dieguez", "Líder SDR y comercial", "Especialista en preventa y desarrollo comercial, conecta talleres con soluciones tecnológicas para digitalizar su gestión.", "2024/12/1725442779754.jpg"),
