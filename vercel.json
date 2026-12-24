@@ -35,6 +35,72 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "approerp.com.br"
+        }
+      ],
+      "destination": "https://approerp.com/pt/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "approerp.com.br"
+        }
+      ],
+      "destination": "https://approerp.com/pt/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "approerp.com.br"
+        }
+      ],
+      "destination": "https://approerp.com/pt/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.approerp.com.br"
+        }
+      ],
+      "destination": "https://approerp.com/pt/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.approerp.com.br"
+        }
+      ],
+      "destination": "https://approerp.com/pt/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.approerp.com.br"
+        }
+      ],
+      "destination": "https://approerp.com/pt/:path*",
+      "permanent": true
+    },
+    {
       "source": "/en-construccion{/}?",
       "destination": "/",
       "permanent": true

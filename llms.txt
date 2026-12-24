@@ -13,15 +13,15 @@
 - APPro ERP: facturación, stock, cuentas corrientes, compras y posventa en un solo sistema.
 
 ## Páginas principales
-- Inicio: https://autopartespro.com/
-- APPro ERP: https://autopartespro.com/appro-erp.html
-- APPro ERP: https://autopartespro.com/appro-erp.html
-- ScanPro: https://autopartespro.com/scanpro.html
-- SophIA: https://autopartespro.com/sophia.html
-- BMP (CRM, marketing y fidelización): https://autopartespro.com/appro.html#bmp
-- Precios por país: https://autopartespro.com/precios.html
-- Soluciones por tipo de negocio: https://autopartespro.com/soluciones.html
-- Casos de éxito: https://autopartespro.com/casos-de-exito.html
-- Demo gratis: https://autopartespro.com/solicitud-de-demo.html
+- Inicio: https://approerp.com/
+- APPro ERP: https://approerp.com/appro-erp.html
+- APPro ERP: https://approerp.com/appro-erp.html
+- ScanPro: https://approerp.com/scanpro.html
+- SophIA: https://approerp.com/sophia.html
+- BMP (CRM, marketing y fidelización): https://approerp.com/appro.html#bmp
+- Precios por país: https://approerp.com/precios.html
+- Soluciones por tipo de negocio: https://approerp.com/soluciones.html
+- Casos de éxito: https://approerp.com/casos-de-exito.html
+- Demo gratis: https://approerp.com/solicitud-de-demo.html
 
 Actualizado: diciembre de 2026

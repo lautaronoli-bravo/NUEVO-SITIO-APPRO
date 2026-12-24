@@ -153,11 +153,11 @@ def footer():
 from seo import NOINDEX as _NOINDEX
 SCHEMA_JSON = (
     '{"@context":"https://schema.org","@graph":['
-    '{"@type":"Organization","@id":"https://autopartespro.com/#org","name":"APPro ERP",'
-    '"alternateName":"APPro ERP de BraVo","url":"https://autopartespro.com/",'
+    '{"@type":"Organization","@id":"https://approerp.com/#org","name":"APPro ERP",'
+    '"alternateName":"APPro ERP de BraVo","url":"https://approerp.com/",'
     '"parentOrganization":{"@type":"Organization","name":"BraVo Digital Solutions"}},'
-    '{"@type":"WebSite","@id":"https://autopartespro.com/#website","name":"APPro ERP",'
-    '"url":"https://autopartespro.com/","inLanguage":"es","publisher":{"@id":"https://autopartespro.com/#org"}}]}'
+    '{"@type":"WebSite","@id":"https://approerp.com/#website","name":"APPro ERP",'
+    '"url":"https://approerp.com/","inLanguage":"es","publisher":{"@id":"https://approerp.com/#org"}}]}'
 )
 
 
@@ -168,8 +168,9 @@ function pinta(){b.setAttribute("aria-pressed",document.documentElement.getAttri
 pinta();b.addEventListener("click",function(){var oscuro=document.documentElement.getAttribute("data-theme")!=="dark";
 if(oscuro)document.documentElement.setAttribute("data-theme","dark");else document.documentElement.removeAttribute("data-theme");
 try{localStorage.setItem("appro-tema",oscuro?"dark":"light")}catch(e){}pinta()})})();</script>"""
-# Dirección pública del sitio para las tarjetas al compartir (og:url, og:image). Al pasar el DNS, cambiar a "https://autopartespro.com".
-SITE_URL = "https://lautaronoli-bravo.github.io/NUEVO-SITIO-APPRO"
+# Dirección pública del sitio para las tarjetas al compartir (og:url, og:image). Dominio principal: approerp.com;
+# autopartespro.com (histórico) y approerp.com.br redirigen a él (ver GUIA-DNS-VERCEL.md y vercel.json).
+SITE_URL = "https://approerp.com"
 
 
 def page(fn, title, body, desc="APPro ERP de BraVo · CRM automotriz para centros de servicio.", lang="es", script=""):

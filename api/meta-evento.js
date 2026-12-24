@@ -15,7 +15,7 @@
 const PIXEL_POR_DEFECTO = "1760549641174044";
 const GRAPH_POR_DEFECTO = "v24.0";
 const EVENTOS = new Set(["PageView", "Contact", "Lead"]);
-const ORIGENES = [/^https:\/\/(www\.)?autopartespro\.com$/, /^https:\/\/[a-z0-9-]+\.vercel\.app$/];
+const ORIGENES = [/^https:\/\/(www\.)?approerp\.com(\.br)?$/, /^https:\/\/(www\.)?autopartespro\.com$/, /^https:\/\/[a-z0-9-]+\.vercel\.app$/];
 
 function origenValido(origen) {
   return typeof origen === "string" && ORIGENES.some((re) => re.test(origen));

@@ -116,7 +116,7 @@
 
   /* ---------- eventos de Meta: Pixel (navegador) + Conversions API (servidor, /api/meta-evento) ----------
      Los dos llevan el mismo event_id y Meta los cuenta una sola vez. Solo con consentimiento de Marketing.
-     La función de Vercel solo existe en autopartespro.com y en los deploys de Vercel (no en GitHub Pages). */
+     La función de Vercel solo existe en approerp.com (y los dominios que redirigen) y en los deploys de Vercel (no en GitHub Pages). */
   var CAPI = /(^|\.)autopartespro\.com$|\.vercel\.app$/.test(location.hostname);
   function cookie(n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : undefined; }
   function idEvento() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2); }
