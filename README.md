@@ -7,7 +7,7 @@ Sitio estático (HTML + CSS, sin build). Se publica con GitHub Pages desde `main
 Las imágenes, fotos del equipo y videos del WordPress anterior están copiados en `img/wp/` (misma estructura de carpetas que `wp-content/`);
 las capturas de `img/` vienen de la carpeta de Drive de APPro ERP, con los datos de clientes difuminados.
 
-## Páginas (52)
+## Páginas (51)
 | Archivo | Título |
 |---|---|
 | appro-erp.html | APPro ERP |
@@ -60,7 +60,6 @@ las capturas de `img/` vienen de la carpeta de Drive de APPro ERP, con los datos
 | soluciones.html | Soluciones |
 | sophia.html | SophIA – IA automotriz |
 | stock-e-inventario.html | Stock e inventario |
-| testimonios.html | Testimonios |
 | turnos-recordatorios-y-reportes.html | Turnos, recordatorios y reportes |
 
 ## Pendientes

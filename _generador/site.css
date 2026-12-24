@@ -968,3 +968,4 @@ html[data-theme="dark"] .caso-fina-logo .solo-oscuro{display:inline-block}
 .eventos .ig-reel,.eventos .li-post{box-sizing:border-box;max-width:100%}
 .evento-fina .caso-fina-foto{object-position:left center}
 .yt-portada img[src$="pt/tablet-celular.png"]{max-height:330px;width:auto;max-width:100%;margin-inline:auto;display:block}
+.caso-logo img.logo-rau{height:64px;width:auto;border-radius:10px}

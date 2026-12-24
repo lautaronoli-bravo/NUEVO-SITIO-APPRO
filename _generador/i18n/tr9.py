@@ -714,4 +714,11 @@ T = {
     2445: "Argentina · Outubro 2026",
     2446: "Ler a matéria →",
     2447: "Conecta",
+    2448: ", Rau Motors.",
+    2449: "CRM e checklist",
+    2450: "Casos de sucesso e depoimentos",
+    2451: "O CRM do APPro nos permitiu aumentar o faturamento, gerando mais vendas de serviços e de produtos em nossas empresas.",
+    2452: "A Rau Motors, oficina da Bolívia com duas unidades, usa o APPro ERP para vender mais serviços e produtos e oferecer a cada cliente um atendimento automatizado e personalizado.",
+    2453: "Rau Motors: mais faturamento com",
+    2454: "Resultados e opiniões de centros que usam o APPro ERP",
 }

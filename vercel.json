@@ -86,7 +86,7 @@
     },
     {
       "source": "/testimonios{/}?",
-      "destination": "/testimonios.html",
+      "destination": "/casos-de-exito.html#testimonios",
       "permanent": true
     },
     {
@@ -462,6 +462,16 @@
     {
       "source": "/pt/blog-chat-integrado{.html}?",
       "destination": "/pt/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/testimonios{.html}?",
+      "destination": "/casos-de-exito.html#testimonios",
+      "permanent": true
+    },
+    {
+      "source": "/pt/testimonios{.html}?",
+      "destination": "/pt/casos-de-exito.html#testimonios",
       "permanent": true
     }
   ]

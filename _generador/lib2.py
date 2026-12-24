@@ -30,6 +30,7 @@ CAL = "https://calendly.com/mariela-bravosm"
 SISTEMA = "https://approcrm.com/"
 FLAG_ES = '<svg viewBox="0 0 30 20" width="26" height="18" aria-hidden="true"><rect width="30" height="20" rx="3" fill="#C60B1E"/><rect y="5" width="30" height="10" fill="#FFC400"/></svg>'
 FLAG_AR = '<svg viewBox="0 0 30 20" width="26" height="18" aria-hidden="true"><rect width="30" height="20" rx="3" fill="#74ACDF"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><circle cx="15" cy="10" r="2" fill="#F6B40E"/></svg>'
+FLAG_BO = '<svg viewBox="0 0 30 20" width="26" height="18" aria-hidden="true"><rect width="30" height="20" rx="3" fill="#007934"/><path d="M3 0h24a3 3 0 0 1 3 3v3.67H0V3a3 3 0 0 1 3-3z" fill="#D52B1E"/><rect y="6.67" width="30" height="6.66" fill="#F9E300"/></svg>'
 FLAG_MX = '<svg viewBox="0 0 30 20" width="26" height="18" aria-hidden="true"><rect width="30" height="20" rx="3" fill="#fff"/><path d="M3 0h7v20H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z" fill="#006847"/><path d="M20 0h7a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3h-7z" fill="#CE1126"/><circle cx="15" cy="10" r="2.2" fill="#8C6B3E"/></svg>'
 FLAG_BR = '<svg viewBox="0 0 30 20" width="26" height="18" aria-hidden="true"><rect width="30" height="20" rx="3" fill="#009B3A"/><path d="M15 2.6 27 10 15 17.4 3 10z" fill="#FEDF00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6 9.2c2.9-.5 6.1.1 8.8 1.6" stroke="#fff" stroke-width=".9" fill="none"/></svg>'
 RUEDA = '<svg class="rueda" viewBox="0 0 600 600" aria-hidden="true" fill="none" stroke="{c}"><circle cx="300" cy="300" r="270" stroke-width="54" stroke-dasharray="20 9"></circle><circle cx="300" cy="300" r="222" stroke-width="26" stroke-dasharray="46 7"></circle><circle cx="300" cy="300" r="196" stroke-width="10" stroke-dasharray="12 12"></circle><circle cx="300" cy="300" r="150" stroke-width="3"></circle><circle cx="300" cy="300" r="104" stroke-width="22" stroke-dasharray="54 28"></circle></svg>'
@@ -51,8 +52,7 @@ TIPOS = [("software-para-talleres-mecanicos.html", "Talleres mecánicos", "Órde
          ("software-para-lubricentros.html", "Lubricentros", "Servicios rápidos y recordatorios"),
          ("software-para-redes-de-servicio.html", "Redes multisucursal", "Todas las sucursales en una pantalla"),
          ("software-para-concesionarias.html", "Concesionarias", "Posventa y fidelización")]
-RECURSOS = [("casos-de-exito.html", "Casos de éxito", "Resultados de centros que usan APPro ERP"),
-            ("testimonios.html", "Testimonios", "Lo que dicen nuestros clientes"),
+RECURSOS = [("casos-de-exito.html", "Casos de éxito y testimonios", "Resultados y opiniones de centros que usan APPro ERP"),
             ("blog.html", "Blog", "Novedades y buenas prácticas"),
             ("quienes-somos.html", "Quiénes somos", "BraVo Digital Solutions"),
             ("partner.html", "Partner", "Sumate como socio comercial")]
@@ -139,7 +139,7 @@ def footer():
 <div class="pie-cols">
 <div><img src="{LOGO_ERP_B}" alt="APPro ERP" width="128" height="52" style="margin-bottom:14px"><p>Software de centros de servicio automotriz. Con el respaldo de BraVo Digital Solutions.</p><a href="mailto:contact@bravosm.com" style="margin-top:10px;font-weight:700">contact@bravosm.com</a></div>
 {col("Soluciones", [(h, t) for h, t, d, k in SOL] + [("soluciones.html", "Todas las soluciones")])}
-{col("Empresa", NAV + [("testimonios.html", "Testimonios")])}
+{col("Empresa", NAV)}
 {col("Clientes", [(SISTEMA, "Ingresar a APPro ERP"), (DEMO, "Solicitud de demo"), (WA, "WhatsApp")])}
 {col("Legales", [("aviso-legal.html", "Aviso legal"), ("descargo-de-responsabilidad.html", "Descargo de responsabilidad"), ("privacidad-ue.html", "Privacidad (UE)"), ("privacidad-uk.html", "Privacidad (UK)"), ("privacidad-br.html", "Privacidad (BR)"), ("cookies-ue.html", "Cookies (UE)"), ("cookies-uk.html", "Cookies (UK)"), ("cookies-br.html", "Cookies (BR)"), ("#cookies", "Configurar cookies")])}
 </div>

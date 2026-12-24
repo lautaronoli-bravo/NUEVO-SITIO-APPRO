@@ -10,7 +10,6 @@ DESC = {
  "casos-de-exito.html": "Casos de éxito de talleres y centros de servicio que digitalizaron su gestión con APPro ERP. Historias reales de sus dueños.",
  "quienes-somos.html": "BraVo Digital Solutions desarrolla APPro ERP, el CRM para centros de servicio automotriz. Conocé al equipo detrás del sistema.",
  "soluciones.html": "Soluciones de APPro ERP para preventa, atención, posventa y reportes en centros de servicio automotriz. Elegí tu tipo de negocio.",
- "testimonios.html": "Testimonios de talleres que usan APPro ERP para cotizar, organizar sus órdenes de servicio y fidelizar a sus clientes. Leé lo que cuentan sus dueños.",
  "blog.html": "Novedades de APPro ERP, nuevas funciones y guías para gestionar tu centro de servicio automotriz y vender más servicios de posventa.",
  "scanner-de-neumaticos.html": "Escáner de neumáticos para centros de servicio: diagnóstico del desgaste con el celular y aviso al cliente con ScanPro de APPro ERP.",
  "checklist.html": "Checklist digital de inspección para talleres: registrá el estado del vehículo, firmá la conformidad y compartilo con tu cliente.",
@@ -42,6 +41,5 @@ DESC_PT = {
  "scanner-de-neumaticos.html": "Scanner de pneus para centros de serviço: diagnóstico do desgaste pelo celular e aviso ao cliente com o ScanPro do APPro ERP.",
  "solicitud-de-demo.html": "Peça sua demo grátis do APPro ERP. Mostramos como organizar seu centro de serviço, orçar mais rápido e fidelizar clientes, sem custo.",
  "stock-e-inventario.html": "Inventário valorizado por filial e depósito, tabelas de preços, compras com IA e transferências entre lojas no APPro ERP.",
- "testimonios.html": "Depoimentos de oficinas que usam o APPro ERP para orçar, organizar suas ordens de serviço e fidelizar clientes. Leia o que contam seus donos.",
  "turnos-recordatorios-y-reportes.html": "Agenda de serviços, lembretes automáticos por e-mail e WhatsApp e relatórios gerenciais por filial no APPro ERP.",
 }

@@ -1,6 +1,7 @@
 import sys, os, json
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "content"))
 from lib2 import *
+from pages_c import TESTIMONIOS, RAU_L
 from pages_a import asi_se_ve, EVENTOS_BR, EVENTOS_ES, ENCUENTRO_FINA, ERP_PLANES_BR, ERP_PLANES, ERP_PLANES_MX, ERP_PLANES_LATAM
 from posts1 import POSTS1
 from posts2 import POSTS2
@@ -117,12 +118,21 @@ CASO_MICHELIN = caso(FLAG_MX, "México", "Caso de éxito", 'Michelin México: <e
     img("img/casos/michelin-tersa.jpg", "Tersa Llantas, cliente de la red Michelin México", "caso-foto"), "gris",
     logo='<p class="caso-logo">' + img("img/casos/michelin-logo.png", "Michelin", "logo-michelin") + '</p>')
 
+# Rau Motors (Bolivia): datos del testimonio de Noelia Rau (pages_c.py). Foto y logo provistos por BraVo (patentes difuminadas).
+CASO_RAU = caso(FLAG_BO, "Bolivia", "Caso de éxito", 'Rau Motors: más facturación con <em>CRM y checklist</em>',
+    "Rau Motors, taller de Bolivia con dos sedes, usa APPro ERP para vender más servicios y artículos y dar a cada cliente un trato automatizado y personalizado.",
+    ["<q>El CRM de APPro nos ha permitido subir nuestra facturación, generando más ventas de servicios y de artículos en nuestras empresas.</q> <strong>Noelia Rau</strong>, Rau Motors."],
+    RAU_L,
+    img("img/casos/rau-motors.jpg", "Equipo de Rau Motors frente a su taller en Bolivia", "caso-foto"), "",
+    logo='<p class="caso-logo">' + img("img/casos/rau-logo.png", "Rau Motors", "logo-rau") + '</p>')
+
 P["casos-de-exito.html"] = ("Casos de éxito", [
  hero("Casos de éxito", '<span class="pre">Historias reales de talleres</span>que <em>crecieron</em> con APPro ERP',
       "Conocé cómo estos negocios lograron aumentar su facturación, digitalizar y automatizar sus procesos, y fidelizar clientes.",
       btn("Solicitá una demo gratis", DEMO) + btn("Consultá por WhatsApp", WA, "linea"), solo=True),
- # Español: Milla, Polyllantas, Fazio, Michelin y Rio Claro. En pt/, apply.py pone Rio Claro primero.
- alternar([("milla", CASO_MILLA), ("polyllantas", CASO_POLYLLANTAS), ("fazio", CASO_FAZIO), ("michelin", CASO_MICHELIN), ("rio-claro", CASO_RIO_CLARO)]),
+ # Español: Milla, Polyllantas, Fazio, Michelin, Rau Motors y Rio Claro. En pt/, apply.py pone Rio Claro primero.
+ alternar([("milla", CASO_MILLA), ("polyllantas", CASO_POLYLLANTAS), ("fazio", CASO_FAZIO), ("michelin", CASO_MICHELIN), ("rau", CASO_RAU), ("rio-claro", CASO_RIO_CLARO)]),
+ TESTIMONIOS,
  sec(grilla([stat("60%", "Incremento de facturación mensual"), stat("40%", "De los clientes que compraron vuelven"), stat("100%", "Aumento de cotizaciones")]), "azul"),
  sec(dos(titulo("Tu turno", '¿Querés ser nuestro <em>próximo caso de éxito</em>?') + botones(btn("Solicitá una demo gratis", DEMO), btn("Consultá por WhatsApp", WA, "linea")), img("2025/08/Diseno-sin-titulo-1.gif", "APPro ERP en acción"))),
 ], "Historias reales de talleres que crecieron con APPro ERP.")
