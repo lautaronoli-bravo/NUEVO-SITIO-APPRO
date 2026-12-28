@@ -177,7 +177,7 @@ COL = [("Antonella D’Alessandro", "Líder de posventa", "Con amplia experienci
        ("Esperanza Wolf", "SDR", "Responsable de ventas en la región LATAM, conecta centros de servicio con herramientas digitales para optimizar sus procesos.", "2025/07/fotos-de-perfil-6-980x980.png"),
        ("Martina Basile", "Posventa", POS, "2024/12/1713223552966.jpg"),
        ("Ludmila Celeste", "Posventa", POS, "2025/07/WhatsApp-Image-2025-07-17-at-10.23.20-AM-980x1034.jpeg"),
-       ("Lautaro Noli", "Marketing y Desarrollo", "Lleva el marketing de APPro y BraVo: campañas, novedades y webinars. Además, desarrolla y mantiene los sitios web y las herramientas digitales del equipo.", "2025/07/fotos-de-perfil-5-980x980.png"),
+       ("Lautaro Noli", "Marketing y Desarrollo", "Lleva el marketing de APPro y BraVo: campañas, novedades y webinars. Además, desarrolla y mantiene los sitios web y las herramientas digitales del equipo.", "img/equipo/lautaro-noli.jpg"),
        ("Mariela Jofré", "SDR", "Especialista en contacto inicial con talleres, detecta sus necesidades y los guía en el camino hacia la digitalización de sus procesos con nuestra plataforma.", "2025/09/IMG_20250820_1132552612-1.jpg")]
 P["quienes-somos.html"] = ("Quiénes somos", [
  hero("Quiénes somos", '<span class="pre">Un equipo con</span><em>trayectoria</em> en el rubro', "Nuestro equipo está conformado por recursos humanos con amplia trayectoria en el rubro: hemos asesorado a más de 500 empresas de posventa automotriz.", solo=True),
