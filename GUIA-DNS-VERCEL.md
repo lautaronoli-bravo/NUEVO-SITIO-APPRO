@@ -37,14 +37,14 @@ Vercel muestra los registros DNS para cada dominio. **Pasale a Matías los valor
 
 | Tipo  | Nombre | Valor |
 |-------|--------|-------|
-| A     | `@`    | `76.76.21.21` |
+| A     | `@`    | `216.198.79.1` |
 | CNAME | `www`  | `cname.vercel-dns.com` |
 
 ## 3. DNS, dominio por dominio (Matías)
 
 En el panel de cada dominio (registrador o Cloudflare; `approerp.com.br` se administra en registro.br, en "Editar zona", si usa su DNS):
 
-1. **Registro `A` de `@`**: el valor de Vercel (`76.76.21.21`). En autopartespro.com hoy apunta a `167.250.5.69` (el WordPress). Si hay otros `A` o un `AAAA` para `@`, borralos.
+1. **Registro `A` de `@`**: el valor de Vercel (`216.198.79.1`). En autopartespro.com hoy apunta a `167.250.5.69` (el WordPress). Si hay otros `A` o un `AAAA` para `@`, borralos.
 2. **`www`**: `CNAME` a `cname.vercel-dns.com`. Si hoy es un registro `A`, borralo y creá el `CNAME`.
 3. **Si el DNS está en Cloudflare**: esos dos registros con la nube en **gris** ("DNS only"). Con la nube naranja, Vercel no emite el certificado.
 4. No tocar `MX` ni TXT (correo, verificaciones de Google o Meta).
@@ -56,7 +56,7 @@ Orden: **approerp.com** → verificar (paso 4) → **approerp.com.br** → **aut
 Usa los servidores de nombres de GoDaddy (`ns69/ns70.domaincontrol.com`), así que los registros se cambian en GoDaddy, pestaña **DNS › Registros DNS**.
 
 1. **Primero sacá el reenvío:** hoy approerp.com tiene un **reenvío (forwarding) a https://autopartespro.com** ("Redireccionamiento con máscara" o similar), en la pestaña **Reenvío**: en la fila de approerp.com, **Acciones › Eliminar**. Hay que eliminarlo antes de cargar los registros; si no, GoDaddy pisa el registro A con sus propias IPs de reenvío.
-2. En **Registros DNS**: el registro `A` de `@` con valor `76.76.21.21` (borrá cualquier otro `A` de `@`, por ejemplo "Parked"), y `www` como `CNAME` a `cname.vercel-dns.com`.
+2. En **Registros DNS**: el registro `A` de `@` con valor `216.198.79.1` (borrá cualquier otro `A` de `@`, por ejemplo "Parked"), y `www` como `CNAME` a `cname.vercel-dns.com`.
 3. Si approerp.com tiene registros `MX` o `TXT` (correo, verificaciones), no los toques.
 
 ### approerp.com.br: el DNS está en AWS (Route 53)
@@ -64,7 +64,7 @@ Usa los servidores de nombres de GoDaddy (`ns69/ns70.domaincontrol.com`), así q
 El dominio figura en GoDaddy, pero con **servidores de nombres personalizados de AWS** (`ns-…awsdns-…`). Los registros **no se cambian en GoDaddy**: se cargan en la zona alojada `approerp.com.br` de **Route 53**, en la cuenta de AWS del sistema (la misma de `crm`, `api` y las APIs).
 
 1. **No cambies los servidores de nombres** en GoDaddy: primero mirá en Route 53 si esa zona tiene otros registros en uso (por ejemplo del sistema en Brasil).
-2. En Route 53, zona `approerp.com.br`: registro `A` simple (no alias) para el dominio sin nombre, valor `76.76.21.21`, y un `CNAME` para `www` con valor `cname.vercel-dns.com`. TTL 300.
+2. En Route 53, zona `approerp.com.br`: registro `A` simple (no alias) para el dominio sin nombre, valor `216.198.79.1`, y un `CNAME` para `www` con valor `cname.vercel-dns.com`. TTL 300.
 3. Lo hace **Juan**, que maneja la cuenta de AWS.
 
 ### autopartespro.com en Nuthost (zona revisada en dic. 2026)
@@ -73,7 +73,7 @@ Solo se cambian **tres** registros; todo lo demás queda igual:
 
 | Registro | Hoy | Queda |
 |---|---|---|
-| `autopartespro.com.` A | `167.250.5.69` | `76.76.21.21` |
+| `autopartespro.com.` A | `167.250.5.69` | `216.198.79.1` |
 | `www.autopartespro.com.` CNAME | `autopartespro.com` | `cname.vercel-dns.com` |
 | `mail.autopartespro.com.` CNAME | `autopartespro.com` | **A `167.250.5.69`** (borrar el CNAME y crear un A) |
 
