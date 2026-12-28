@@ -59,13 +59,13 @@ Usa los servidores de nombres de GoDaddy (`ns69/ns70.domaincontrol.com`), así q
 2. En **Registros DNS**: el registro `A` de `@` con valor `216.198.79.1` (borrá cualquier otro `A` de `@`, por ejemplo "Parked"), y `www` como `CNAME` a `cname.vercel-dns.com`.
 3. Si approerp.com tiene registros `MX` o `TXT` (correo, verificaciones), no los toques.
 
-### approerp.com.br: el DNS está en AWS (Route 53)
+### approerp.com.br: se pasa a GoDaddy (dic. 2026)
 
-El dominio figura en GoDaddy, pero con **servidores de nombres personalizados de AWS** (`ns-…awsdns-…`). Los registros **no se cambian en GoDaddy**: se cargan en la zona alojada `approerp.com.br` de **Route 53**, en la cuenta de AWS del sistema (la misma de `crm`, `api` y las APIs).
+Tenía servidores de nombres de AWS (Route 53) sin uso. Se vuelve a los servidores predeterminados de GoDaddy y se cargan ahí los registros, como en approerp.com:
 
-1. **No cambies los servidores de nombres** en GoDaddy: primero mirá en Route 53 si esa zona tiene otros registros en uso (por ejemplo del sistema en Brasil).
-2. En Route 53, zona `approerp.com.br`: registro `A` simple (no alias) para el dominio sin nombre, valor `216.198.79.1`, y un `CNAME` para `www` con valor `cname.vercel-dns.com`. TTL 300.
-3. Lo hace **Juan**, que maneja la cuenta de AWS.
+1. GoDaddy › approerp.com.br › **DNS › Servidores de nombres › Cambiar** › **usar los predeterminados de GoDaddy**.
+2. **Registros DNS**: `A @ → 216.198.79.1` (en lugar de "Parked") y `CNAME www → cname.vercel-dns.com`. Sin reenvío ni AAAA.
+3. El cambio de servidores en un .br puede tardar varias horas (hasta 24–48).
 
 ### autopartespro.com en Nuthost (zona revisada en dic. 2026)
 
