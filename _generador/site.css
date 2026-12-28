@@ -1023,3 +1023,6 @@ html[data-theme="dark"] .hero-pais .hp-ban{color:#E6EEF7}
 @keyframes hp-entra{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hero-pais{animation:none}}
 @media (max-width:760px){.hero-pais{font-size:.82rem;padding:6px 12px 6px 7px}}
+
+/* Modo oscuro: textos que usaban el azul de marca y quedaban ilegibles sobre fondo oscuro */
+html[data-theme="dark"] .chip,html[data-theme="dark"] .stat span,html[data-theme="dark"] .link-flecha,html[data-theme="dark"] .cond,html[data-theme="dark"] .form label,html[data-theme="dark"] .articulo h2,html[data-theme="dark"] .articulo .cta-linea,html[data-theme="dark"] .hero h1 .pre,html[data-theme="dark"] .proveedores li,html[data-theme="dark"] .erp-tabla thead th,html[data-theme="dark"] .erp-tabla .si,html[data-theme="dark"] .bb-tag{color:#fff}
