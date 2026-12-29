@@ -17,6 +17,9 @@ UK = {"cookies-uk.html", "privacidad-uk.html"}
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from seo import NO_PT
 os.makedirs(PT, exist_ok=True)
+PT_DE = {"politica-de-privacidad.html": "privacidad-br.html"}  # español -> portugués cuando el nombre cambia
+url_es = lambda f: SITE_URL + "/" + ("" if f == "index.html" else f)
+url_pt = lambda f: SITE_URL + "/pt/" + f
 missing = set()
 for f in sorted(glob.glob(SITE + "*.html")):
     fn = os.path.basename(f)
@@ -183,10 +186,23 @@ for f in sorted(glob.glob(SITE + "*.html")):
     # Inicio en portugués: la foto del taller lleva una bandera de Brasil en la pared.
     for im in soup.find_all("img", src="../img/hero-taller.jpg"):
         im["src"] = "../img/hero-taller-br.jpg"
-    # hreflang alternates
+    # Versión oficial en portugués: sin traductor del navegador (Google no ofrece traducirla).
+    soup.html["translate"] = "no"
+    for _m in soup.find_all("meta", attrs={"name": "google"}): _m.decompose()
+    soup.head.append(soup.new_tag("meta", attrs={"name": "google", "content": "notranslate"}))
+    # Palabras de Ricardo para la app de clientes y BraVo Boxes (femenino: "a BraVo Boxes").
+    for _t in list(soup.find_all(string=re.compile(r"Mi Garage|BraVo Boxes"))):
+        if _t.parent.name in ("script", "style"): continue
+        _n = str(_t).replace("Mi Garage", "Meu Garage")
+        _n = re.sub(r"\b(com|de|em|por|para) o BraVo Boxes", lambda m: {"com": "com a", "de": "da", "em": "na", "por": "pela", "para": "para a"}[m.group(1)] + " BraVo Boxes", _n)
+        _n = re.sub(r"\b([Dd]o|[Nn]o|[Pp]elo|[Aa]o|O|o) BraVo Boxes", lambda m: {"do": "da", "Do": "Da", "no": "na", "No": "Na", "pelo": "pela", "Pelo": "Pela", "ao": "à", "Ao": "À", "o": "a", "O": "A"}[m.group(1)] + " BraVo Boxes", _n)
+        if _n != str(_t): _t.replace_with(_n)
+    # hreflang (direcciones completas): español, portugués de Brasil y x-default (español).
     head = soup.head
-    for code, href in (("es", f"../{fn}"), ("pt-BR", fn)):
-        l = soup.new_tag("link", rel="alternate", hreflang=code, href=href); head.append(l)
+    for _l in head.find_all("link", rel="alternate", hreflang=True): _l.decompose()
+    _es = {v: k for k, v in PT_DE.items()}.get(fn, fn)
+    for code, href in (("es", url_es(_es)), ("pt-BR", url_pt(fn)), ("x-default", url_es(_es))):
+        head.append(soup.new_tag("link", rel="alternate", hreflang=code, href=href))
     # Enlaces al sitio de BraVo: su versión en portugués.
     BRAVO_PT = {"https://bravodigitalsolutions.net/bravo-boxes.html": "https://bravodigitalsolutions.net/pt/bravo-boxes.html",
                 "https://bravodigitalsolutions.net/": "https://bravodigitalsolutions.net/pt/",
@@ -198,14 +214,20 @@ for f in sorted(glob.glob(SITE + "*.html")):
 
 # Páginas en español: marcas sin traducir y, para el aviso "Este site está disponível em português" (pais.js),
 # la dirección de su versión en portugués (o el inicio de /pt/ si no tiene).
-PT_DE = {"politica-de-privacidad.html": "pt/privacidad-br.html"}
 for f in sorted(glob.glob(SITE + "*.html")):
     fn = os.path.basename(f)
     soup = BeautifulSoup(open(f).read(), "html.parser")
     marcar(soup)
-    destino = PT_DE.get(fn) or ("pt/" + fn if os.path.exists(PT + fn) else "pt/index.html")
+    _pt = PT_DE.get(fn) or (fn if os.path.exists(PT + fn) else None)
+    destino = "pt/" + (_pt or "index.html")
     for m in soup.find_all("meta", attrs={"name": "appro-pt"}): m.decompose()
-    soup.head.append(soup.new_tag("meta", attrs={"name": "appro-pt", "content": destino}))
+    _attrs = {"name": "appro-pt", "content": destino}
+    if _pt: _attrs["data-propia"] = ""  # pais.js redirige a Brasil solo si hay versión propia
+    soup.head.append(soup.new_tag("meta", attrs=_attrs))
+    for _l in soup.head.find_all("link", rel="alternate", hreflang=True): _l.decompose()
+    if _pt:
+        for code, href in (("es", url_es(fn)), ("pt-BR", url_pt(_pt)), ("x-default", url_es(fn))):
+            soup.head.append(soup.new_tag("link", rel="alternate", hreflang=code, href=href))
     open(f, "w").write(str(soup))
 print("pages", len(glob.glob(PT + "*.html")), "translations", len(M))
 json.dump(sorted(missing), open("/tmp/missing.json", "w"), ensure_ascii=False, indent=0)

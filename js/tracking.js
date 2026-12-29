@@ -135,12 +135,12 @@
         .catch(function () {});
     } catch (e) {}
   }
-  /* Contact: botones de WhatsApp · clic_demo: enlaces a la demo (sin evento de Meta; el Lead se envía al confirmarse la reserva) */
+  /* Contact: botones de WhatsApp · Lead: solicitud de demo y agenda de Calendly */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
     var h = a.getAttribute('href');
     if (/wa\.me\/|api\.whatsapp\.com|wa\.link\//.test(h)) evento('Contact');
-    else if (/solicitud-de-demo\.html|calendly\.com\//.test(h)) window.dataLayer.push({ event: 'clic_demo' });
+    else if (/solicitud-de-demo\.html|calendly\.com\//.test(h)) evento('Lead');
   }, true);
 
   /* ---------- aviso ---------- */

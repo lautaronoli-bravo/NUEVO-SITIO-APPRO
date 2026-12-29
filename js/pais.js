@@ -87,10 +87,22 @@
 
   function archivo() { var f = location.pathname.split('/').pop(); return f || 'index.html'; }
 
+  /* Brasil siempre en la versión preparada en portugués (no la del traductor del navegador):
+     - página en español con versión propia en /pt/ (meta appro-pt con data-propia, la pone apply.py);
+     - el visitante eligió portugués con la bandera, o su país es Brasil, o el navegador está en portugués;
+     - si eligió español con la bandera (appro-idioma = es) se respeta; los buscadores no se redirigen. */
+  function idiomaElegido() { try { return localStorage.getItem(IDIOMA); } catch (e) { return null; } }
+  function destinoPT() { var m = document.querySelector('meta[name="appro-pt"]'); return m && m.hasAttribute('data-propia') ? m.getAttribute('content') : null; }
+  function navegadorPT() { var l = navigator.languages && navigator.languages.length ? navigator.languages[0] : (navigator.language || ''); return /^pt\b/i.test(l || ''); }
+  function irPT() { var d = destinoPT(); if (!d) return false; location.replace(d + location.search + location.hash); return true; }
+  if (!esPT && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent || '')) {
+    var _el = idiomaElegido(), _g = leer();
+    if (_el !== 'es' && (_el === 'pt-BR' || (_g && _g.pais === 'br') || navegadorPT()) && irPT()) return;
+  }
+
   function aplicar(pais, primera) {
     // Brasil: la primera vez abre en portugués, salvo que el visitante haya elegido idioma.
-    var idioma = null; try { idioma = localStorage.getItem(IDIOMA); } catch (e) {}
-    if (pais === 'br' && !esPT && primera && !idioma) { location.replace('pt/' + archivo() + location.hash); return; }
+    if (pais === 'br' && !esPT && idiomaElegido() !== 'es' && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent || '') && irPT()) return;
 
     // Precios: pestaña del país (en PT solo está Brasil).
     if (!esPT) {
@@ -136,7 +148,7 @@
      a la misma página en /pt/ (meta appro-pt, la pone apply.py; si la página no tiene versión PT, el inicio de /pt/).
      Sin redirección automática. No aparece si el visitante ya eligió idioma con las banderas o cerró el aviso. */
   function avisoPT() {
-    if (esPT) return;
+    if (esPT || /bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent || '')) return;
     var meta = document.querySelector('meta[name="appro-pt"]'); if (!meta) return;
     var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
     if (!/^pt\b/i.test(langs[0] || '')) return;
