@@ -187,6 +187,12 @@ for f in sorted(glob.glob(SITE + "*.html")):
     head = soup.head
     for code, href in (("es", f"../{fn}"), ("pt-BR", fn)):
         l = soup.new_tag("link", rel="alternate", hreflang=code, href=href); head.append(l)
+    # Enlaces al sitio de BraVo: su versión en portugués.
+    BRAVO_PT = {"https://bravodigitalsolutions.net/bravo-boxes.html": "https://bravodigitalsolutions.net/pt/bravo-boxes.html",
+                "https://bravodigitalsolutions.net/": "https://bravodigitalsolutions.net/pt/",
+                "https://bravodigitalsolutions.net/appro-erp-y-apps.html": "https://bravodigitalsolutions.net/pt/appro-erp-e-apps.html"}
+    for _a in soup.find_all("a", href=True):
+        if _a["href"] in BRAVO_PT: _a["href"] = BRAVO_PT[_a["href"]]
     marcar(soup)
     open(PT + fn, "w").write(str(soup))
 
