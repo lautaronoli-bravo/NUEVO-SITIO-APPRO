@@ -35,6 +35,11 @@
   ],
   "redirects": [
     {
+      "source": "/pt",
+      "destination": "/pt/",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [
         {

@@ -153,6 +153,9 @@ for f in sorted(glob.glob(SITE + "*.html")):
                 d = c.find("div", class_="dos")
                 d["class"] = [x for x in d["class"] if x != "inv"] + (["inv"] if i % 2 else [])
     # Tarjetas de casos del inicio: Rio Claro primero en portugués.
+    # Precios Brasil: sin "inclui até 2 filiais" (pedido de Ricardo, dic. 2026); en español queda.
+    for sp in soup.select(".erp-mas"):
+        if "2 filiais" in sp.get_text() or "2 sucursales" in sp.get_text(): sp.decompose()
     for g in soup.select(".caso-cards .mq-grupo"):
         rc = g.find("a", attrs={"data-caso": "rio-claro"})
         if rc: g.insert(0, rc.extract())
@@ -165,10 +168,10 @@ for f in sorted(glob.glob(SITE + "*.html")):
             n = "estoque.jpg" if (fn == "stock-e-inventario.html" and im["src"] == "../img/tab-compras.jpg") else CAP_PT[im["src"]]
             w, h = _I.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "img", "pt", n)).size
             im["src"] = "../img/pt/" + n; im["width"], im["height"] = str(w), str(h)
-            ALT_CAP = {"../img/tab-cotizaciones.jpg": "Orçamentos no APPro ERP",}
+            ALT_CAP = {"../img/tab-cotizaciones.jpg": "Cotações no APPro ERP",}
             if _orig in ALT_CAP: im["alt"] = ALT_CAP[_orig]
             ALT_APP = {"app-ordenes.jpg": "App do APPro ERP: ordens de serviço", "app-acciones.jpg": "App do APPro ERP: ações da ordem, com checklist, escaneamento de pneus, assinatura e multimídia", "app-firma.jpg": "App do APPro ERP: assinatura de conformidade do cliente", "app-productos.jpg": "App do APPro ERP: nova ordem com cliente, veículo e serviços", "app-checklist.jpg": "Checklist do APPro ERP no app: alinhamento e balanceamento com OK, preventivo ou troca", "app-detalle.jpg": "App do APPro ERP: detalhes da ordem com veículo, cliente e ações"}
-            ALT_APP.update({"app-home.jpg": "App do APPro ERP: início com ordens, catálogos, clientes e oficinas", "app-multimedia.jpg": "App do APPro ERP: vídeos e áudios da ordem", "app-nueva-orden.jpg": "App do APPro ERP: nova ordem pela placa e pelo cliente", "app-patente.jpg": "App do APPro ERP: nova ordem pela placa e cadastro do veículo", "tablet-celular.png": "APPro ERP no tablet e no celular: checklist e controle de pneus. Reproduzir vídeo"})
+            ALT_APP.update({"app-home.jpg": "App do APPro ERP: início com ordens, catálogos, clientes e empresas", "app-multimedia.jpg": "App do APPro ERP: vídeos e áudios da ordem", "app-nueva-orden.jpg": "App do APPro ERP: nova ordem pela placa e pelo cliente", "app-patente.jpg": "App do APPro ERP: nova ordem pela placa e cadastro do veículo", "tablet-celular.png": "APPro ERP no tablet e no celular: checklist e controle de pneus. Reproduzir vídeo"})
             if n in ALT_APP: im["alt"] = ALT_APP[n]
             if n == "tablet-celular.png" and im.parent.name == "button": im.parent["class"] = im.parent.get("class", []) + ["con-play"]
             if n == "tablet-celular.png":

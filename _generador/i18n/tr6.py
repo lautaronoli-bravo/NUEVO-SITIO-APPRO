@@ -11,6 +11,6 @@ T = {
 1159: 'Head do Conselho Consultivo da BraVo. Ex-Executive Officer da Bridgestone Japão, Chairman Américas, EUA, Chairman EMEA.',
     1455: "Digite a placa e",
     1456: "os dados do cliente são preenchidos sozinhos",
-    1457: "Com o BMP, meça suas campanhas do Google, Meta e WhatsApp, e aumente o ticket médio e os orçamentos com a ferramenta de inspeção mais eficiente do mercado.",
+    1457: "Com o BMP, meça suas campanhas do Google, Meta e WhatsApp, e aumente o ticket médio e as cotações com a ferramenta de inspeção mais eficiente do mercado.",
     1458: "Modo escuro",
 }
