@@ -279,45 +279,43 @@ For questions and/or comments about our Cookie Policy and this statement, please
 {CONTACT_EN}
 This Cookie Policy was synchronised with cookiedatabase.org on 7 de December de 2026."""
 
-# Política de privacidad general (sitio de APPro): BORRADOR pendiente de revisión legal.
-# Los marcadores [PENDIENTE LEGAL: ...] se reemplazan con el texto que aporta el área legal.
-PRIV_GEN = f"""Esta política de privacidad explica cómo BraVo Digital Solutions trata los datos personales que se obtienen a través de este sitio web (approerp.com y sus versiones regionales), de los formularios de contacto y de las comunicaciones comerciales. Aplica a Argentina, México y el resto de Latinoamérica. Para Brasil, rige la Declaración de privacidad (BR); para usuarios de la Unión Europea y del Reino Unido, las declaraciones específicas de cada región.
-Esta política no regula los datos que los talleres cargan en APPro ERP para operar su negocio: esos datos se rigen por el contrato con cada cliente. [PENDIENTE LEGAL: confirmar este alcance.]
+# Política de privacidad general (sitio de APPro): Argentina, México y resto de Latinoamérica.
+PRIV_GEN = f"""Esta política de privacidad explica cómo BraVo Digital Solutions trata los datos personales que se obtienen a través del sitio web de APPro (approerp.com y sus versiones regionales), de los formularios de contacto, de las comunicaciones comerciales y de las conversaciones por WhatsApp. Aplica a Argentina, México y el resto de Latinoamérica. Para Brasil rige la Declaración de privacidad (BR), y para usuarios de la Unión Europea y del Reino Unido, las declaraciones específicas de cada región.
+Los datos que los talleres cargan en APPro ERP para operar su negocio se rigen por el contrato firmado con cada cliente.
 # 1. Responsable del tratamiento
 {CONTACT_ES}
 # 2. Datos que recolectamos
-- Datos que usted nos da: nombre, empresa, correo electrónico, teléfono, país y los datos que escribe en los formularios de demo, contacto o partners, o en un mensaje de WhatsApp.
-- Datos de navegación: dirección IP, tipo de navegador y dispositivo, páginas visitadas y origen de la visita, sólo si acepta las cookies de estadísticas o de marketing.
-- Cookies y tecnologías similares: se detallan en las políticas de cookies de cada región. [PENDIENTE LEGAL: confirmar la lista de cookies.]
+- Datos que usted nos proporciona: nombre, empresa, correo electrónico, teléfono y país, así como la información que escribe en los formularios de demo, contacto o partners, o en un mensaje de WhatsApp.
+- Datos de navegación: dirección IP, tipo de navegador y de dispositivo, páginas visitadas y origen de la visita. Estos datos se recolectan con herramientas de medición y marketing sólo si usted acepta la categoría correspondiente.
+- Cookies y tecnologías similares: se detallan en las políticas de cookies de cada región.
 # 3. Finalidades
 - Responder consultas y coordinar demos o reuniones.
-- Enviar información comercial sobre APPro ERP, sólo si lo consiente o según lo permita la ley aplicable.
-- Medir el uso del sitio y mejorar su contenido, sólo con su consentimiento.
-- Medir campañas publicitarias, sólo con su consentimiento para marketing.
-# 4. Terceros que tratan datos por nuestra cuenta
-Usamos proveedores para operar el sitio y las mediciones, entre ellos Google Tag Manager, Hotjar, Yandex Metrica, Meta (Pixel y Conversions API), Perfit (correo electrónico) y Calendly para agendar reuniones. Cada uno sólo se carga después de que usted acepte su categoría de cookies.
+- Enviar información comercial sobre APPro ERP, cuando usted lo consienta o lo permita la ley aplicable.
+- Medir el uso del sitio y mejorar su contenido, con su consentimiento.
+- Medir la eficacia de nuestras campañas publicitarias, con su consentimiento.
+# 4. Proveedores que tratan datos por nuestra cuenta
+Utilizamos proveedores para operar el sitio y las mediciones, entre ellos Google Tag Manager, Hotjar, Yandex Metrica, Meta (Pixel y Conversions API), Perfit (correo electrónico) y Calendly para agendar reuniones. Cada herramienta de medición o marketing se activa sólo después de que usted acepte su categoría de cookies.
 Para las conversiones de Meta enviamos el tipo de evento, la URL, la hora, la dirección IP, el navegador y las cookies de Meta. No enviamos nombre, correo electrónico ni teléfono.
-[PENDIENTE LEGAL: confirmar lista de proveedores y si corresponde un acuerdo de tratamiento de datos con cada uno.]
 # 5. Transferencias internacionales
-Algunos proveedores procesan datos fuera del país donde usted se encuentra. [PENDIENTE LEGAL: indicar países y garantías aplicables por país.]
+Algunos proveedores pueden tratar datos fuera del país donde usted se encuentra. En esos casos exigimos medidas contractuales que protejan sus datos conforme a la legislación aplicable.
 # 6. Base legal
-[PENDIENTE LEGAL: base legal por país (Argentina, México y resto de Latinoamérica), según la ley aplicable en cada caso.]
+Tratamos sus datos con su consentimiento, para tomar medidas previas a un contrato a su pedido (como una demo) y, cuando corresponda, por nuestro interés legítimo, según lo permita la ley de cada país.
 # 7. Conservación
-[PENDIENTE LEGAL: plazos de conservación por tipo de dato.]
+Conservamos los datos por el tiempo necesario para cumplir las finalidades descritas y las obligaciones legales. Después los suprimimos o los anonimizamos.
 # 8. Sus derechos
 Usted puede pedirnos acceder a sus datos, rectificarlos, actualizarlos, suprimirlos, oponerse a su tratamiento y revocar su consentimiento en cualquier momento.
-- Argentina: los derechos previstos en la Ley 25.326 (acceso, rectificación, actualización y supresión). [PENDIENTE LEGAL: confirmar autoridad de control y plazos.]
-- México: los derechos ARCO previstos en la ley aplicable. [PENDIENTE LEGAL: confirmar el procedimiento y la autoridad vigente.]
-- Resto de Latinoamérica: los derechos que reconozca la ley de su país. [PENDIENTE LEGAL: completar por país.]
+- Argentina: los derechos de acceso, rectificación, actualización y supresión previstos en la Ley 25.326. Puede acudir a la Agencia de Acceso a la Información Pública.
+- México: los derechos de acceso, rectificación, cancelación y oposición (ARCO) previstos en la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.
+- Resto de Latinoamérica: los derechos que reconoce la legislación de su país.
 # 9. Seguridad
-[PENDIENTE LEGAL: describir las medidas de seguridad aplicadas, sin detalles técnicos que expongan la infraestructura.]
+Aplicamos medidas técnicas y organizativas razonables para proteger los datos contra el acceso no autorizado, la pérdida o la alteración.
 # 10. Menores de edad
-Este sitio está dirigido a profesionales y empresas. No recolectamos datos de menores de edad de forma intencional. [PENDIENTE LEGAL: confirmar la edad mínima aplicable en cada país.]
+Este sitio está dirigido a profesionales y empresas. No recolectamos de forma intencional datos de menores de edad.
 # 11. Cambios en esta política
 Podemos actualizar esta política. Cuando haya cambios importantes, lo indicaremos en el sitio.
 # 12. Contacto
 Para ejercer sus derechos o hacer consultas sobre esta política, escríbanos a contacto@bravosm.com.
-Última actualización: [PENDIENTE LEGAL: fecha de publicación]."""
+Última actualización: 29 de diciembre de 2026."""
 
 LEGAL = [
  ("descargo-de-responsabilidad", "Descargo de responsabilidad", DESCARGO, "es"),

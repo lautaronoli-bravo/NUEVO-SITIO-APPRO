@@ -124,6 +124,5 @@ AWA = "https://wa.me/5491141889097"
 
 # ===================== LEGALES =====================
 for slug, title, text, lang in LEGAL:
-    aviso = ('<div role="note" style="border:2px solid #E31B23;border-radius:10px;padding:14px 18px;margin:0 0 26px;font-weight:700;color:#002B49;background:#FFF5F5">'
-             'BORRADOR: pendiente de revisión legal. No es la versión final; los marcadores [PENDIENTE LEGAL] se completan antes de publicar.</div>') if slug == "politica-de-privacidad" else ""
+    aviso = ""
     P[f"{slug}.html"] = (title, [f'<section class="sec"><div class="wrap"><article class="articulo"><p class="rotulo">Legales</p><h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">{title}</h1>{aviso}{markup(text)}</article></div></section>'], title, "", lang)
