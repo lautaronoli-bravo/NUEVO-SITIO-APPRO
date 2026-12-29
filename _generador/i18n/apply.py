@@ -203,6 +203,10 @@ for f in sorted(glob.glob(SITE + "*.html")):
     _es = {v: k for k, v in PT_DE.items()}.get(fn, fn)
     for code, href in (("es", url_es(_es)), ("pt-BR", url_pt(fn)), ("x-default", url_es(_es))):
         head.append(soup.new_tag("link", rel="alternate", hreflang=code, href=href))
+    # Logo de Brasil ("ERP - BRASIL", mismo ancho que el logo de siempre) en todas las páginas en portugués.
+    for _im in soup.find_all("img", src=re.compile(r"img/logo-appro-erp(-blanco)?\.svg$")):
+        _im["src"] = _im["src"].replace("logo-appro-erp", "logo-appro-erp-brasil")
+        if _im.get("alt"): _im["alt"] = "APPro ERP Brasil"
     # Enlaces al sitio de BraVo: su versión en portugués.
     BRAVO_PT = {"https://bravodigitalsolutions.net/bravo-boxes.html": "https://bravodigitalsolutions.net/pt/bravo-boxes.html",
                 "https://bravodigitalsolutions.net/": "https://bravodigitalsolutions.net/pt/",
