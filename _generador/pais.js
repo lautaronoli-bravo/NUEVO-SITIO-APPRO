@@ -161,7 +161,10 @@
       if (p !== 'br' && esPT) { try { localStorage.setItem(IDIOMA, 'es'); } catch (e) {} location.href = '../' + archivo(); return; }
       aplicar(p, false);
     });
-    detectar(aplicar);
+    // En las páginas en portugués el país es Brasil (bandera, rótulo, pie, partners y precios), aunque la visita
+    // venga de otro país. No se guarda: al volver al español queda el país detectado o elegido. Si en /pt/ se elige
+    // otro país en el pie, el sitio pasa al español con ese país (arriba).
+    detectar(function (p, primera) { aplicar(esPT ? 'br' : p, primera); });
     avisoPT();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
