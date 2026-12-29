@@ -7,7 +7,7 @@ Sitio estático (HTML + CSS, sin build). Se publica con GitHub Pages desde `main
 Las imágenes, fotos del equipo y videos del WordPress anterior están copiados en `img/wp/` (misma estructura de carpetas que `wp-content/`);
 las capturas de `img/` vienen de la carpeta de Drive de APPro ERP, con los datos de clientes difuminados.
 
-## Páginas (51)
+## Páginas (52)
 | Archivo | Título |
 |---|---|
 | appro-erp.html | APPro ERP |
@@ -44,6 +44,7 @@ las capturas de `img/` vienen de la carpeta de Drive de APPro ERP, con los datos
 | lanzamiento-appro-2-6.html | APPro 2.6 — Lanzamiento para talleres |
 | login.html | Ingresar a APPro ERP |
 | partner.html | Convertite en partner comercial |
+| politica-de-privacidad.html | Política de privacidad |
 | precios.html | Precios |
 | privacidad-br.html | Declaración de privacidad (BR) |
 | privacidad-ue.html | Declaración de privacidad (UE) |

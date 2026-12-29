@@ -98,7 +98,7 @@ def header(active):
 <a class="btn btn-rojo btn-demo" href="{DEMO}">Solicitá una demo</a>
 </nav>
 <button type="button" class="tema" aria-label="Modo oscuro" aria-pressed="false" title="Modo oscuro"><svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-<nav class="idioma" aria-label="Idioma"><span aria-current="true" aria-label="Español" title="Español">{FLAG_ES}</span><a href="pt/{active}" hreflang="pt-BR" lang="pt-BR" aria-label="Português" title="Português">{FLAG_BR}</a></nav>
+<nav class="idioma" aria-label="Idioma"><span aria-current="true" aria-label="Español" title="Español">{FLAG_ES}</span><a href="{'pt/index.html' if active == 'politica-de-privacidad.html' else 'pt/' + active}" hreflang="pt-BR" lang="pt-BR" aria-label="Português" title="Português">{FLAG_BR}</a></nav>
 <a class="cab-sistema" href="{SISTEMA}" target="_blank" rel="noopener">Ingresar a APPro ERP <span aria-hidden="true">↗</span></a>
 </div></header>'''
 
@@ -144,7 +144,7 @@ def footer():
 {col("Soluciones", [(h, t) for h, t, d, k in SOL] + [("soluciones.html", "Todas las soluciones")])}
 {col("Empresa", NAV)}
 {col("Clientes", [(SISTEMA, "Ingresar a APPro ERP"), (DEMO, "Solicitud de demo"), (WA, "WhatsApp")])}
-{col("Legales", [("aviso-legal.html", "Aviso legal"), ("descargo-de-responsabilidad.html", "Descargo de responsabilidad"), ("privacidad-ue.html", "Privacidad (UE)"), ("privacidad-uk.html", "Privacidad (UK)"), ("privacidad-br.html", "Privacidad (BR)"), ("cookies-ue.html", "Cookies (UE)"), ("cookies-uk.html", "Cookies (UK)"), ("cookies-br.html", "Cookies (BR)"), ("#cookies", "Configurar cookies")])}
+{col("Legales", [("aviso-legal.html", "Aviso legal"), ("descargo-de-responsabilidad.html", "Descargo de responsabilidad"), ("politica-de-privacidad.html", "Política de privacidad"), ("privacidad-ue.html", "Privacidad (UE)"), ("privacidad-uk.html", "Privacidad (UK)"), ("privacidad-br.html", "Privacidad (BR)"), ("cookies-ue.html", "Cookies (UE)"), ("cookies-uk.html", "Cookies (UK)"), ("cookies-br.html", "Cookies (BR)"), ("#cookies", "Configurar cookies")])}
 </div>
 <div class="pie-asoc"><p class="rotulo">Miembro de</p>{asociaciones()}</div>
 <div class="pie-base"><span>Software de centros de servicio automotriz · © 2026 APPro Soluciones Digitales.<span class="pie-avg" data-solo-pais="mx"> Partner de implementación en México (no exclusivo): Avanguardia Tech.</span><span class="pie-avg" data-solo-pais="br"> Partners en Brasil (no exclusivos): IT Brasil (implementación) y SIGA 2R (comercial y consultoría).</span></span><label class="pie-pais">País <select data-pais-sel aria-label="Tu país"><option value="ar">Argentina</option><option value="mx">México</option><option value="br">Brasil</option><option value="latam">Otro país</option></select></label><span><a href="https://www.facebook.com/autopartesproCRM" style="display:inline">Facebook</a> · <a href="https://www.instagram.com/autopartespro/" style="display:inline">Instagram</a></span></div>
