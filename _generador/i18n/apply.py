@@ -4,6 +4,7 @@ from lib2 import SITE_URL
 from seo import DESC_PT
 from bs4 import BeautifulSoup, NavigableString, Comment
 sys.path.insert(0, os.path.dirname(__file__))
+from marcas import marcar, desmarcar
 SITE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + "/"; PT = SITE + "pt/"
 todo = json.load(open(os.path.join(os.path.dirname(__file__), "todo.json")))
 T = {}
@@ -21,6 +22,8 @@ for f in sorted(glob.glob(SITE + "*.html")):
     fn = os.path.basename(f)
     if fn in NO_PT: continue  # páginas nuevas sin traducción PT aún
     soup = BeautifulSoup(open(f).read(), "html.parser")
+    desmarcar(soup)
+    for _m in soup.find_all("meta", attrs={"name": "appro-pt"}): _m.decompose()  # solo para las páginas en español
     if True:
         soup.html["lang"] = "pt-BR"
         for _a in soup.find_all("a", href="politica-de-privacidad.html"): _a["href"] = "privacidad-br.html"
@@ -184,7 +187,20 @@ for f in sorted(glob.glob(SITE + "*.html")):
     head = soup.head
     for code, href in (("es", f"../{fn}"), ("pt-BR", fn)):
         l = soup.new_tag("link", rel="alternate", hreflang=code, href=href); head.append(l)
+    marcar(soup)
     open(PT + fn, "w").write(str(soup))
+
+# Páginas en español: marcas sin traducir y, para el aviso "Este site está disponível em português" (pais.js),
+# la dirección de su versión en portugués (o el inicio de /pt/ si no tiene).
+PT_DE = {"politica-de-privacidad.html": "pt/privacidad-br.html"}
+for f in sorted(glob.glob(SITE + "*.html")):
+    fn = os.path.basename(f)
+    soup = BeautifulSoup(open(f).read(), "html.parser")
+    marcar(soup)
+    destino = PT_DE.get(fn) or ("pt/" + fn if os.path.exists(PT + fn) else "pt/index.html")
+    for m in soup.find_all("meta", attrs={"name": "appro-pt"}): m.decompose()
+    soup.head.append(soup.new_tag("meta", attrs={"name": "appro-pt", "content": destino}))
+    open(f, "w").write(str(soup))
 print("pages", len(glob.glob(PT + "*.html")), "translations", len(M))
 json.dump(sorted(missing), open("/tmp/missing.json", "w"), ensure_ascii=False, indent=0)
 print("untranslated", len(missing))

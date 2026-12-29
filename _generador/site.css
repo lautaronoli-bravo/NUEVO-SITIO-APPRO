@@ -1026,3 +1026,9 @@ html[data-theme="dark"] .hero-pais .hp-ban{color:#E6EEF7}
 
 /* Modo oscuro: textos que usaban el azul de marca y quedaban ilegibles sobre fondo oscuro */
 html[data-theme="dark"] .chip,html[data-theme="dark"] .stat span,html[data-theme="dark"] .link-flecha,html[data-theme="dark"] .cond,html[data-theme="dark"] .form label,html[data-theme="dark"] .articulo h2,html[data-theme="dark"] .articulo .cta-linea,html[data-theme="dark"] .hero h1 .pre,html[data-theme="dark"] .proveedores li,html[data-theme="dark"] .erp-tabla thead th,html[data-theme="dark"] .erp-tabla .si,html[data-theme="dark"] .bb-tag{color:#fff}
+/* Aviso "Este site está disponível em português" (pais.js, avisoPT): páginas en español con el navegador en portugués */
+.aviso-pt{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:10px 52px 10px 16px;background:var(--azul);color:#fff;font-weight:600;font-size:.95rem;text-align:center}
+.aviso-pt p{margin:0;color:#fff}
+.aviso-pt .btn{padding:8px 16px;font-size:.88rem}
+.aviso-pt-x{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:1.3rem;line-height:1;cursor:pointer}
+.aviso-pt-x:hover,.aviso-pt-x:focus-visible{background:rgba(255,255,255,.28)}

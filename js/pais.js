@@ -132,6 +132,23 @@
     document.documentElement.setAttribute('data-pais', pais);
   }
 
+  /* Páginas en español con el navegador en portugués: aviso "Este site está disponível em português" con un botón
+     a la misma página en /pt/ (meta appro-pt, la pone apply.py; si la página no tiene versión PT, el inicio de /pt/).
+     Sin redirección automática. No aparece si el visitante ya eligió idioma con las banderas o cerró el aviso. */
+  function avisoPT() {
+    if (esPT) return;
+    var meta = document.querySelector('meta[name="appro-pt"]'); if (!meta) return;
+    var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    if (!/^pt\b/i.test(langs[0] || '')) return;
+    try { if (localStorage.getItem('appro-aviso-pt') || localStorage.getItem(IDIOMA)) return; } catch (e) {}
+    var d = document.createElement('div');
+    d.className = 'aviso-pt'; d.setAttribute('lang', 'pt-BR'); d.setAttribute('translate', 'no'); d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Versão em português');
+    d.innerHTML = '<p>Este site está disponível em português.</p><a class="btn btn-rojo" hreflang="pt-BR" href="' + meta.getAttribute('content') + location.hash + '">Ver em português</a><button type="button" class="aviso-pt-x" aria-label="Fechar">×</button>';
+    d.querySelector('a').addEventListener('click', function () { try { localStorage.setItem(IDIOMA, 'pt-BR'); } catch (e) {} });
+    d.querySelector('button').addEventListener('click', function () { try { localStorage.setItem('appro-aviso-pt', '1'); } catch (e) {} d.remove(); });
+    document.body.insertBefore(d, document.body.firstChild);
+  }
+
   function init() {
     // El selector de idioma registra la elección del visitante.
     document.querySelectorAll('.idioma a').forEach(function (a) {
@@ -145,6 +162,7 @@
       aplicar(p, false);
     });
     detectar(aplicar);
+    avisoPT();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

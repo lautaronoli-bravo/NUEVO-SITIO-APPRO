@@ -1,5 +1,7 @@
 import glob, json, os, re
 from bs4 import BeautifulSoup, NavigableString, Comment
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from marcas import desmarcar
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(os.path.dirname(HERE)) + "/"
 ATTRS = ["alt", "placeholder", "aria-label", "title"]
@@ -11,6 +13,7 @@ def add(s, f):
     seen.setdefault(s, f)
 for f in sorted(glob.glob(SITE + "*.html")):
     soup = BeautifulSoup(open(f).read(), "html.parser")
+    desmarcar(soup)
     for t in soup.find_all(string=True):
         if isinstance(t, Comment) or t.parent.name in ("script", "style"): continue
         add(str(t), f)
