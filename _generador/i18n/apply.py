@@ -23,6 +23,7 @@ for f in sorted(glob.glob(SITE + "*.html")):
     soup = BeautifulSoup(open(f).read(), "html.parser")
     if True:
         soup.html["lang"] = "pt-BR"
+        for _a in soup.find_all("a", href="politica-de-privacidad.html"): _a["href"] = "privacidad-br.html"
         if fn in UK and soup.find("article"): soup.find("article")["lang"] = "en"
         for t in list(soup.find_all(string=True)):
             if isinstance(t, Comment) or t.parent.name in ("script", "style"): continue

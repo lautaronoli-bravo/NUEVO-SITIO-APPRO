@@ -24,7 +24,7 @@ DESC = {
 # Páginas que no deben indexarse (gracias y login).
 NOINDEX = {"blog-novedades-appro-erp-brasil.html", "blog-appro-erp-y-spiritshop.html", "blog-appro-erp-en-expobor.html", "gracias.html", "login.html", "scanner-de-neumaticos.html", "scanpro.html"}  # scanner: oculto (sin menú ni enlaces)
 # Páginas nuevas sin versión en portugués (pendiente de traducción y revisión comercial).
-NO_PT = {"software-para-talleres-mecanicos.html", "software-para-lubricentros.html", "software-para-gomerias.html", "software-para-concesionarias.html", "software-para-redes-de-servicio.html"}
+NO_PT = {"politica-de-privacidad.html", "software-para-talleres-mecanicos.html", "software-para-lubricentros.html", "software-para-gomerias.html", "software-para-concesionarias.html", "software-para-redes-de-servicio.html"}
 
 # Descripciones en portugués para pt/ (meta description y tarjeta al compartir).
 DESC_PT = {
