@@ -7,7 +7,7 @@
    Marketing:    Meta Pixel, Perfit y Google Tag Manager (ad_storage). */
 (function () {
   var IDS = {
-    gtm: ['GTM-PF42HH75', 'GTM-P3DXNCNZ', 'GTM-KPT3RRB'],
+    gtm: ['GTM-PF42HH75'],
     metaPixel: '1760549641174044',
     hotjar: 2519760,
     yandex: 83423674,
