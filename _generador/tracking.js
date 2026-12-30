@@ -8,7 +8,7 @@
 (function () {
   var IDS = {
     gtm: ['GTM-PF42HH75'],
-    metaPixel: '1760549641174044',
+    metaPixels: ['330279168729671', '1760549641174044'],
     hotjar: 2519760,
     yandex: 83423674,
     perfit: 'https://optin.myperfit.com/res/js/bravosm/v62vJLfD.js'
@@ -72,7 +72,7 @@
         if (!f._fbq) f._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
         script('https://connect.facebook.net/en_US/fbevents.js');
       })(window);
-      window.fbq('init', IDS.metaPixel);
+      IDS.metaPixels.forEach(function (id) { window.fbq('init', id); });
       evento('PageView');
       /* Perfit (suscripción por email) */
       script(IDS.perfit);
@@ -127,7 +127,7 @@
   function evento(nombre) {
     var c = leer(); if (!c || !c.mkt) return;
     var id = idEvento();
-    if (window.fbq) window.fbq('track', nombre, {}, { eventID: id });
+    if (window.fbq) IDS.metaPixels.forEach(function (px) { window.fbq('trackSingle', px, nombre, {}, { eventID: id }); });
     if (!CAPI || !window.fetch) return;
     try {
       fetch('/api/meta-evento', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
@@ -135,12 +135,12 @@
         .catch(function () {});
     } catch (e) {}
   }
-  /* Contact: botones de WhatsApp · Lead: solicitud de demo y agenda de Calendly */
+  /* Contact: botones de WhatsApp · clic_demo: enlaces a la demo (sin evento de Meta; el Lead se envía al confirmarse la reserva) */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
     var h = a.getAttribute('href');
     if (/wa\.me\/|api\.whatsapp\.com|wa\.link\//.test(h)) evento('Contact');
-    else if (/solicitud-de-demo\.html|calendly\.com\//.test(h)) evento('Lead');
+    else if (/solicitud-de-demo\.html|calendly\.com\//.test(h)) window.dataLayer.push({ event: 'clic_demo' });
   }, true);
 
   /* ---------- aviso ---------- */
