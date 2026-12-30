@@ -203,6 +203,9 @@ for f in sorted(glob.glob(SITE + "*.html")):
     _es = {v: k for k, v in PT_DE.items()}.get(fn, fn)
     for code, href in (("es", url_es(_es)), ("pt-BR", url_pt(fn)), ("x-default", url_es(_es))):
         head.append(soup.new_tag("link", rel="alternate", hreflang=code, href=href))
+    # Canonical de cada página en portugués: su propia dirección.
+    for _c in head.find_all("link", rel="canonical"): _c.decompose()
+    head.append(soup.new_tag("link", rel="canonical", href=url_pt(fn)))
     # Logo de Brasil ("ERP - BRASIL", mismo ancho que el logo de siempre) en todas las páginas en portugués.
     for _im in soup.find_all("img", src=re.compile(r"img/logo-appro-erp(-blanco)?\.svg$")):
         _im["src"] = _im["src"].replace("logo-appro-erp", "logo-appro-erp-brasil")
@@ -214,6 +217,10 @@ for f in sorted(glob.glob(SITE + "*.html")):
     for _a in soup.find_all("a", href=True):
         if _a["href"] in BRAVO_PT: _a["href"] = BRAVO_PT[_a["href"]]
     marcar(soup)
+    # Las páginas noindex en español también van noindex en portugués (no entran al sitemap).
+    from seo import NOINDEX as _NI
+    if fn in _NI and not soup.find("meta", attrs={"name": "robots"}):
+        soup.head.append(soup.new_tag("meta", attrs={"name": "robots", "content": "noindex,follow"}))
     open(PT + fn, "w").write(str(soup))
 
 # Páginas en español: marcas sin traducir y, para el aviso "Este site está disponível em português" (pais.js),
@@ -232,6 +239,9 @@ for f in sorted(glob.glob(SITE + "*.html")):
     if _pt:
         for code, href in (("es", url_es(fn)), ("pt-BR", url_pt(_pt)), ("x-default", url_es(fn))):
             soup.head.append(soup.new_tag("link", rel="alternate", hreflang=code, href=href))
+    # Canonical de cada página en español: su propia dirección completa.
+    for _c in soup.head.find_all("link", rel="canonical"): _c.decompose()
+    soup.head.append(soup.new_tag("link", rel="canonical", href=url_es(fn)))
     open(f, "w").write(str(soup))
 print("pages", len(glob.glob(PT + "*.html")), "translations", len(M))
 json.dump(sorted(missing), open("/tmp/missing.json", "w"), ensure_ascii=False, indent=0)
