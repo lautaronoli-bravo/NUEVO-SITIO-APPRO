@@ -539,6 +539,196 @@
       "source": "/pt/testimonios{.html}?",
       "destination": "/pt/casos-de-exito.html#testimonios",
       "permanent": true
+    },
+    {
+      "source": "/andellac{/}?",
+      "destination": "/blog-appro-erp-en-las-asociaciones-del-sector.html",
+      "permanent": true
+    },
+    {
+      "source": "/aproo{/}?",
+      "destination": "/appro-erp.html",
+      "permanent": true
+    },
+    {
+      "source": "/assitente-ia{/}?",
+      "destination": "/sophia.html",
+      "permanent": true
+    },
+    {
+      "source": "/chatgpt{/}?",
+      "destination": "/blog-marketing-con-ia.html",
+      "permanent": true
+    },
+    {
+      "source": "/inteligencia-artificial{/}?",
+      "destination": "/sophia.html",
+      "permanent": true
+    },
+    {
+      "source": "/sophia-inteligencia-artificial-entrenada-para-tu-taller{/}?",
+      "destination": "/sophia.html",
+      "permanent": true
+    },
+    {
+      "source": "/conplay{/}?",
+      "destination": "/appro-erp.html",
+      "permanent": true
+    },
+    {
+      "source": "/bravo{/}?",
+      "destination": "/quienes-somos.html",
+      "permanent": true
+    },
+    {
+      "source": "/cumbre{/}?",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/la-cumbre{/}?",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/fideliza-a-tus-clientes{/}?",
+      "destination": "/appro.html",
+      "permanent": true
+    },
+    {
+      "source": "/plan-de-fidelidad{/}?",
+      "destination": "/appro.html",
+      "permanent": true
+    },
+    {
+      "source": "/polillantas{/}?",
+      "destination": "/casos-de-exito.html",
+      "permanent": true
+    },
+    {
+      "source": "/polyllantas{/}?",
+      "destination": "/casos-de-exito.html",
+      "permanent": true
+    },
+    {
+      "source": "/rau{/}?",
+      "destination": "/casos-de-exito.html",
+      "permanent": true
+    },
+    {
+      "source": "/rosmi{/}?",
+      "destination": "/casos-de-exito.html",
+      "permanent": true
+    },
+    {
+      "source": "/neumaticos-y-servicios-srl{/}?",
+      "destination": "/casos-de-exito.html",
+      "permanent": true
+    },
+    {
+      "source": "/quality-neumaticos-y-lubricentro{/}?",
+      "destination": "/casos-de-exito.html",
+      "permanent": true
+    },
+    {
+      "source": "/montreal-neumaticos{/}?",
+      "destination": "/casos-de-exito.html",
+      "permanent": true
+    },
+    {
+      "source": "/palacio-cars{/}?",
+      "destination": "/casos-de-exito.html",
+      "permanent": true
+    },
+    {
+      "source": "/top-neumaticos{/}?",
+      "destination": "/casos-de-exito.html",
+      "permanent": true
+    },
+    {
+      "source": "/la-aceitera{/}?",
+      "destination": "/casos-de-exito.html",
+      "permanent": true
+    },
+    {
+      "source": "/day-car-centro-de-experiencia-automotriz{/}?",
+      "destination": "/casos-de-exito.html",
+      "permanent": true
+    },
+    {
+      "source": "/latyn-tire{/}?",
+      "destination": "/blog-appro-erp-en-latin-tyre-expo.html",
+      "permanent": true
+    },
+    {
+      "source": "/uconn{/}?",
+      "destination": "/blog-appro-erp-en-el-encuentro-nacional-del-neumatico.html",
+      "permanent": true
+    },
+    {
+      "source": "/ucoon{/}?",
+      "destination": "/blog-appro-erp-en-el-encuentro-nacional-del-neumatico.html",
+      "permanent": true
+    },
+    {
+      "source": "/webinar{/}?",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/apps-escaner{/}?",
+      "destination": "/scanner-de-neumaticos.html",
+      "permanent": true
+    },
+    {
+      "source": "/treadreader{/}?",
+      "destination": "/scanner-de-neumaticos.html",
+      "permanent": true
+    },
+    {
+      "source": "/treadmanager-scans{/}?",
+      "destination": "/scanner-de-neumaticos.html",
+      "permanent": true
+    },
+    {
+      "source": "/mobile-tire-tread-scanning{/}?",
+      "destination": "/scanner-de-neumaticos.html",
+      "permanent": true
+    },
+    {
+      "source": "/mobile-tire-tread-scanner-png{/}?",
+      "destination": "/scanner-de-neumaticos.html",
+      "permanent": true
+    },
+    {
+      "source": "/traducimos-conceptos-de-negocio-en-soluciones-digitales{/}?",
+      "destination": "/soluciones.html",
+      "permanent": true
+    },
+    {
+      "source": "/posteos-linkedin{/}?",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/power-bi{/}?",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/proveedores{/}?",
+      "destination": "/partner.html",
+      "permanent": true
+    },
+    {
+      "source": "/promo{/}?",
+      "destination": "/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/pop-up-nuevo{/}?",
+      "destination": "/index.html",
+      "permanent": true
     }
   ]
 }
